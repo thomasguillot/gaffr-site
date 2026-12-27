@@ -303,7 +303,7 @@
 	--wp--preset--color--deep-ink: #f6fbf3;
 }
 .print {
-	filter: url(#print-fern-night);
+	filter: url(#print-goalkeeper);
 }
 :root {
 	--background: var(--wp--preset--color--base);

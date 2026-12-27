@@ -1,10 +1,10 @@
-// Reads the plugin and writes what the site states as fact about it, and the design of the site, which is Gunnr in Fern by night.
+// Reads the plugin and writes what the site states as fact about it, and the design of the site, which is Gunnr in Goalkeeper.
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { collect, folderOf, needFiles } from 'documentation-site/files';
 import { json, pluginFacts, themeFacts } from 'documentation-site/wordpress';
 import look from '../look.mjs';
-import { designOf, duotonesOf, familiesOf } from './design.mjs';
+import { designOf, duotonesOf, kitsOf } from './design.mjs';
 
 needFiles( { gaffr: [ 'gaffr.php', 'readme.txt', 'src' ], gunnr: [ 'theme.json', 'style.css', 'readme.txt' ] } );
 const [ gaffr, gunnr ] = [ 'gaffr', 'gunnr' ].map( folderOf );
@@ -19,8 +19,8 @@ const blocks = readdirSync( join( gaffr, 'src' ) )
 	} );
 const { name, version, requires, tested, php } = themeFacts( gunnr );
 
-save( 'styles/look.css', designOf( { folder: gunnr, look, wears: { colors: 'fern', scheme: 'dark' }, band: { slug: 'gunnr', colors: 'signal', scheme: 'light' }, saveFont } ) );
-save( 'data/duotones.json', duotonesOf( familiesOf( gunnr ).families ).filter( ( { id } ) => id === 'fern-night' ) );
+save( 'styles/look.css', designOf( { folder: gunnr, look, wears: 'goalkeeper', band: { slug: 'gunnr', wears: 'home' }, saveFont } ) );
+save( 'data/duotones.json', duotonesOf( kitsOf( gunnr ) ).filter( ( { id } ) => id === 'goalkeeper' ) );
 save( 'data/product.json', { ...pluginFacts( gaffr, 'gaffr.php' ), blocks } );
 save( 'data/blocks.json', blocks.map( ( { slug, title } ) => ( { slug, title } ) ) );
 save( 'data/versions.json', [ { slug: 'gunnr', name, version, requires, tested, php, note: 'It works without Gaffr, and without any other plugin.' } ] );

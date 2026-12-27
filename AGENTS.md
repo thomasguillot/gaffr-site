@@ -119,7 +119,7 @@ A change to a component, the layout or a check belongs in that package, because 
 - Every page reads without JavaScript.
 - No tracking, no cookies, no pop-ups. The footer says so.
 - Write in US English, in short, plain sentences. No hype, no em dashes, no invented numbers, no testimonials. No first person outside the About page.
-- The site looks like Gunnr in Fern, by night. Everything but the color is the same as on the site of Gunnr, so `look.mjs` is too.
+- The site looks like Gunnr in Goalkeeper, one of its five styles. Everything but the color is the same as on the site of Gunnr, so `look.mjs` is too.
 - The build fails on a block without a page or an example, and on an attribute that neither its page nor the reference describes.
 - The live examples keep the colors of their theme. They are offered in the order of `examples.themes` in `site.config.mjs`: Gunnr first, then Ipsum and Twenty Twenty-Five, which come from WordPress.org. The text beside them says that any block theme works. Never suggest that Gaffr needs Gunnr.
 - The pictures replace those of the same name in `docs/images/` of the plugin. A picture without one here is taken from there.

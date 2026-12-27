@@ -10,7 +10,7 @@ import Section from 'documentation-site/components/Section.astro';
 import ThemePicker from 'documentation-site/components/ThemePicker.astro';
 import { linkTo, pages, product } from 'documentation-site/site';
 import crowd from '../../images/tuesday-night.jpg';
-import theme from '../../images/shot-signal.jpg';
+import theme from '../../images/shot-home.jpg';
 
 const { blocks } = product;
 const about = new Map( ( await getCollection( 'docs' ) ).map( ( { data } ) => [ `/${ data.path }/`, data.description ] ) );
@@ -76,7 +76,7 @@ const pageOf = ( slug: string ) => pages.find( ( { block } ) => block === slug )
 		<div class="wrap band__row">
 			<div>
 				<h2 id="related-title">Gunnr, a theme made to go with it</h2>
-				<p>Gunnr is a magazine theme with six styles, each by day and by night. The blocks follow all of them. Gaffr works the same in any other block theme.</p>
+				<p>Gunnr is a magazine theme with five styles, named like the kits of a team. The blocks follow all of them. Gaffr works the same in any other block theme.</p>
 				<p class="buttons"><a class="button" href={ linkTo( 'gunnr', '/match-day/' ) }>See a match day in Gunnr</a></p>
 			</div>
 			<Image src={ theme } alt="The front page of the demo of Gunnr, a soccer magazine, with a trophy on it" widths={ [ 480, 800, 1280 ] } sizes="(min-width: 961px) 40rem, 100vw" />

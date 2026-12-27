@@ -22,8 +22,7 @@ export default defineSite( {
 	sources: {
 		gaffr: { repository: 'https://github.com/thomasguillot/gaffr.git', ref: '1.0.0', build: [ 'npm ci --no-audit --no-fund', 'npm run build' ] },
 		// For the design and the live examples.
-		// The names of its demos are newer than release 1.0.0, so this is the main branch until the next one.
-		gunnr: { repository: 'https://github.com/thomasguillot/gunnr.git', ref: 'main' },
+		gunnr: { repository: 'https://github.com/thomasguillot/gunnr.git', ref: '1.0.0' },
 		// For their page and its pictures.
 		extensions: { repository: 'https://github.com/thomasguillot/gaffr-extensions.git', ref: '1.0.0' },
 	},
