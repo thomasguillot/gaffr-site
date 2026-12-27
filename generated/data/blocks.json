@@ -1,0 +1,34 @@
+[
+	{
+		"slug": "liveblog",
+		"title": "Live Blog"
+	},
+	{
+		"slug": "scoreboard",
+		"title": "Scoreboard"
+	},
+	{
+		"slug": "timeline",
+		"title": "Match Timeline"
+	},
+	{
+		"slug": "match-stats",
+		"title": "Match Stats"
+	},
+	{
+		"slug": "lineup",
+		"title": "Lineup"
+	},
+	{
+		"slug": "form-guide",
+		"title": "Form Guide"
+	},
+	{
+		"slug": "player-card",
+		"title": "Player Card"
+	},
+	{
+		"slug": "standings",
+		"title": "Standings"
+	}
+]

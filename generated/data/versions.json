@@ -1,0 +1,11 @@
+[
+	{
+		"slug": "gunnr",
+		"name": "Gunnr",
+		"version": "1.0.0",
+		"requires": "7.2",
+		"tested": "7.2",
+		"php": "8.3",
+		"note": "It works without Gaffr, and without any other plugin."
+	}
+]

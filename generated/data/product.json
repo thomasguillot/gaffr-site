@@ -1,0 +1,937 @@
+{
+	"name": "Gaffr",
+	"version": "1.0.0",
+	"requires": "7.2",
+	"tested": "7.2",
+	"php": "8.3",
+	"changelog": [
+		{
+			"version": "1.0.0",
+			"changes": [
+				"First version.",
+				"Live Blog: entries appear on open pages without a reload, with minutes, types, images and key events. It works for any event.",
+				"Scoreboard, Match Timeline and Lineup follow the live blog in the same post: a goal, card or substitution is typed once.",
+				"Match Stats, Form Guide, Player Card and Standings, and every block also works by hand.",
+				"The blocks take their colors and type from any block theme.",
+				"Other plugins can add a sport, and blocks that follow the live blog."
+			]
+		}
+	],
+	"blocks": [
+		{
+			"slug": "liveblog",
+			"name": "gaffr/liveblog",
+			"title": "Live Blog",
+			"description": "Publish updates to the page as an event happens.",
+			"keywords": [
+				"live",
+				"coverage",
+				"minute by minute",
+				"football",
+				"soccer"
+			],
+			"attributes": {
+				"sport": {
+					"type": "string",
+					"default": "soccer"
+				},
+				"unit": {
+					"type": "string",
+					"default": ""
+				},
+				"liveblogId": {
+					"type": "string",
+					"default": ""
+				},
+				"order": {
+					"type": "string",
+					"enum": [
+						"desc",
+						"asc"
+					],
+					"default": "desc"
+				},
+				"perPage": {
+					"type": "number",
+					"default": 10
+				},
+				"showKinds": {
+					"type": "boolean",
+					"default": true
+				},
+				"showKeyEvents": {
+					"type": "boolean"
+				},
+				"timeFormat": {
+					"type": "string",
+					"enum": [
+						"label",
+						"clock"
+					],
+					"default": "label"
+				},
+				"interval": {
+					"type": "number",
+					"enum": [
+						30,
+						60,
+						120
+					],
+					"default": 60
+				}
+			},
+			"supports": {
+				"html": false,
+				"anchor": true,
+				"align": [
+					"wide",
+					"full"
+				],
+				"color": {
+					"background": true,
+					"text": true,
+					"link": true,
+					"gradients": true,
+					"__experimentalDefaultControls": {
+						"background": true,
+						"text": true
+					}
+				},
+				"spacing": {
+					"margin": true,
+					"padding": true,
+					"__experimentalDefaultControls": {
+						"padding": true
+					}
+				},
+				"typography": {
+					"fontSize": true,
+					"lineHeight": true,
+					"__experimentalFontFamily": true,
+					"__experimentalFontWeight": true,
+					"__experimentalFontStyle": true,
+					"__experimentalTextTransform": true,
+					"__experimentalLetterSpacing": true,
+					"__experimentalDefaultControls": {
+						"fontSize": true
+					}
+				},
+				"__experimentalBorder": {
+					"color": true,
+					"radius": true,
+					"style": true,
+					"width": true,
+					"__experimentalDefaultControls": {
+						"color": true,
+						"radius": true,
+						"style": true,
+						"width": true
+					}
+				},
+				"shadow": true,
+				"contentRole": true
+			}
+		},
+		{
+			"slug": "scoreboard",
+			"name": "gaffr/scoreboard",
+			"title": "Scoreboard",
+			"description": "Display a match score with teams, status, and scorers.",
+			"keywords": [
+				"score",
+				"match",
+				"result",
+				"football",
+				"soccer"
+			],
+			"attributes": {
+				"source": {
+					"type": "string",
+					"enum": [
+						"",
+						"manual"
+					],
+					"default": ""
+				},
+				"liveblogId": {
+					"type": "string",
+					"default": ""
+				},
+				"homeName": {
+					"type": "string",
+					"default": "",
+					"role": "content"
+				},
+				"awayName": {
+					"type": "string",
+					"default": "",
+					"role": "content"
+				},
+				"homeCrest": {
+					"type": "object",
+					"default": {},
+					"role": "content"
+				},
+				"awayCrest": {
+					"type": "object",
+					"default": {},
+					"role": "content"
+				},
+				"homeScore": {
+					"type": "string",
+					"default": "",
+					"role": "content"
+				},
+				"awayScore": {
+					"type": "string",
+					"default": "",
+					"role": "content"
+				},
+				"versus": {
+					"type": "string",
+					"default": "",
+					"role": "content"
+				},
+				"state": {
+					"type": "string",
+					"enum": [
+						"scheduled",
+						"live",
+						"ended"
+					],
+					"default": "ended"
+				},
+				"status": {
+					"type": "string",
+					"default": "",
+					"role": "content"
+				},
+				"competition": {
+					"type": "string",
+					"default": "",
+					"role": "content"
+				},
+				"venue": {
+					"type": "string",
+					"default": "",
+					"role": "content"
+				},
+				"homeScorers": {
+					"type": "array",
+					"default": [],
+					"role": "content"
+				},
+				"awayScorers": {
+					"type": "array",
+					"default": [],
+					"role": "content"
+				},
+				"showCompetition": {
+					"type": "boolean",
+					"default": true
+				},
+				"showScorers": {
+					"type": "boolean",
+					"default": true
+				},
+				"showVenue": {
+					"type": "boolean",
+					"default": true
+				}
+			},
+			"supports": {
+				"html": false,
+				"anchor": true,
+				"align": [
+					"wide",
+					"full"
+				],
+				"color": {
+					"background": true,
+					"text": true,
+					"link": true,
+					"gradients": true,
+					"__experimentalDefaultControls": {
+						"background": true,
+						"text": true
+					}
+				},
+				"spacing": {
+					"margin": true,
+					"padding": true,
+					"__experimentalDefaultControls": {
+						"padding": true
+					}
+				},
+				"typography": {
+					"fontSize": true,
+					"lineHeight": true,
+					"__experimentalFontFamily": true,
+					"__experimentalFontWeight": true,
+					"__experimentalFontStyle": true,
+					"__experimentalTextTransform": true,
+					"__experimentalLetterSpacing": true,
+					"__experimentalDefaultControls": {
+						"fontSize": true
+					}
+				},
+				"__experimentalBorder": {
+					"color": true,
+					"radius": true,
+					"style": true,
+					"width": true,
+					"__experimentalDefaultControls": {
+						"color": true,
+						"radius": true,
+						"style": true,
+						"width": true
+					}
+				},
+				"shadow": true,
+				"interactivity": {
+					"clientNavigation": true
+				}
+			}
+		},
+		{
+			"slug": "timeline",
+			"name": "gaffr/timeline",
+			"title": "Match Timeline",
+			"description": "List the key moments of a match, minute by minute.",
+			"keywords": [
+				"events",
+				"goals",
+				"minute",
+				"football",
+				"soccer"
+			],
+			"attributes": {
+				"sport": {
+					"type": "string",
+					"default": "soccer"
+				},
+				"source": {
+					"type": "string",
+					"enum": [
+						"",
+						"manual",
+						"liveblog"
+					],
+					"default": ""
+				},
+				"liveblogId": {
+					"type": "string",
+					"default": ""
+				},
+				"homeName": {
+					"type": "string",
+					"default": "",
+					"role": "content"
+				},
+				"awayName": {
+					"type": "string",
+					"default": "",
+					"role": "content"
+				},
+				"labels": {
+					"type": "object",
+					"default": {}
+				}
+			},
+			"supports": {
+				"html": false,
+				"anchor": true,
+				"align": [
+					"wide",
+					"full"
+				],
+				"color": {
+					"background": true,
+					"text": true,
+					"link": true,
+					"gradients": true,
+					"__experimentalDefaultControls": {
+						"background": true,
+						"text": true
+					}
+				},
+				"spacing": {
+					"margin": true,
+					"padding": true,
+					"blockGap": true,
+					"__experimentalDefaultControls": {
+						"padding": true
+					}
+				},
+				"typography": {
+					"fontSize": true,
+					"lineHeight": true,
+					"__experimentalFontFamily": true,
+					"__experimentalFontWeight": true,
+					"__experimentalFontStyle": true,
+					"__experimentalTextTransform": true,
+					"__experimentalLetterSpacing": true,
+					"__experimentalDefaultControls": {
+						"fontSize": true
+					}
+				},
+				"__experimentalBorder": {
+					"color": true,
+					"radius": true,
+					"style": true,
+					"width": true,
+					"__experimentalDefaultControls": {
+						"color": true,
+						"radius": true,
+						"style": true,
+						"width": true
+					}
+				},
+				"shadow": true,
+				"contentRole": true,
+				"listView": true,
+				"interactivity": {
+					"clientNavigation": true
+				}
+			}
+		},
+		{
+			"slug": "match-stats",
+			"name": "gaffr/match-stats",
+			"title": "Match Stats",
+			"description": "Compare two teams with paired bars.",
+			"keywords": [
+				"statistics",
+				"possession",
+				"match",
+				"football",
+				"soccer"
+			],
+			"attributes": {
+				"homeName": {
+					"type": "string",
+					"default": "",
+					"role": "content"
+				},
+				"awayName": {
+					"type": "string",
+					"default": "",
+					"role": "content"
+				}
+			},
+			"supports": {
+				"html": false,
+				"anchor": true,
+				"align": [
+					"wide",
+					"full"
+				],
+				"color": {
+					"background": true,
+					"text": true,
+					"link": true,
+					"gradients": true,
+					"__experimentalDefaultControls": {
+						"background": true,
+						"text": true
+					}
+				},
+				"spacing": {
+					"margin": true,
+					"padding": true,
+					"blockGap": true,
+					"__experimentalDefaultControls": {
+						"padding": true
+					}
+				},
+				"typography": {
+					"fontSize": true,
+					"lineHeight": true,
+					"__experimentalFontFamily": true,
+					"__experimentalFontWeight": true,
+					"__experimentalFontStyle": true,
+					"__experimentalTextTransform": true,
+					"__experimentalLetterSpacing": true,
+					"__experimentalDefaultControls": {
+						"fontSize": true
+					}
+				},
+				"__experimentalBorder": {
+					"color": true,
+					"radius": true,
+					"style": true,
+					"width": true,
+					"__experimentalDefaultControls": {
+						"color": true,
+						"radius": true,
+						"style": true,
+						"width": true
+					}
+				},
+				"shadow": true,
+				"contentRole": true,
+				"listView": true,
+				"interactivity": {
+					"clientNavigation": true
+				}
+			}
+		},
+		{
+			"slug": "lineup",
+			"name": "gaffr/lineup",
+			"title": "Lineup",
+			"description": "Display a team in its formation, with substitutes.",
+			"keywords": [
+				"formation",
+				"team",
+				"players",
+				"football",
+				"soccer"
+			],
+			"attributes": {
+				"sport": {
+					"type": "string",
+					"default": "soccer"
+				},
+				"source": {
+					"type": "string",
+					"enum": [
+						"",
+						"manual"
+					],
+					"default": ""
+				},
+				"liveblogId": {
+					"type": "string",
+					"default": ""
+				},
+				"side": {
+					"type": "string",
+					"enum": [
+						"",
+						"home",
+						"away"
+					],
+					"default": ""
+				},
+				"teamName": {
+					"type": "string",
+					"default": "",
+					"role": "content"
+				},
+				"formation": {
+					"type": "string",
+					"default": ""
+				},
+				"hasKeeper": {
+					"type": "boolean",
+					"default": true
+				},
+				"showFormation": {
+					"type": "boolean",
+					"default": true
+				},
+				"showBench": {
+					"type": "boolean",
+					"default": true
+				},
+				"showCoach": {
+					"type": "boolean",
+					"default": true
+				},
+				"pitch": {
+					"type": "string",
+					"enum": [
+						"field",
+						"plain",
+						"none"
+					],
+					"default": "field"
+				},
+				"players": {
+					"type": "array",
+					"default": [],
+					"role": "content"
+				},
+				"bench": {
+					"type": "array",
+					"default": [],
+					"role": "content"
+				},
+				"benchLabel": {
+					"type": "string",
+					"default": "",
+					"role": "content"
+				},
+				"coach": {
+					"type": "string",
+					"default": "",
+					"role": "content"
+				},
+				"coachLabel": {
+					"type": "string",
+					"default": "",
+					"role": "content"
+				}
+			},
+			"supports": {
+				"html": false,
+				"anchor": true,
+				"align": [
+					"wide"
+				],
+				"color": {
+					"background": true,
+					"text": true,
+					"link": true,
+					"gradients": true,
+					"__experimentalDefaultControls": {
+						"background": true,
+						"text": true
+					}
+				},
+				"spacing": {
+					"margin": true,
+					"padding": true,
+					"__experimentalDefaultControls": {
+						"padding": true
+					}
+				},
+				"typography": {
+					"fontSize": true,
+					"lineHeight": true,
+					"__experimentalFontFamily": true,
+					"__experimentalFontWeight": true,
+					"__experimentalFontStyle": true,
+					"__experimentalTextTransform": true,
+					"__experimentalLetterSpacing": true,
+					"__experimentalDefaultControls": {
+						"fontSize": true
+					}
+				},
+				"__experimentalBorder": {
+					"color": true,
+					"radius": true,
+					"style": true,
+					"width": true,
+					"__experimentalDefaultControls": {
+						"color": true,
+						"radius": true,
+						"style": true,
+						"width": true
+					}
+				},
+				"shadow": true,
+				"interactivity": {
+					"clientNavigation": true
+				}
+			}
+		},
+		{
+			"slug": "form-guide",
+			"name": "gaffr/form-guide",
+			"title": "Form Guide",
+			"description": "Display a team’s latest results.",
+			"keywords": [
+				"form",
+				"results",
+				"streak",
+				"football",
+				"soccer"
+			],
+			"attributes": {
+				"teamName": {
+					"type": "string",
+					"default": "",
+					"role": "content"
+				},
+				"labels": {
+					"type": "object",
+					"default": {}
+				}
+			},
+			"supports": {
+				"html": false,
+				"anchor": true,
+				"align": [
+					"wide",
+					"full"
+				],
+				"color": {
+					"background": true,
+					"text": true,
+					"link": true,
+					"gradients": true,
+					"__experimentalDefaultControls": {
+						"background": true,
+						"text": true
+					}
+				},
+				"spacing": {
+					"margin": true,
+					"padding": true,
+					"blockGap": true,
+					"__experimentalDefaultControls": {
+						"padding": true
+					}
+				},
+				"typography": {
+					"fontSize": true,
+					"lineHeight": true,
+					"__experimentalFontFamily": true,
+					"__experimentalFontWeight": true,
+					"__experimentalFontStyle": true,
+					"__experimentalTextTransform": true,
+					"__experimentalLetterSpacing": true,
+					"__experimentalDefaultControls": {
+						"fontSize": true
+					}
+				},
+				"__experimentalBorder": {
+					"color": true,
+					"radius": true,
+					"style": true,
+					"width": true,
+					"__experimentalDefaultControls": {
+						"color": true,
+						"radius": true,
+						"style": true,
+						"width": true
+					}
+				},
+				"shadow": true,
+				"contentRole": true,
+				"listView": true,
+				"interactivity": {
+					"clientNavigation": true
+				}
+			}
+		},
+		{
+			"slug": "player-card",
+			"name": "gaffr/player-card",
+			"title": "Player Card",
+			"description": "Introduce a player with a photo and stats.",
+			"keywords": [
+				"player",
+				"profile",
+				"athlete",
+				"football",
+				"soccer"
+			],
+			"attributes": {
+				"photo": {
+					"type": "object",
+					"default": {},
+					"role": "content"
+				},
+				"name": {
+					"type": "string",
+					"default": "",
+					"role": "content"
+				},
+				"number": {
+					"type": "string",
+					"default": "",
+					"role": "content"
+				},
+				"position": {
+					"type": "string",
+					"default": "",
+					"role": "content"
+				},
+				"team": {
+					"type": "string",
+					"default": "",
+					"role": "content"
+				}
+			},
+			"supports": {
+				"html": false,
+				"anchor": true,
+				"align": [
+					"wide"
+				],
+				"color": {
+					"background": true,
+					"text": true,
+					"link": true,
+					"gradients": true,
+					"__experimentalDefaultControls": {
+						"background": true,
+						"text": true
+					}
+				},
+				"spacing": {
+					"margin": true,
+					"padding": true,
+					"blockGap": true,
+					"__experimentalDefaultControls": {
+						"padding": true
+					}
+				},
+				"typography": {
+					"fontSize": true,
+					"lineHeight": true,
+					"__experimentalFontFamily": true,
+					"__experimentalFontWeight": true,
+					"__experimentalFontStyle": true,
+					"__experimentalTextTransform": true,
+					"__experimentalLetterSpacing": true,
+					"__experimentalDefaultControls": {
+						"fontSize": true
+					}
+				},
+				"__experimentalBorder": {
+					"color": true,
+					"radius": true,
+					"style": true,
+					"width": true,
+					"__experimentalDefaultControls": {
+						"color": true,
+						"radius": true,
+						"style": true,
+						"width": true
+					}
+				},
+				"shadow": true,
+				"contentRole": true,
+				"listView": true,
+				"interactivity": {
+					"clientNavigation": true
+				}
+			}
+		},
+		{
+			"slug": "standings",
+			"name": "gaffr/standings",
+			"title": "Standings",
+			"description": "Display a league table.",
+			"keywords": [
+				"league",
+				"table",
+				"ranking",
+				"football",
+				"soccer"
+			],
+			"attributes": {
+				"sport": {
+					"type": "string",
+					"default": "soccer"
+				},
+				"caption": {
+					"type": "string",
+					"default": "",
+					"role": "content"
+				},
+				"rows": {
+					"type": "array",
+					"default": [],
+					"role": "content"
+				},
+				"labels": {
+					"type": "object",
+					"default": {},
+					"role": "content"
+				},
+				"hiddenColumns": {
+					"type": "array",
+					"default": []
+				},
+				"showForm": {
+					"type": "boolean",
+					"default": false
+				},
+				"showMovement": {
+					"type": "boolean",
+					"default": false
+				},
+				"rounds": {
+					"type": "array",
+					"default": []
+				},
+				"updated": {
+					"type": "number"
+				},
+				"showUpdated": {
+					"type": "boolean",
+					"default": false
+				},
+				"zones": {
+					"type": "array",
+					"default": [
+						{
+							"slug": "zone-1",
+							"label": ""
+						},
+						{
+							"slug": "zone-2",
+							"label": ""
+						},
+						{
+							"slug": "zone-3",
+							"label": ""
+						},
+						{
+							"slug": "zone-4",
+							"label": ""
+						}
+					]
+				}
+			},
+			"supports": {
+				"html": false,
+				"anchor": true,
+				"align": [
+					"wide",
+					"full"
+				],
+				"color": {
+					"background": true,
+					"text": true,
+					"link": true,
+					"gradients": true,
+					"__experimentalDefaultControls": {
+						"background": true,
+						"text": true
+					}
+				},
+				"spacing": {
+					"margin": true,
+					"padding": true,
+					"__experimentalDefaultControls": {
+						"padding": true
+					}
+				},
+				"typography": {
+					"fontSize": true,
+					"lineHeight": true,
+					"__experimentalFontFamily": true,
+					"__experimentalFontWeight": true,
+					"__experimentalFontStyle": true,
+					"__experimentalTextTransform": true,
+					"__experimentalLetterSpacing": true,
+					"__experimentalDefaultControls": {
+						"fontSize": true
+					}
+				},
+				"__experimentalBorder": {
+					"color": true,
+					"radius": true,
+					"style": true,
+					"width": true,
+					"__experimentalDefaultControls": {
+						"color": true,
+						"radius": true,
+						"style": true,
+						"width": true
+					}
+				},
+				"shadow": true,
+				"interactivity": {
+					"clientNavigation": true
+				}
+			}
+		}
+	]
+}
