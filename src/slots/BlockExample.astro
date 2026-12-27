@@ -1,0 +1,12 @@
+---
+import Frame from 'documentation-site/components/Frame.astro';
+import ThemePicker from 'documentation-site/components/ThemePicker.astro';
+
+const { block } = Astro.props;
+---
+
+<div class="example-box" data-frames>
+	<ThemePicker name={ 'theme-' + block } />
+	<Frame block={ block } label={ false } maxHeight={ block === 'liveblog' ? 560 : undefined } />
+	<p class="note">Gaffr works in any block theme. These are three of them.</p>
+</div>
