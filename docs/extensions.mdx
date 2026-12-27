@@ -1,0 +1,48 @@
+import Extension from '/src/slots/Extension.astro';
+import Shot from 'documentation-site/slots/Shot.astro';
+
+Gaffr is made for soccer. An extension is a small plugin that adds another sport to the same blocks. Posts about soccer on the same site stay as they are, and an editor chooses the sport by adding one of its blocks or patterns. There is no setting. Like Gaffr, both extensions are free and open source.
+
+## Gaffr Racing
+
+For circuit races, electric formula, endurance and GT racing, and rally.
+
+- **A live blog for a race.** Choose a type such as Safety car, Pit stop, Overtake or Red flag, and type the lap, the hour or the stage where a match has its minute.
+- **Results that follow it.** Publish an overtake or a retirement with its driver, and the table changes, also on pages that are open.
+- **One block for all results:** a race, a qualifying session, a class, a stage or a whole rally. Paste a table with its headings, and the columns fall into place.
+- **Championship tables** for drivers and teams, with points, wins and podiums.
+
+<Shot name="racing" alt="A race that is live: the results with places gained and lost, the team, the gap and the best lap, then the last entries of the live blog, and the championship of the drivers" />
+
+<Extension slug="racing" />
+
+## Gaffr Rugby
+
+For rugby union and sevens.
+
+- **A live blog that knows the scores.** Choose Try, Conversion, Penalty goal, Drop goal or Penalty try, with the team and the player. The scoreboard adds up the points and lists who scored.
+- **Lineups** of fifteen or seven on a rugby field, with the replacements.
+- **Tables** with points for and against, the points difference, and bonus points.
+- **Match stats** that start with territory, carries and lineouts.
+
+<Shot name="rugby" alt={ ALT } />
+
+<Extension slug="rugby" />
+
+## Install one
+
+1. Install and activate Gaffr: [how to do that](/install/).
+2. Download the zip of the extension, with the button above.
+3. In your site's dashboard, go to **Plugins → Add Plugin → Upload Plugin**, choose the zip, and activate it.
+4. In a new post, open the block inserter, choose **Patterns**, then **Racing** or **Rugby**, and add one to start from.
+
+WordPress does not offer updates for an extension. To update it, upload the zip of the new version in the same way, and choose to replace the current one.
+
+## Make your own
+
+Another sport takes a few short PHP files. Copy Gaffr Rugby and change it step by step: [its README](https://github.com/thomasguillot/gaffr-extensions/tree/main/rugby#make-your-own) does it with hockey as the example.
+
+<Cards>
+<Card title="Add another sport" href="/add-another-sport/" description={ about( '/add-another-sport/' ) } />
+<Card title="Live events other than soccer" href="/cover/other-events/" description={ about( '/cover/other-events/' ) } />
+</Cards>

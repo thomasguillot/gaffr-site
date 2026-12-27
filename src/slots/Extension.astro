@@ -1,0 +1,13 @@
+---
+import extensions from '../../generated/data/extensions.json';
+
+const { slug } = Astro.props;
+const { name, version, requires, php } = extensions.find( ( item ) => item.slug === slug )!;
+const repository = 'https://github.com/thomasguillot/gaffr-extensions';
+---
+
+<p>{ name } { version } needs Gaffr, WordPress { requires } and PHP { php }, or later.</p>
+<p class="buttons">
+	<a class="button" href={ `${ repository }/releases/latest/download/gaffr-${ slug }.zip` }>Download { name }</a>
+	<a class="button button--quiet" href={ `${ repository }/tree/main/${ slug }` }>{ name } on GitHub</a>
+</p>
