@@ -1,0 +1,85 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from 'documentation-site/components/Base.astro';
+import Buttons from 'documentation-site/components/Buttons.astro';
+import Frame from 'documentation-site/components/Frame.astro';
+import HomeEnd from 'documentation-site/components/HomeEnd.astro';
+import Lead from 'documentation-site/components/Lead.astro';
+import Section from 'documentation-site/components/Section.astro';
+import ThemePicker from 'documentation-site/components/ThemePicker.astro';
+import { linkTo, pages, product } from 'documentation-site/site';
+import crowd from '../../images/tuesday-night.jpg';
+import theme from '../../images/shot-signal.jpg';
+
+const { blocks } = product;
+const about = new Map( ( await getCollection( 'docs' ) ).map( ( { data } ) => [ `/${ data.path }/`, data.description ] ) );
+const pageOf = ( slug: string ) => pages.find( ( { block } ) => block === slug )!.href!;
+---
+
+<Base title="live match coverage for WordPress" description="Gaffr adds a live blog and seven match blocks to WordPress: scoreboard, timeline, stats, lineup and more. They take the look of your theme.">
+	<Lead title="Live match coverage for WordPress">
+		<Image slot="stage" class="lead__picture print" src={ crowd } alt="Drawing of a crowd in the rain under two sets of stadium lights" widths={ [ 480, 832, 1248, 1664 ] } sizes="(min-width: 84rem) 80rem, 100vw" loading="eager" fetchpriority="high" />
+		<p class="lead__standfirst">Gaffr is a WordPress plugin for covering soccer, or football. Publish a goal in the live blog, and the scoreboard, the timeline and the lineup follow. It works with the theme you already have: the blocks take on its colors and type.</p>
+		<Buttons blueprint="blueprint.json" />
+		<Fragment slot="rail">
+			<h2 class="label">In the plugin</h2>
+			<ol class="ranked ranked--tight">{ blocks.map( ( block ) => <li><a href={ '#' + block.slug }>{ block.title }</a></li> ) }</ol>
+		</Fragment>
+	</Lead>
+
+	<Section title="Type a goal once" id="how" more={ { href: '/cover/live/', text: 'See a match day, start to finish' } }>
+		<div class="split">
+			<div>
+				<p class="intro">Write it in the live blog, with the team and the player. The scoreboard counts it, the timeline lists it, and the player gets a ball in the lineup. Readers see it all without a reload.</p>
+				<ul class="ruled">
+					<li>Each entry goes out the moment you publish it, without saving the post again.</li>
+					<li>Open pages check for new entries every 60 seconds.</li>
+					<li>A reader who has scrolled down gets a button, not a page that jumps.</li>
+					<li>Key events are listed at the top.</li>
+					<li>When it is over, you can turn the entries into ordinary blocks.</li>
+				</ul>
+			</div>
+			<Frame block="liveblog" example="liveblog-entries" theme="ipsum" maxHeight={ 560 } />
+		</div>
+	</Section>
+
+	<Section title="The eight blocks" id="blocks">
+		<p class="intro">Pick a theme to see them change. Ipsum and Twenty Twenty-Five know nothing about Gaffr: the blocks read their colors, fonts and spacing, and do the same in any other block theme. Gunnr adds a few touches of its own, and you do not need it.</p>
+		<div data-frames>
+			<div class="picker-bar"><ThemePicker name="blocks-theme" /></div>
+			<ol class="blocks">
+				{ blocks.map( ( block ) => (
+					<li id={ block.slug }>
+						<div class="blocks__text">
+							<h3>{ block.title }</h3>
+							<p>{ about.get( pageOf( block.slug ) ) }</p>
+							<p><a href={ pageOf( block.slug ) }>How to use { block.title }</a></p>
+						</div>
+						<Frame block={ block.slug } example={ block.slug === 'standings' ? 'standings-short' : block.slug } label={ false } maxHeight={ block.slug === 'liveblog' ? 560 : undefined } />
+					</li>
+				) ) }
+			</ol>
+		</div>
+	</Section>
+
+	<HomeEnd>
+		<Fragment slot="facts">
+			<div><h3>Or type it all by hand</h3><p>Every block also works without a live blog, for a report or a preview. Gaffr does not fetch results, and it makes no requests to any outside service. <a href="/cover/report/">Write a match report</a></p></div>
+			<div><h3>Not only soccer</h3><p>The live blog suits any event, such as an election night, a race or a concert: <a href="/cover/other-events/">how to use it for one</a>. For motor racing and rugby there are <a href="/extensions/">extensions</a>.</p></div>
+			<div><h3>It works behind a cache</h3><p>A cached page catches up as soon as it opens. Entries are part of the page, so they show without JavaScript too.</p></div>
+			<div><h3>Your entries stay</h3><p>Deleting the plugin keeps them, unless you ask it to remove its data. You can turn a live blog into ordinary blocks first.</p></div>
+		</Fragment>
+	</HomeEnd>
+
+	<section class="band band--gunnr" aria-labelledby="related-title">
+		<div class="wrap band__row">
+			<div>
+				<h2 id="related-title">Gunnr, a theme made to go with it</h2>
+				<p>Gunnr is a magazine theme with six styles, each by day and by night. The blocks follow all of them. Gaffr works the same in any other block theme.</p>
+				<p class="buttons"><a class="button" href={ linkTo( 'gunnr', '/match-day/' ) }>See a match day in Gunnr</a></p>
+			</div>
+			<Image src={ theme } alt="The front page of a magazine made with Gunnr" widths={ [ 480, 800, 1280 ] } sizes="(min-width: 961px) 40rem, 100vw" />
+		</div>
+	</section>
+</Base>
