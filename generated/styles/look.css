@@ -289,6 +289,8 @@
 	--wp--custom--color--deep-ink: #f6fbf3;
 	--wp--custom--color--band: #0b3b21;
 	--wp--custom--color--field: color-mix(in oklab, #f6fbf3 62%, #0f4a2a);
+	--wp--custom--color--scheme: dark;
+	--wp--custom--color--scheme-inverse: light;
 	--wp--preset--color--accent: #f6fbf3;
 	--wp--preset--color--base: #0f4a2a;
 	--wp--preset--color--ink: #f6fbf3;
