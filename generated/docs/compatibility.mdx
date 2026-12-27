@@ -1,0 +1,39 @@
+---
+title: "Theme compatibility"
+description: "The themes and browsers Gaffr is tested with."
+path: "compatibility"
+source: "docs/compatibility.md"
+---
+
+Gaffr needs WordPress 7.2 and PHP 8.3. It works in any block theme, and in classic themes that use the block editor.
+
+## Themes
+
+Tested in December 2026 with every block: live, paused, ended and empty, at content, wide and full width, and inside a dark group, two colored groups, a Cover, a Row, a Stack and a Grid. Screens were 320 to 1440 pixels wide. The live page was also tested right to left, in print and with forced colors. "Styles" is the number of style variations, color sets and font sets that were tested on top.
+
+<div class="scroll" role="region" aria-label="Themes" tabindex="0">
+
+| Theme | Version | Styles | Good to know |
+| --- | --- | --- | --- |
+| Ipsum | 1.0 | 12 | Nothing. |
+| Twenty Twenty-Five | 1.5 | 23 | Text in the Morning style has little contrast to begin with. In that style, the bars of the away team in match stats have a contrast of 2.8 to 1. |
+| Twenty Twenty-Four | 1.6 | 7 | Team names use Cardo, the theme's heading font. |
+| Twenty Twenty-Three | 1.7 | 10 | The Pitch style has a link color with a contrast of about 3 to 1, also in live blog entries. |
+| Twenty Twenty-One (classic) | 2.9 | 0 | In a group with a custom background color, the text of the "new updates" button has the color of the button, except on hover. The theme does this to every button that is not a Button block. A background color from the theme's palette works. |
+| Extendable | 2.2.3 | 88 | In the Thimphu style, all text has a contrast of 3.2 to 1, also in the blocks. |
+| Ollie | 1.6.6 | 12 | Nothing. |
+| Base Layr | 1.0.0 | 28 | A plain starting point for a site of your own. Nothing to watch out for. |
+| Plastc | 1.0.0 | 1 | A theme with one style. Nothing to watch out for. |
+| Gunnr | 1.0.0 | All | Has its own style for Gaffr. |
+
+</div>
+
+In Ipsum, Twenty Twenty-Three, Twenty Twenty-Four, Ollie, Plastc and Gunnr, links in a group with its own colors keep the link color of the page, and can be hard to see. Set a link color on the group. Links inside Gaffr's blocks use the text color of the group.
+
+## Browsers
+
+Tested in Chromium. The live page was also tested in Firefox and WebKit, at 390 and 1280 pixels, in the seven themes that are in the WordPress.org directory, so not in Base Layr, Plastc and Gunnr. Forced colors and print were tested in Chromium only.
+
+| Feature | Without it |
+| --- | --- |
+| Relative colors | The match shown for a form guide result has no background. |

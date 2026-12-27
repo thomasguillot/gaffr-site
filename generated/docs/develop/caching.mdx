@@ -1,0 +1,75 @@
+---
+title: "Caching and big audiences"
+description: "What a live blog asks of a server, and what a host can do before a big match."
+path: "develop/caching"
+source: "docs/develop/caching.md"
+---
+
+A site needs none of this set up. It works with an ordinary page cache and an ordinary server. This page is for hosts, and for the night when everybody comes at once.
+
+## What open pages do
+
+Each open page asks the same address for news, at the interval set in the block: every 30, 60 or 120 seconds. The scoreboard, timeline and lineups come in the same answer, and so do blocks of other plugins that follow.
+
+- **Without news, the answer is empty.** Browsers get a 304.
+- **WordPress makes an answer once**, and keeps it until something changes. Asking again runs no query for entries.
+- **The pages spread out.** Each asks a little sooner than the interval, so they do not all come in the same second.
+- **After an error they wait longer**, up to 15 minutes.
+- **A tab in the background does not ask**, and catches up when it is opened.
+- **They stop** when the live blog has ended.
+
+As a rule of thumb, divide the open pages by the interval: 6,000 pages at 60 seconds make about 110 requests per second. Each one starts WordPress, unless something in front answers it.
+
+## Before a big match
+
+1. **Add a persistent object cache**, such as Redis or Memcached. The stored answer then does not touch the database.
+2. **Put a shared cache in front of `/wp-json/gaffr/`.** This is the one that matters. All readers ask for the same address, so WordPress answers once every 10 seconds, however many there are.
+3. **Raise the interval** to 60 or 120 seconds if the server is small.
+
+## What the shared cache has to do
+
+The answers say how long they may be kept:
+
+```text
+Cache-Control: public, max-age=0, s-maxage=10, stale-if-error=60
+```
+
+- Keep the query string. It is part of the address.
+- Respect these times. A cache that keeps the answers for an hour stops the live blog.
+- If it cannot do either, leave `/wp-json/gaffr/` out of it.
+
+In nginx, `fastcgi_cache_use_stale updating` lets one request fetch the new answer while the others get the last one.
+
+An entry arrives within the interval plus those 10 seconds.
+
+## Keep answers longer, and purge
+
+A cache you can purge may keep an answer for longer:
+
+```php
+add_action( 'gaffr_updates_changed', function ( $post_id, $url ) {
+	my_cdn_purge_prefix( $url );
+}, 10, 2 );
+
+add_filter( 'gaffr_updates_max_age', function () {
+	return 60;
+} );
+```
+
+`my_cdn_purge_prefix()` stands for whatever your cache offers.
+
+## The page itself
+
+A cached page is fine. It knows how old it is and asks for what it missed. Gaffr clears the page's cache when the status changes, and not at every entry, because that would empty it every minute on the busiest page you have.
+
+## Check that it works
+
+Ask twice within 10 seconds, with the address from your browser's network panel:
+
+```sh
+curl -s -D - -o /dev/null "https://example.com/wp-json/gaffr/v1/liveblogs/240/67451aec53d9938114b4/updates?time=label&kinds=1"
+```
+
+Your cache should say that the second answer came from it. How it says so depends on the cache, often with a header such as `X-Cache: HIT`.
+
+The [README](https://github.com/thomasguillot/gaffr/blob/main/README.md#caching) has every detail, for whoever has to defend this in a meeting.

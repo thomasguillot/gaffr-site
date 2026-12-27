@@ -1,0 +1,65 @@
+---
+title: "Contribute"
+description: "Report a problem, fix one, or make the documentation better."
+path: "contribute"
+source: "docs/CONTRIBUTING.md"
+---
+
+Gaffr is free software. Help is welcome, and small things count.
+
+## Report a problem
+
+Open an [issue](https://github.com/thomasguillot/gaffr/issues). These help most:
+
+- what you did, what you expected and what happened;
+- your versions of WordPress, PHP and Gaffr, and your theme;
+- for a live blog, whether you use a page cache;
+- a picture of the problem.
+
+First switch to a default theme and turn off your other plugins, on a test site, and see if it is still there.
+
+## Fix the documentation
+
+Every page has a file in `docs/`. Choose **Improve this page on GitHub** at the bottom of a page on the site, or edit the file here. Write short sentences in US English, and use the words that are on the screen.
+
+[The reference](/reference/) is written from the source. To change it, change the description in `bin/reference-notes.json` and run `npm run docs:reference`.
+
+## Change the plugin
+
+Before a larger change, open an issue. It saves you work that may not fit.
+
+1. Copy the repository, and build it. You need Node 22.22 or later:
+
+   ```sh
+   npm install && npm run build
+   ```
+
+2. Start a site with a demo match:
+
+   ```sh
+   npx @wp-playground/cli@latest server --blueprint=demo/blueprint-local.json --mount=.:/wordpress/wp-content/plugins/gaffr
+   ```
+
+3. Run `npm start` in a second window. It builds again whenever you save a file.
+4. Run the checks. The PHP one needs Composer:
+
+   ```sh
+   composer install
+   npm test
+   npm run lint
+   npm run docs:check
+   ```
+
+5. Open a pull request against `main`. Say what changes for the people who use the plugin, and add pictures from before and after if they can see it.
+
+The same checks run on every pull request, with more that need WordPress. The [README](https://github.com/thomasguillot/gaffr/blob/main/README.md#development) explains those, and what is where in the code.
+
+A change to what people see changes its page in `docs/` too, in the same pull request.
+
+## Commit messages
+
+They follow [Conventional Commits](https://www.conventionalcommits.org/), because the version number and the changelog come from them: `fix:` for a fix, `feat:` for something new, `docs:` for documentation.
+
+## License
+
+Gaffr is under the GNU GPL, version 2 or later. What you contribute is under the same license.

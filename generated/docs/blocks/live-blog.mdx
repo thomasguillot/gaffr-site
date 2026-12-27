@@ -1,0 +1,93 @@
+---
+title: "Live Blog"
+description: "Entries that appear on open pages as you publish them, without a reload."
+path: "blocks/live-blog"
+source: "docs/blocks/live-blog.md"
+---
+
+import BlockExample from '/src/slots/BlockExample.astro';
+import Shot from 'documentation-site/slots/Shot.astro';
+import CrossLink from 'documentation-site/slots/CrossLink.astro';
+import picture1 from '../images/live-blog-new.png';
+import picture2 from '../images/live-blog-deleted.png';
+
+<BlockExample block="liveblog" />
+
+New here? [Your first live blog](/first-live-blog/) takes you through it in a few minutes.
+
+## Add it
+
+Add the **Live Blog** block to a post or page, and publish that once. The status at the top of the block is **Not started**.
+
+<Shot src={ picture1 } alt="A new live blog: the status, a field for an entry and a note that readers will see entries once the post is published" />
+
+A post can have more than one. Each keeps its own entries.
+
+## The status
+
+| Status | What it means for open pages |
+| --- | --- |
+| **Not started** | They look about every five minutes, so you can publish before the start. |
+| **Live** | They look at the interval you set. |
+| **Paused** | The same, but readers see that there is a break. Use it for an interruption, such as bad weather, and not for halftime. |
+| **Ended** | They stop looking. |
+
+Change it at the top of the block or with **Change status** in the toolbar. It takes effect at once, without saving the post.
+
+## Publish an entry
+
+An entry can have:
+
+- **A minute.** A number, such as 45+2, gets its prime. Any other text is shown as you type it. Without one, the entry shows the time.
+- **Text**, with bold, italic and links.
+- **An image** from the Media Library. Embeds, such as a video, do not work.
+- **A type**, such as Goal or VAR review. Goals, cards and substitutions also take a **team** and a **player**.
+- **A star**, which makes it a key event.
+
+Choose **Publish Entry**, or press Command and Enter, or Control and Enter on Windows. You do not save the post.
+
+What a goal, a card or a substitution does to the other blocks is on [Cover a match live](/cover/live/).
+
+## Correct an entry
+
+Open its **Options** menu and choose **Edit**. There you can change everything, also its place: the clock is **Change publishing time**.
+
+## Take an entry back
+
+Choose **Delete** in the same menu, and **Undo** if that was a mistake. Later, **Recently Deleted** at the end of the live blog has the last 20, for 30 days.
+
+<Shot src={ picture2 } alt="The end of a live blog in the editor, with Recently Deleted open and a Restore button beside an entry" />
+
+## Settings
+
+| Setting | What it does |
+| --- | --- |
+| **Order** | Newest or oldest entry first. Oldest first reads better once it is over. |
+| **Entries per page** | How many show before **Load more**. 0 shows them all. |
+| **Show types** | The small labels, such as Goal. |
+| **Show key events** | The list of starred entries at the top, one short line each. Off by itself when a timeline in the post shows them. |
+| **Time** | The minute as you typed it, or the time of publishing for every entry. |
+| **Update interval** | How often open pages look for news: 30, 60 or 120 seconds. |
+| **Type labels**, under **Advanced** | Other names for the types, in this live blog only. |
+
+The settings are saved with the post, except for the type labels, which change at once.
+
+## Turn it into ordinary blocks
+
+When it is over, you can keep the live blog as it is. It makes no more requests.
+
+To edit it as text, or to keep it without the plugin, choose **Convert to blocks** in the block's **Options** menu. The entries become paragraphs and images, with a list of the key events if the live blog shows one. The scoreboard, timeline and lineups that followed it keep what they showed. Save the post to make it so. Until then, **Undo** brings the live blog back.
+
+## On small screens, and with a screen reader
+
+The feed is one column, so it fits any screen. New entries are announced with one short message, such as the score and the number of updates, not read out one by one. The page does not jump while somebody is reading: they get a button to the new entries. The pulsing dot stops for people who ask their device for less motion.
+
+This was tested with a keyboard and with automated checks, not with a screen reader. If you use one, [a report](https://github.com/thomasguillot/gaffr/issues) helps.
+
+## See it in Gunnr
+
+Gunnr is a theme made to go with Gaffr. The block does not need it. <CrossLink to="gunnr" path="/match-day/#live-blog">See it on a match day page in Gunnr</CrossLink>.
+
+## Style it
+
+Colors, type, spacing and borders are in the block's **Styles** settings. The buttons take the look of your theme. For a whole theme, use `gaffr/liveblog` in `theme.json`. [Gaffr in your theme](/theming/) shows how, and the [style reference](/reference/) has every property, class name and [attribute](/reference/#live-blog) of the block.

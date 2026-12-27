@@ -1,0 +1,289 @@
+---
+title: "Recipes"
+description: "Short answers with code to copy, for theme makers."
+path: "recipes"
+source: "docs/recipes.md"
+---
+
+import Shot from 'documentation-site/slots/Shot.astro';
+import picture1 from './images/sections.png';
+
+Put CSS in your theme's stylesheet, or in `styles.css` in `theme.json`. Put PHP in `functions.php`. Every property and class name here is in the [reference](/reference/).
+
+
+
+## Dark sections
+
+Nothing to do. Put the block in a group with a background and a text color, and it follows the text color.
+
+<Shot src={ picture1 } alt="A scoreboard and a table in a light page, a dark group and a colored group" />
+
+It stops following when you set a property to a fixed color. This panel stays light in a dark group, with light text on it:
+
+```css
+:root {
+	--gaffr-surface: #f4f4f4;
+}
+```
+
+Mix from the text color instead:
+
+```css
+:root {
+	--gaffr-surface: color-mix(in oklab, currentColor 8%, transparent);
+	--gaffr-line: color-mix(in oklab, currentColor 30%, transparent);
+}
+```
+
+An accent color often needs a second value for dark sections. Set it on the class of your section style:
+
+```css
+:root {
+	--gaffr-accent: #0a6b3d;
+}
+
+.is-style-section-dark {
+	--gaffr-accent: #7fdca4;
+}
+```
+
+## Square
+
+```css
+:root {
+	--gaffr-radius: 0;
+	--gaffr-number-radius: 0;
+	--gaffr-bar-radius: 0;
+}
+```
+
+## Pills
+
+```css
+:root {
+	--gaffr-radius: 12px;
+	--gaffr-chip-radius: 99px;
+}
+```
+
+## A custom kind
+
+A kind is the label with an icon on a live blog entry or a timeline event. The key is saved with the entry, so do not change it later. Start it with the name of your theme or plugin, and never remove the kinds of Gaffr.
+
+```php
+add_filter(
+	'gaffr_kinds',
+	function ( $kinds ) {
+		$kinds['matchday-penalty'] = array(
+			'label' => __( 'Penalty', 'matchday' ),
+			'icon'  => '<svg class="gaffr-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4 5h16v14h-1.5V6.5h-13V19H4z"/><circle cx="12" cy="16" r="2.5"/></svg>',
+		);
+		return $kinds;
+	}
+);
+```
+
+The icon is SVG on a grid of 24 by 24, or one of the [icon names](/reference/#class-names). Keep the class `gaffr-icon` and `aria-hidden`. Shapes are allowed, scripts and styles are removed.
+
+If the theme goes away, entries of this kind stay and lose their chip. Put the filter in a small plugin when the kind has to outlive the theme.
+
+## Another icon or label for a kind
+
+```php
+add_filter(
+	'gaffr_kinds',
+	function ( $kinds ) {
+		$kinds['full-time']['label'] = __( 'Final whistle', 'matchday' );
+		$kinds['kick-off']['icon']   = 'goal';
+		return $kinds;
+	}
+);
+```
+
+People can still rename a kind for one live blog in the editor. An icon that belongs to no kind, such as the star of a pinned entry, has a filter of its own:
+
+```php
+add_filter(
+	'gaffr_icons',
+	function ( $icons ) {
+		$icons['star'] = '<path d="M6 4h12v16l-6-4-6 4z"/>';
+		return $icons;
+	}
+);
+```
+
+## A color per kind
+
+```css
+.gaffr-chip--goal {
+	--gaffr-chip-background: #0a6b3d;
+	--gaffr-chip-border: #0a6b3d;
+	--gaffr-chip-color: #fff;
+}
+```
+
+This works for your own kinds too, with `.gaffr-chip--matchday-penalty`. For a whole live blog entry, use `.gaffr-liveblog__entry--goal`.
+
+## Custom zones
+
+A table has up to four zones. The colors are properties, and each zone keeps its own pattern, so that color is never the only difference:
+
+```css
+:root {
+	--gaffr-zone-1: #1f6feb;
+	--gaffr-zone-2: #8250df;
+}
+```
+
+To give new tables your own zone names, add a block variation that is the default:
+
+```php
+add_filter(
+	'get_block_type_variations',
+	function ( $variations, $block_type ) {
+		if ( 'gaffr/standings' === $block_type->name ) {
+			$variations[] = array(
+				'name'       => 'matchday',
+				'title'      => __( 'Standings', 'matchday' ),
+				'isDefault'  => true,
+				'attributes' => array(
+					'zones' => array(
+						array(
+							'slug'  => 'zone-1',
+							'label' => __( 'Quarterfinals', 'matchday' ),
+						),
+						array(
+							'slug'  => 'zone-2',
+							'label' => __( 'Best third place', 'matchday' ),
+						),
+					),
+				),
+			);
+		}
+		return $variations;
+	},
+	10,
+	2
+);
+```
+
+Tables that are already in posts keep their names. People can still rename a zone in the editor.
+
+## Other defaults for a block
+
+A block variation that is the default sets what a new block starts with. Blocks that are already in posts do not change.
+
+```php
+add_filter(
+	'get_block_type_variations',
+	function ( $variations, $block_type ) {
+		if ( 'gaffr/liveblog' === $block_type->name ) {
+			$variations[] = array(
+				'name'       => 'matchday',
+				'title'      => __( 'Live Blog', 'matchday' ),
+				'isDefault'  => true,
+				'attributes' => array(
+					'perPage'  => 20,
+					'interval' => 30,
+				),
+			);
+		}
+		return $variations;
+	},
+	10,
+	2
+);
+```
+
+Do not change the defaults with `register_block_type_args`. The editor would keep the old ones, and posts would show something else than the editor does.
+
+## A sticky header
+
+The button that says how many updates are new sticks to the top of the screen. Tell it how tall your header is:
+
+```css
+:root {
+	--gaffr-sticky-offset: calc(var(--wp-admin--admin-bar--height, 0px) + 5rem);
+}
+```
+
+Links from the key events to an entry stop at the same height.
+
+## Fonts for numbers
+
+```css
+:root {
+	--gaffr-font-numeric: ui-monospace, monospace;
+	--gaffr-font-weight-numeric: 600;
+}
+
+.wp-block-gaffr-scoreboard {
+	--gaffr-font-size-score: clamp(3rem, 20cqi, 7rem);
+}
+```
+
+`cqi` is a percentage of the width of the block, so the score also fits in a narrow column. To use a font of your theme, write `var(--wp--preset--font-family--slug)`. Digits get the same width when the font has tabular figures. Some fonts draw those with a slash through the zero. To turn them off, set `--gaffr-font-variant-numeric` to `lining-nums`.
+
+## Load a stylesheet only when a block is used
+
+```php
+add_action(
+	'init',
+	function () {
+		foreach ( array( 'scoreboard', 'standings' ) as $block ) {
+			wp_enqueue_block_style(
+				'gaffr/' . $block,
+				array(
+					'handle' => 'matchday-gaffr',
+					'src'    => get_theme_file_uri( 'assets/gaffr.css' ),
+					'path'   => get_theme_file_path( 'assets/gaffr.css' ),
+				)
+			);
+		}
+	}
+);
+```
+
+WordPress loads the file once, in the editor and on pages with one of these blocks. Without Gaffr it never loads. A theme does not have to declare support for Gaffr.
+
+## Change what a block prints
+
+WordPress has a filter for the HTML of each block. This one names the scoreboard as a region of the page:
+
+```php
+add_filter(
+	'render_block_gaffr/scoreboard',
+	function ( $html ) {
+		$tags = new WP_HTML_Tag_Processor( $html );
+		if ( $tags->next_tag() ) {
+			$tags->set_attribute( 'role', 'region' );
+			$tags->set_attribute( 'aria-label', __( 'Score', 'matchday' ) );
+		}
+		return $tags->get_updated_html();
+	}
+);
+```
+
+[`WP_HTML_Tag_Processor`](https://developer.wordpress.org/reference/classes/wp_html_tag_processor/) changes attributes safely. An element around a block works too, but then the block can no longer be wide or full width. Do not remove or rename elements of a live blog, or of a scoreboard, timeline or lineup that follows one: the script looks for them. New entries come from the server without this filter, so a change to the HTML of an entry would be gone after an update.
+
+## A classic theme
+
+The blocks work in the block editor of a classic theme. Add the wide and full width, and set the properties in the theme's stylesheet:
+
+```php
+add_action(
+	'after_setup_theme',
+	function () {
+		add_theme_support( 'align-wide' );
+	}
+);
+```
+
+```css
+.entry-content {
+	--gaffr-accent: #0a6b3d;
+	--gaffr-font-display: Georgia, serif;
+}
+```
+
+A classic theme often styles every `button`, `table` and `dl`. Gaffr resets what it needs. If a rule with a high specificity still gets through, exclude the blocks from it with `:not([class*="gaffr-"])`.

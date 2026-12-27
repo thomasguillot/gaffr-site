@@ -1,0 +1,43 @@
+---
+title: "Data and removal"
+description: "Where Gaffr keeps what you type, and what happens when it is gone."
+path: "develop/data"
+source: "docs/develop/data.md"
+---
+
+## What is where
+
+| What | Where |
+| --- | --- |
+| Entries of a live blog | One post each, of the type `gaffr_entry`. They belong to the post with the block and have no page of their own. |
+| The status, type labels, scores typed into a scoreboard that follows, and what is published for a block of another plugin without saving the post | Fields of the post with the block |
+| Everything else you type in a block | In the content of the post, like any block |
+
+Nothing leaves your site. Gaffr has no account, no tracking and no server of its own.
+
+## Copy and move
+
+- **Export and import.** The WordPress exporter takes the entries along. Pictures can end up with another one's number on a site that already has content, so check them.
+- **Duplicate a post.** The copy of a live blog starts empty.
+- **Synced patterns.** A live blog inside one cannot take entries. WordPress locks what is in it. Detach the pattern first.
+
+## Delete
+
+- A deleted entry waits 30 days in **Recently Deleted**.
+- Deleting a post for good deletes its entries.
+
+## Turn the plugin off
+
+Deactivated, the blocks print nothing and the rest of the page stays as it is. Activate Gaffr again and they are back.
+
+To keep a live blog without the plugin, [convert it to ordinary blocks](/blocks/live-blog/#turn-it-into-ordinary-blocks) first. The other blocks have no such option. Copy what you need as text.
+
+## Remove everything
+
+Deleting the plugin keeps your entries, in case you come back. To delete them too, add this to `wp-config.php` **before** you delete the plugin:
+
+```php
+define( 'GAFFR_REMOVE_DATA', true );
+```
+
+There is no way back from this one, except your backup.

@@ -1,0 +1,50 @@
+---
+title: "Match Timeline"
+description: "The key moments of a match, minute by minute, on the side of the team they belong to."
+path: "blocks/timeline"
+source: "docs/blocks/timeline.md"
+---
+
+import BlockExample from '/src/slots/BlockExample.astro';
+import Shot from 'documentation-site/slots/Shot.astro';
+import CrossLink from 'documentation-site/slots/CrossLink.astro';
+import picture1 from '../images/timeline-new.png';
+
+<BlockExample block="timeline" />
+
+## Type the events
+
+<Shot src={ picture1 } alt="A timeline in the editor with three goals, and the menu Change type open on the last one" />
+
+1. Add the **Match Timeline** block and choose **Add Event**.
+2. Type the minute and what happened.
+3. In the toolbar, choose the type with **Change type**, and the side with **Change team**: **Home team**, **Away team** or **Both teams**, for something like halftime.
+4. Add the next one with the **+** in the toolbar.
+
+Events stay in the order you put them. Move one with the arrows in the toolbar.
+
+The team names come from the scoreboard in the same post. Click one to type another.
+
+## Let it follow a live blog
+
+An empty timeline in a post with a [Live Blog](/blocks/live-blog/) shows its key events: the entries with a star. A goal gets the star by itself. The timeline has only the facts, such as **Goal** and the player. The sentence stays in the live blog, whose own list of key events goes away, so nothing is on the page twice. To have both, turn on **Show key events** in the live blog.
+
+It puts them in the order of play. An entry for 45+2 that you publish at 46 still goes before the second half.
+
+A timeline that already has events of its own keeps them. To switch, use **Change source** in the toolbar. **Entered manually** starts an empty timeline of your own, and **Live blog** goes back.
+
+## Settings
+
+**Type labels**, under **Advanced**, renames the types in this timeline.
+
+## On small screens, and with a screen reader
+
+On a narrow screen the events are in one column. Screen readers hear the minute, the team and the type before the text, so the side is never only a matter of position.
+
+## See it in Gunnr
+
+Gunnr is a theme made to go with Gaffr. The block does not need it. <CrossLink to="gunnr" path="/match-day/#match-timeline">See it on a match day page in Gunnr</CrossLink>.
+
+## Style it
+
+Colors, type, spacing and borders are in the block's **Styles** settings. For a whole theme, use `gaffr/timeline` in `theme.json`. [Gaffr in your theme](/theming/) shows how, and the [style reference](/reference/) has every property, class name and [attribute](/reference/#match-timeline) of the block.

@@ -1,0 +1,75 @@
+---
+title: "When something goes wrong"
+description: "Short answers for the middle of a match. Nothing here needs a developer."
+path: "cover/trouble"
+source: "docs/cover/trouble.md"
+---
+
+import Shot from 'documentation-site/slots/Shot.astro';
+import picture1 from '../images/live-blog-deleted.png';
+import picture2 from '../images/scoreboard-typed.png';
+
+## My entry did not go out
+
+The block says why, and keeps what you wrote. If it says **Unable to connect**, wait for your connection and choose **Publish Entry** again.
+
+If you closed the window or the computer restarted, open the post again in the same browser. The entry you were writing is still in the field.
+
+If the block is not sure whether an entry arrived, it says that it may not have been published. Look at the post on your phone before you send it again.
+
+## I published a mistake
+
+Open the entry's **Options** menu and choose **Edit**. Open pages get the correction at their next check, and so do the scoreboard, the timeline and the lineup.
+
+## I deleted the wrong entry
+
+Choose **Undo** in the message at the bottom of the screen. If it is gone, choose **Recently Deleted** at the end of the live blog, then **Restore**. Entries wait there for 30 days.
+
+<Shot src={ picture1 } alt="The end of a live blog in the editor, with Recently Deleted open and a Restore button beside an entry" />
+
+## The score is wrong
+
+- **A goal is missing.** Look for *Not in the score* under the entry, choose **Edit** and pick the team.
+- **It went to the wrong team.** Edit the entry and choose the other one. For an own goal, choose the team that gets it.
+- **A goal was taken away.** Edit it and change the type to **VAR review**, or delete it.
+- **You need it right this second.** Click the number in the scoreboard, type the right one and choose **Update Score**.
+
+<Shot src={ picture2 } alt="A scoreboard with a typed status, and a notice: Readers do not see your changes yet, with an Update Score button" />
+
+A number you typed has a mark, and stays until you choose **Use Live Blog** in the toolbar. Do that once the entries are right, or the next goal will not count.
+
+## A player did not get the goal or the card
+
+The name in the entry has to fit one name in the lineup. The editor says so when it fits none, or more than one. Edit the entry and pick the player from the list.
+
+If the goals of one team show up on the other, select the lineup and set the right team with **Change side** in the toolbar.
+
+## Readers say nothing is moving
+
+Check these in order:
+
+1. **Is the post published?** Entries on a draft reach nobody.
+2. **Is the live blog set to Live?** At **Not started**, open pages look only about every five minutes.
+3. **Have they waited a minute?** That is the usual interval.
+4. **Is the post private or behind a password?** Then new entries need a reload.
+5. **Does a new visitor see the entry, but an open page does not?** Something between your site and the readers keeps old answers. Send your host to [Caching and big audiences](/develop/caching/).
+
+## I ended it too early
+
+Set it back to **Live**. Readers who had the page open have to reload it, because their pages stopped asking.
+
+## The match is delayed, or stopped
+
+Set the live blog to **Paused**. Pages keep asking, so readers hear about it when it goes on. To say why, publish an entry, or type it on the scoreboard in place of the minute.
+
+## Somebody took over my post
+
+WordPress lets one person at a time edit a post. Your entries are safe. Take over again when they are done, or see [Work with other editors](/cover/together/).
+
+## The live blog is gone from the post
+
+Choose **Undo**. If the post was saved without it, open the **Post** tab in the sidebar, choose **Revisions** and go back to the version that had it. The entries were never deleted, and come back with the block.
+
+## The whole site is slow
+
+Set **Update interval** to 120 seconds in the block's settings and save the post. Readers who arrive after that ask half as often. Then call your host, with [this page](/develop/caching/) open.

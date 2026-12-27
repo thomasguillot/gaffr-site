@@ -1,0 +1,41 @@
+---
+title: "Match Stats"
+description: "Two teams compared in numbers, with a bar for each."
+path: "blocks/match-stats"
+source: "docs/blocks/match-stats.md"
+---
+
+import BlockExample from '/src/slots/BlockExample.astro';
+import Shot from 'documentation-site/slots/Shot.astro';
+import CrossLink from 'documentation-site/slots/CrossLink.astro';
+import picture1 from '../images/match-stats-new.png';
+
+<BlockExample block="match-stats" />
+
+## Add it
+
+<Shot src={ picture1 } alt="Match stats in the editor, with possession and shots filled in and shots on target still empty" />
+
+1. Add the **Match Stats** block. It starts with possession, shots and shots on target.
+2. Type a value on each side. The bars follow. 55% and 9 both work.
+3. Click a name to change it, or choose **Add stat** for another row.
+
+The team names come from the scoreboard in the same post, until you type your own.
+
+These numbers do not come from a live blog. During a match, change them and save the post. Readers see them when they load the page.
+
+## Which ones to show
+
+Three or four that tell the story of this match. A table of twelve gets the same look as a table of none.
+
+## On small screens, and with a screen reader
+
+The bars get shorter and the numbers stay. The bars are only a drawing of the numbers, so screen readers hear the name and the two values.
+
+## See it in Gunnr
+
+Gunnr is a theme made to go with Gaffr. The block does not need it. <CrossLink to="gunnr" path="/match-day/#match-stats">See it on a match day page in Gunnr</CrossLink>.
+
+## Style it
+
+Colors, type, spacing and borders are in the block's **Styles** settings. For a whole theme, use `gaffr/match-stats` in `theme.json`. [Gaffr in your theme](/theming/) shows how, and the [style reference](/reference/) has every property, class name and [attribute](/reference/#match-stats) of the block.

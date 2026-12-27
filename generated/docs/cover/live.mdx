@@ -1,0 +1,105 @@
+---
+title: "Cover a match live"
+description: "A match day from start to finish. Type a goal once, and the scoreboard, the timeline and the lineup follow."
+path: "cover/live"
+source: "docs/cover/live.md"
+---
+
+import Shot from 'documentation-site/slots/Shot.astro';
+import picture1 from '../images/live-blog-goal.png';
+import picture2 from '../images/live-blog-score.png';
+
+This page uses four blocks in one post. If you have not used the live blog yet, start with [your first live blog](/first-live-blog/).
+
+## The day before
+
+Create a post and add the blocks in the order you like. This one works well:
+
+1. **[Scoreboard](/blocks/scoreboard/).** Type the two teams, the competition and the venue. Add the crests if you have them.
+2. **[Live Blog](/blocks/live-blog/).** Leave it at **Not started**.
+3. **[Match Timeline](/blocks/timeline/).** Leave it empty. It says that there are no key events yet, which is true.
+4. **[Lineup](/blocks/lineup/)**, twice. Choose the formations and type the team names. The players can wait for the team sheet.
+
+You do not have to connect anything. The other blocks follow the live blog in the same post, whichever you added first.
+
+## An hour before
+
+Publish the post. Readers see the teams with a **v** between them, and **Not started**.
+
+When the team sheets arrive, paste each one into its lineup. Click the first player and paste lines such as these:
+
+```text
+1 Wexley
+2 Osterman (C)
+5 Quill
+Substitutes
+13 Adair
+```
+
+The names go on the field from the goalkeeper up, **(C)** marks the captain, and what comes after **Substitutes** goes there. Save the post, because lineups are part of it.
+
+You can already publish entries, such as the team news. Leave out the minute, and they show the time.
+
+## Kickoff
+
+Set the live blog to **Live**, and publish an entry of the type **Kickoff** with the minute 1.
+
+From now on you only publish entries. You do not save the post.
+
+## A goal
+
+1. Type the minute and what happened. If you forget the minute during play, the block asks once.
+2. Choose **Type**, then **Goal**.
+3. Choose the team.
+4. Start typing the player. The names come from the lineup.
+5. Choose **Publish Entry**.
+
+<Shot src={ picture1 } alt="An entry for a goal, with the team Port Ellery chosen and the player Brandvold suggested after three letters" />
+
+That one entry does all of this:
+
+- the scoreboard counts it, lists the scorer and shows the minute;
+- the timeline puts it on the side of its team;
+- the player gets a ball in the lineup.
+
+<Shot src={ picture2 } alt="The scoreboard in the editor: 1–1 after 51 minutes, with Kerrigan and an own goal by Molina-Tate under the teams" />
+
+For an own goal, choose the team that **gets** the goal, and type **(og)** after the player. For a penalty, choose the name with **(pen)**, or type it. The scoreboard shows it after the minute.
+
+A goal without a team is not counted. The editor says so under the entry.
+
+## Everything else you can publish
+
+| Type | What follows |
+| --- | --- |
+| **None** | Nothing. Most of a live blog is this. |
+| **Goal** | Score, scorers, timeline and lineup |
+| **Yellow card**, **Red card** | The player in the lineup. The second yellow card of a player says so everywhere. |
+| **Substitution** | **Player on** and **Player off** get an arrow and the minute in the lineup |
+| **VAR review** | Nothing by itself. It is there to say that everybody is waiting. |
+| **Kickoff**, **Halftime**, **Full time** | The scoreboard shows the words in place of the minute. Halftime and Full time print the score by themselves. |
+
+An entry shows in the timeline when it is a key event. A goal, a red card and a second yellow card are from the start. For the rest, choose the star.
+
+If the video assistant takes a goal away, edit the goal and change its type to **VAR review**. The score goes back by itself.
+
+## Halftime and after
+
+Publish **Halftime** with the minute 45+2, or whatever it was. For the second half, publish another **Kickoff** with the minute 46.
+
+An entry you publish late goes to the right place in the timeline, because the minute decides. The feed keeps the order in which you published.
+
+## The final whistle
+
+1. Publish **Full time**.
+2. Set the live blog to **Ended**.
+
+The scoreboard says Full time, and open pages stop asking for news. The live blog stays in the post as a record. If you would rather have ordinary paragraphs, see [Turn it into ordinary blocks](/blocks/live-blog/#turn-it-into-ordinary-blocks).
+
+## Next
+
+<Cards>
+<Card title="When something goes wrong" href="/cover/trouble/" description="Short answers for the middle of a match. Nothing here needs a developer." />
+<Card title="Work with other editors" href="/cover/together/" description="What two people can do in one live blog, and where WordPress gets in the way." />
+<Card title="Write a match report" href="/cover/report/" description="The same blocks, typed by hand, for a match that is over." />
+</Cards>

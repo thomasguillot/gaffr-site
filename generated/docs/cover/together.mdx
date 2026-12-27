@@ -1,0 +1,54 @@
+---
+title: "Work with other editors"
+description: "What two people can do in one live blog, and where WordPress gets in the way."
+path: "cover/together"
+source: "docs/cover/together.md"
+---
+
+import Shot from 'documentation-site/slots/Shot.astro';
+import picture1 from '../images/live-blog-conflict.png';
+
+The live blog is made for several people. WordPress is not: it lets one person at a time have a post open.
+
+## What happens
+
+Somebody has the live post open. When a second person opens it, WordPress says **This post is already being edited** and offers **Take over** or **Exit editor**. Taking over locks the first person out.
+
+Nothing that was published is lost. Entries are saved one by one, not with the post.
+
+## What works without a change
+
+- **One person, several windows.** Your laptop and your phone, both signed in as you, can have the post open together. An entry from one shows in the editor of the other within 10 seconds. Readers wait for their own interval, usually a minute.
+- **Taking turns.** Agree on a minute, and let the second person take over.
+- **One person types, the others send.** A chat between the press box and the desk is still hard to beat.
+
+## If two of you edit the same entry
+
+The second one to save is asked which version to keep.
+
+<Shot src={ picture1 } alt="A notice above an entry: Someone else changed this entry while you were editing it, with the buttons Keep Mine and Use Theirs" />
+
+**Keep Mine** replaces what the other person wrote. **Use Theirs** drops your change. The same question comes with **Restore Entry** or **Publish as New Entry** when the other person has deleted it.
+
+## Let several people in at once
+
+A site can turn the lock off. This is for whoever looks after your site's code. Put it in a small plugin:
+
+```php
+add_filter( 'show_post_locked_dialog', '__return_false' );
+add_action( 'admin_init', function () {
+	remove_filter( 'heartbeat_received', 'wp_refresh_post_lock', 10 );
+} );
+```
+
+It takes away a protection, so know what you give up:
+
+- It applies to **every** post, not only live ones.
+- The post itself is no longer protected. Whoever saves last wins, with all blocks as they have them.
+- Entries, the status, and a score typed into a scoreboard that follows the live blog are safe. They are not saved with the post.
+
+So agree on a rule: one person saves the post, the others only publish entries.
+
+## Send entries from somewhere else
+
+The lock does not apply to the [REST API](/develop/rest-api/). A developer can build a form, a chat command or an app that publishes entries for several people.

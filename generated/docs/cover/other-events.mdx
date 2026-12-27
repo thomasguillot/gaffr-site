@@ -1,0 +1,44 @@
+---
+title: "Live events other than soccer"
+description: "An election night, a race, a concert, a storm. The live blog does not care what it is about."
+path: "cover/other-events"
+source: "docs/cover/other-events.md"
+---
+
+import Shot from 'documentation-site/slots/Shot.astro';
+import picture1 from '../images/live-blog-laps.png';
+
+Gaffr is a soccer plugin, but only the blocks around the live blog know that. Use the [Live Blog](/blocks/live-blog/) alone and nothing on the page mentions a ball.
+
+## Set it up
+
+1. Add the **Live Blog** block and publish the post.
+2. Turn off **Show types** in the block's settings if you do not need them.
+3. Set it to **Live** and publish entries.
+
+## Say when it happened
+
+The **Minute** field takes any text.
+
+| You type | Readers see |
+| --- | --- |
+| Nothing | The time you published the entry |
+| `Lap 34` | Lap 34 |
+| `Precinct 12` | Precinct 12 |
+| `13` | 13′, because a number is a minute |
+
+<Shot src={ picture1 } alt="A live blog of a race, with an entry marked Lap 34 above one marked Lap 1" />
+
+If every entry should show the time, set **Time** to **Time of publishing** in the block's settings.
+
+## Use your own types
+
+**Type labels**, under **Advanced** in the block's settings, renames the types for this live blog. Kickoff can become Start, and Full time can become Result. Leave the names of the ones you do not use alone.
+
+Mark what matters with the star. Those entries are listed together at the top, which is what somebody who arrives at ten in the evening wants.
+
+## Another sport
+
+A scoreboard typed by hand works for any two teams, and so do [Match Stats](/blocks/match-stats/) and [Standings](/blocks/standings/), where you can rename the columns or turn them off. A [lineup](/blocks/lineup/) can have any number of players, a plain field or none.
+
+Points that are not worth one, such as a try, need a small plugin. For rugby there is one, [Gaffr Rugby](https://github.com/thomasguillot/gaffr-extensions/tree/main/rugby), and for motor racing [Gaffr Racing](https://github.com/thomasguillot/gaffr-extensions/tree/main/racing). For another sport, a developer can [write one](/add-another-sport/).

@@ -1,0 +1,170 @@
+---
+title: "Gaffr in your theme"
+description: "How the blocks get their look, and how to make them yours."
+path: "theming"
+source: "docs/theming.md"
+---
+
+import Shot from 'documentation-site/slots/Shot.astro';
+import picture1 from './images/before-after.png';
+
+This page takes you from an empty child theme to a styled live match in about ten minutes. You need a site with WordPress 7.2, Gaffr and the Twenty Twenty-Five theme.
+
+<Shot src={ picture1 } alt="The same live match in Twenty Twenty-Five as it is, and with the child theme from this page" />
+
+## How the blocks get their look
+
+Gaffr starts from what every theme has:
+
+- Text, icons, lines and panels come from the text color around the block. A block in a dark section turns light by itself.
+- Text uses the font, size and line height around the block. Team names use the theme's font with the slug `heading`, if there is one.
+- Links in live blog entries use the theme's link style.
+- The buttons of a live blog use the theme's button style, from `elements.button` in `theme.json`.
+- The space between the parts of a live blog is the theme's block spacing.
+
+Only a few colors are fixed: the live dot, wins and losses, and the two cards. They come with an edge that contrasts with the background.
+
+Gaffr does not guess an accent color. A color called "accent" is pale in one theme and dark in the next, so the default accent is the text color until you set one.
+
+## 1. Make a child theme
+
+Create a folder `wp-content/themes/matchday` with a `style.css`:
+
+```css
+/*
+Theme Name: Matchday
+Template: twentytwentyfive
+Version: 1.0
+*/
+```
+
+Activate it under Appearance > Themes. If you already have a theme, use that instead.
+
+## 2. Make a match to look at
+
+Add a pattern in `patterns/live-match.php`:
+
+```php
+<?php
+/**
+ * Title: Live match
+ * Slug: matchday/live-match
+ * Categories: posts
+ * Block Types: core/post-content
+ */
+?>
+<!-- wp:gaffr/scoreboard {"homeName":"Tarrow Bay","awayName":"Lantern Falls","competition":"Meridian Coast League","state":"scheduled"} /-->
+
+<!-- wp:gaffr/liveblog /-->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Lineup</h2>
+<!-- /wp:heading -->
+
+<!-- wp:gaffr/lineup {"teamName":"Tarrow Bay","formation":"4-3-3"} /-->
+```
+
+Create a post, open the inserter, and pick **Live match** under Patterns > Posts. Then:
+
+1. Type the names of the starting players in the lineup.
+2. Publish the post.
+3. Set the live blog to **Live** and publish a few entries. Give one the type Goal and choose its team: the scoreboard in the post counts it by itself.
+
+Leave `liveblogId` out of your patterns. The editor gives each new live blog its own ID.
+
+## 3. Style it
+
+Add a `theme.json`:
+
+```json
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"styles": {
+		"css": ":root { --gaffr-accent: #b3401a; --gaffr-radius: 0; --gaffr-chip-radius: 99px; --gaffr-minute-color: #b3401a; --gaffr-font-numeric: var(--wp--preset--font-family--fira-code); }",
+		"color": { "background": "#f6f1e4", "text": "#1d2a22" },
+		"blocks": {
+			"gaffr/scoreboard": {
+				"color": { "background": "#14432e", "text": "#f6f1e4" },
+				"spacing": { "padding": "2rem 1rem" },
+				"css": "--gaffr-font-size-score: clamp(3.5rem, 22cqi, 8rem); --gaffr-font-weight-numeric: 600;"
+			},
+			"gaffr/lineup": {
+				"css": "--gaffr-pitch: #14432e; --gaffr-pitch-color: #f6f1e4; --gaffr-pitch-line: #f6f1e466;"
+			},
+			"gaffr/player-card": {
+				"border": { "width": "3px", "style": "solid", "color": "#1d2a22" }
+			},
+			"gaffr/standings": {
+				"typography": { "fontSize": "var:preset|font-size|medium" }
+			}
+		}
+	}
+}
+```
+
+Reload the post. That is the picture at the top of this page, and it works in the editor too.
+
+There are two kinds of settings in this file:
+
+- **Keys that every block has**, such as `color`, `spacing` and `typography`. They style the block as a whole. People can still change them for one block in the editor.
+- **Custom properties** that start with `--gaffr-`, in `css`. They style the parts inside a block. Set them once for all blocks on `:root`, or for one block in the `css` of that block.
+
+The [reference](/reference/) lists all of them. While Gaffr is not active, WordPress skips the `gaffr/` blocks in this file.
+
+## 4. Add a block style
+
+A block style is a look that people can pick in the editor. Add `styles/blocks/ticket.json`:
+
+```json
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Ticket",
+	"slug": "ticket",
+	"blockTypes": [ "gaffr/scoreboard" ],
+	"styles": {
+		"color": { "background": "#f2c14e", "text": "#1d2a22" },
+		"border": { "width": "3px", "style": "dashed", "color": "currentColor" }
+	}
+}
+```
+
+Select a scoreboard, open the **Styles** tab of the sidebar and choose **Ticket**.
+
+## Where to go when that is not enough
+
+Use the first one that does the job:
+
+1. `theme.json`, for a block as a whole.
+2. Custom properties, for the parts inside it.
+3. Class names, for a detail that has no property. See [class names](/reference/#class-names).
+4. A filter, for what is printed. See [recipes](/recipes/).
+
+There are no template files to override. A copied template stops getting fixes, and live updates have to match what the server prints.
+
+## The contract
+
+From version 1.0, Gaffr follows [semantic versioning](https://semver.org/). These are public:
+
+| Public | What you can rely on |
+| --- | --- |
+| Block names, attributes and selectors | Listed in the reference. Saved content keeps working. |
+| theme.json keys | Listed per block in the reference. |
+| Custom properties | Name and purpose. |
+| Class names | Name, and the part of the block it is on. |
+| Filters and actions | Name, and the order and type of the parameters. |
+
+**A minor release may** add to any of these, add parameters at the end of a hook, and improve a default value. It may also change tag names, or put an element inside another one, so select by class name and not by `div > span`.
+
+**A minor release will not** rename or remove anything in the reference, or give it another meaning.
+
+**Before a major release removes something**, a minor release says so in the changelog, and the old name works until then.
+
+These are not public, and can change at any time:
+
+- PHP functions, and post meta that starts with `_gaffr_`.
+- Custom properties that start with `--_`, and `data-` attributes.
+- JavaScript. There is no front-end API. Use the PHP actions to react to an entry.
+- The `/updates` route, which is made for the plugin's own script. The [other REST routes](https://github.com/thomasguillot/gaffr/blob/main/README.md#routes) keep their address, method and permissions within `gaffr/v1`, and may return more fields.
+- The HTML inside a REST response.

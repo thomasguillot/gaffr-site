@@ -1,0 +1,93 @@
+---
+title: "Standings"
+description: "A league table with zones for promotion and relegation."
+path: "blocks/standings"
+source: "docs/blocks/standings.md"
+---
+
+import BlockExample from '/src/slots/BlockExample.astro';
+import Shot from 'documentation-site/slots/Shot.astro';
+import CrossLink from 'documentation-site/slots/CrossLink.astro';
+import picture1 from '../images/standings-new.png';
+import picture2 from '../images/standings-toolbar.png';
+import picture3 from '../images/standings-phone.png';
+
+<BlockExample block="standings" />
+
+## Create a table
+
+<Shot src={ picture1 } alt="The empty block, with a field for the number of teams and a Create Table button" />
+
+1. Add the **Standings** block to a post or page.
+2. Set the number of teams and choose **Create Table**.
+3. Type in the table. Leave **GD** empty: it follows from **F** and **A**. If your league has corrected it, type the number, and empty the cell to go back. Press Tab for the next cell, or Enter for the same column in the next row. Enter in the last row adds a team.
+
+### Paste one from a spreadsheet
+
+Copy the cells and paste them into the block. The first column with names becomes the team, and the rest fill the columns in order. With a heading row, the headings decide what goes where. If it is not clear what a column has, nothing is pasted and the editor says so: add headings such as Team, P, W, D, L and Pts. Goals for and against can be in two columns or in one, such as 36:18. The difference is worked out if it is missing.
+
+A **Table** block with columns that are just as clear can become Standings too: select it, choose its icon in the toolbar and pick **Standings**.
+
+### Show the last results
+
+Turn on **Form** under **Columns** in the sidebar. It is a column after the points, or a line under the name of the team where the table is narrow. Type a letter for each result, such as WWDLW, with the newest at the end. After the next round, add one letter: only the last five stay. A column Form or Last 5 comes along when you paste a table to start one, or once Form is on.
+
+Readers see the colored letters of the [Form Guide](/blocks/form-guide/), and screen readers hear the results in words.
+
+### Show who went up or down
+
+Turn on **Movement** under **Columns**. Next to the position, a mark says whether a team is higher, lower or, in gray, in the same place as before the round. You do not have to type anything: when a team gets a higher number in **P** than any team had, a new round starts, and the block remembers the order from before. The first number of a team does not start one, and neither do matches on other days and corrections. Put the table in the new order as usual, with **Sort by points**.
+
+A table that has seen no round yet has no marks. It remembers the order also while **Movement** is off, so you can turn it on later. A team that joins gets its mark in the next round, and a new season starts without any.
+
+To say something else, click the mark and type **+2**, **-1** or **0**. Empty it to go back. What you typed goes away when the next round starts. This is also the way for a league without rounds. A column Movement with numbers or arrows comes along when you paste a table to start one, or once Movement is on.
+
+Screen readers hear "Up 2 places", "Down 1 place" or "No change".
+
+## Update it after a round
+
+Click a team, then open **Edit table** in the toolbar to insert, move, highlight or delete it.
+
+<Shot src={ picture2 } alt="A table in the editor, with the Edit table menu open on the second team" />
+
+**Sort by points** puts the table in order. Teams level on points are sorted by goal difference. Those level on both keep the order they have, so move them by hand if your league uses another rule.
+
+To show a crest, click the team and choose **Add crest**.
+
+### Say when it was updated
+
+Turn on **Last updated** in the sidebar, and a line under the table says when a team, a number or the order last changed. Changes to colors, zones, crests or the rest of the post do not count. A table that has not changed since the switch exists has no line until it does. The date and time look as in the settings of your site.
+
+## Mark the zones
+
+A zone is a colored bar beside a team, such as Promotion or Relegation. Name up to four under **Zones** in the sidebar. Then click a team and pick its zone with **Change zone** in the toolbar.
+
+Each zone has its own pattern as well as a color, and screen readers hear its name after the team. The legend under the table lists only the zones in use.
+
+## Choose the columns
+
+Turn columns off under **Columns** in the sidebar. To rename one, type in the heading in the table. This also suits sports without draws or goals.
+
+The short headings are read out in full: Pts is read as Points. If you rename a column, set its full name under **Advanced**.
+
+## On small screens
+
+<Shot src={ picture3 } alt="The table on a phone, with the last results under the names, and at the width of a post" />
+
+A table shows the columns that fit in its place. On a phone those are the position, the team, **P**, **GD** and **Pts**, on one line for each team. **W**, **D**, **L**, **F** and **A** are left out, and nothing on the page brings them back. As the place gets wider, **W**, **D** and **L** come back, then **F** and **A**, and then **Form** as a column of its own. If you turn off **GD** or **P**, the next ones have room sooner. The points always show.
+
+In the editor, a narrow table looks the same until you click it. Then it shows all columns, so that you can type in each one, and scrolls sideways.
+
+A sport from another plugin can have a column with words, such as the team of a driver. Where there is no room for it, the text goes under the name.
+
+Readers cannot sort the table.
+
+
+
+## See it in Gunnr
+
+Gunnr is a theme made to go with Gaffr. The block does not need it. <CrossLink to="gunnr" path="/match-day/#standings">See it on a match day page in Gunnr</CrossLink>.
+
+## Style it
+
+Colors, type, spacing and borders are in the block's **Styles** settings. For a whole theme, use `gaffr/standings` in `theme.json`. [Gaffr in your theme](/theming/) shows how, and the [style reference](/reference/) has every property, class name and [attribute](/reference/#standings) of the block.
