@@ -9,9 +9,10 @@ import { designOf, duotonesOf, kitsOf } from './design.mjs';
 needFiles( { gaffr: [ 'gaffr.php', 'readme.txt', 'src' ], gunnr: [ 'theme.json', 'style.css', 'readme.txt' ] } );
 const [ gaffr, gunnr ] = [ 'gaffr', 'gunnr' ].map( folderOf );
 const { save, saveFont, write } = collect();
-const order = [ 'liveblog', 'scoreboard', 'timeline', 'match-stats', 'lineup', 'form-guide', 'player-card', 'standings' ];
+const order = [ 'liveblog', 'scoreboard', 'timeline', 'match-stats', 'lineup', 'form-guide', 'player-card', 'standings', 'live-scores' ];
+// A competition is a block too, but only its own screen uses it.
 const blocks = readdirSync( join( gaffr, 'src' ) )
-	.filter( ( folder ) => existsSync( join( gaffr, 'src', folder, 'block.json' ) ) )
+	.filter( ( folder ) => existsSync( join( gaffr, 'src', folder, 'block.json' ) ) && json( gaffr, 'src', folder, 'block.json' ).supports?.inserter !== false )
 	.sort( ( a, b ) => order.indexOf( a ) - order.indexOf( b ) )
 	.map( ( slug ) => {
 		const { name, title, description, keywords, attributes, supports } = json( gaffr, 'src', slug, 'block.json' );

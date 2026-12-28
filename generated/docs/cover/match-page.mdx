@@ -1,0 +1,60 @@
+---
+title: "One page for the match"
+description: "Everything about a match in one post: the score, the live blog, the other scores, the table, stats and lineups. Gaffr has two patterns for it."
+path: "cover/match-page"
+source: "docs/cover/match-page.md"
+---
+
+import Shot from 'documentation-site/slots/Shot.astro';
+
+| Pattern | What readers get |
+| --- | --- |
+| **Live Match** | One page to scroll. The other scores and the table are next to each other above the live blog, and under each other on a phone. |
+| **Live Match with Tabs** | The scoreboard, and under it the tabs Live, Stats, Lineups, Table and Scores. |
+
+Choose the first one if you are not sure. Everything is in sight, and a reader can search the page. Tabs keep a long live blog short to get around on a phone, but some readers never open them.
+
+## Add it
+
+<Shot name="match-page-1" alt="The inserter with the category Soccer open and two patterns, with the name Live Match with Tabs above the second one" />
+
+1. Create a post, open the inserter and choose **Patterns**, then **Soccer**.
+2. Choose **Live Match** or **Live Match with Tabs**. Point at a pattern to see its name.
+3. Select the live blog, and choose the [competition](/cover/competition/) and both teams in its settings, under **Competition**. The scoreboard, Live Scores and the table take them from there. You do not have to choose them again.
+4. The stats and the lineups can wait. In **Live Match**, remove what you will not fill, because its heading stays, and write an excerpt.
+
+No competition? Type the teams in the scoreboard. Remove Live Scores and the table, and their tabs. Readers see neither until there is a competition.
+
+A pattern is a start. Move, add and remove blocks as you like.
+
+## What readers notice in the tabs
+
+<Shot name="match-page-2" alt="The tabs Live, Stats, Lineups, Table and Scores on a phone, with a 3 after Live and a 1 after Scores" />
+
+- **A number after the name** says how much is new in a closed tab: entries after **Live**, and other matches with a new score after **Scores**. It goes when the tab opens. Nothing moves for it.
+- **New entries are there** when a reader comes back to the live blog, marked for a moment. There is no button to press.
+- **The score is always in sight** in the scoreboard above the tabs, and screen readers hear a goal in every tab.
+- **A link to an entry** opens the tab that has it, also when the entry is an old one.
+- **A tab with nothing in it** says so, such as "The lineups are not out yet." The tab is there from the start, so none moves when you fill it.
+- **On paper** all tabs are printed under each other.
+
+Without JavaScript the tabs are printed under each other too.
+
+## If you build the tabs yourself
+
+Use the **Tabs** block of WordPress and put any block in a tab. For the numbers, add the class `gaffr-tabs` under **Advanced** > **Additional CSS class(es)** of the Tabs block. It also sets the space between the tabs and how the open one looks.
+
+Leave the **HTML anchor** of the Tabs block empty. With one, WordPress 7.2 handles each arrow key twice, and a keyboard skips every second tab. The tabs themselves can have an anchor. The patterns use `live`, `stats`, `lineups`, `table` and `scores`, so a link that ends in `#table` opens the table.
+
+The numbers find their tabs in a second Tabs block too. Change the anchors of its tabs then: a page cannot have `live` twice.
+
+Keep the names short. Five short ones fit in one row on a phone that is 390 pixels wide. Longer ones, or a narrower phone, can take a second row. The tabs have the font of the text around them, and the Tab List block has a setting for another one.
+
+This was tested with a keyboard and with automated checks, not with a screen reader.
+
+## Next
+
+<Cards>
+<Card title="Cover a match live" href="/cover/live/" description="A match day from start to finish. Type a goal once, and the scoreboard, the timeline and the lineup follow." />
+<Card title="Cover a whole matchday" href="/cover/competition/" description="One table and one list of scores that follow every match, on every page." />
+</Cards>

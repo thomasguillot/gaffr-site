@@ -67,6 +67,38 @@ For a live blog that counts laps or something else in place of minutes, the same
 
 With `from`, the number that you counted from, nothing changes when somebody else has published another one since. The answer has the number that counts now.
 
+## Competitions
+
+These start with `/wp-json/gaffr/v1/competitions`. The number after it is the ID of the competition.
+
+<div class="scroll" role="region" aria-label="Competitions" tabindex="0">
+
+| Route | Method | Who | What it does |
+| --- | --- | --- | --- |
+| `/` | GET | Who can write posts | The competitions, with their teams. |
+| `/<id>/updates` | GET | Everyone | Scores of the round, and the table. |
+| `/<id>` | GET | Who can write posts | A round with its matches. `number` picks another one than the current. |
+| `/<id>/matches` | POST | Who can edit the posts of others | Add a match: `home` and `away` are IDs of teams, `kickoff` is a Unix timestamp. |
+| `/<id>/matches/<match>` | PUT, DELETE | The same | Change a match, or put it in the trash. |
+| `/<id>/matches/<match>/restore` | POST | The same | Bring it back. |
+| `/<id>/rounds/<number>` | PUT | The same | Give a round another `name`. |
+
+</div>
+
+One more goal for the home team:
+
+```json
+{ "add": { "home": { "score": 1 } } }
+```
+
+A score that replaces the one you have seen. If it is another one by now, the answer is a 409 with the match as it is:
+
+```json
+{ "home": { "score": 3 }, "seen": { "home": { "score": 2 } } }
+```
+
+`status` is `scheduled`, `live`, `half-time`, `full-time`, `postponed` or `abandoned`. A match that follows a live blog takes only the last two, and an empty one to follow it again. `counts` lets the score of an abandoned match stand, and `note` is for readers.
+
 ## When two people change the same entry
 
 Send the `version` you read with the change. If somebody was faster, the answer is a 409 with the entry as it is now, and nothing is overwritten.

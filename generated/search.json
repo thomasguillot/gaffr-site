@@ -259,7 +259,7 @@
 				},
 				{
 					"heading": "the-day-before",
-					"content": "Create a post and add the blocks in the order you like. This one works well:"
+					"content": "Create a post and add the pattern **Live Match**, or its version with tabs. One page for the match says which to choose. You can also add the blocks one by one, in the order you like. This one works well:"
 				},
 				{
 					"heading": "the-day-before",
@@ -457,6 +457,127 @@
 		}
 	},
 	{
+		"title": "One page for the match",
+		"description": "Everything about a match in one post: the score, the live blog, the other scores, the table, stats and lineups. Gaffr has two patterns for it.",
+		"url": "/cover/match-page/",
+		"structuredData": {
+			"contents": [
+				{
+					"content": "Keywords: match day pattern tabs live stats lineups table scores soccer football"
+				},
+				{
+					"content": "| Pattern        | What readers get                                                                                                                |\n| -------------- | ------------------------------------------------------------------------------------------------------------------------------- |\n| **Live Match** | One page to scroll. The other scores and the table are next to each other above the live blog, and under each other on a phone. |",
+					"table": "table-0"
+				},
+				{
+					"content": "| Pattern                  | What readers get                                                              |\n| ------------------------ | ----------------------------------------------------------------------------- |\n| **Live Match with Tabs** | The scoreboard, and under it the tabs Live, Stats, Lineups, Table and Scores. |",
+					"table": "table-0"
+				},
+				{
+					"content": "Choose the first one if you are not sure. Everything is in sight, and a reader can search the page. Tabs keep a long live blog short to get around on a phone, but some readers never open them."
+				},
+				{
+					"heading": "add-it",
+					"content": "Create a post, open the inserter and choose **Patterns**, then **Soccer**."
+				},
+				{
+					"heading": "add-it",
+					"content": "Choose **Live Match** or **Live Match with Tabs**. Point at a pattern to see its name."
+				},
+				{
+					"heading": "add-it",
+					"content": "Select the live blog, and choose the competition and both teams in its settings, under **Competition**. The scoreboard, Live Scores and the table take them from there. You do not have to choose them again."
+				},
+				{
+					"heading": "add-it",
+					"content": "The stats and the lineups can wait. In **Live Match**, remove what you will not fill, because its heading stays, and write an excerpt."
+				},
+				{
+					"heading": "add-it",
+					"content": "No competition? Type the teams in the scoreboard. Remove Live Scores and the table, and their tabs. Readers see neither until there is a competition."
+				},
+				{
+					"heading": "add-it",
+					"content": "A pattern is a start. Move, add and remove blocks as you like."
+				},
+				{
+					"heading": "what-readers-notice-in-the-tabs",
+					"content": "**A number after the name** says how much is new in a closed tab: entries after **Live**, and other matches with a new score after **Scores**. It goes when the tab opens. Nothing moves for it."
+				},
+				{
+					"heading": "what-readers-notice-in-the-tabs",
+					"content": "**New entries are there** when a reader comes back to the live blog, marked for a moment. There is no button to press."
+				},
+				{
+					"heading": "what-readers-notice-in-the-tabs",
+					"content": "**The score is always in sight** in the scoreboard above the tabs, and screen readers hear a goal in every tab."
+				},
+				{
+					"heading": "what-readers-notice-in-the-tabs",
+					"content": "**A link to an entry** opens the tab that has it, also when the entry is an old one."
+				},
+				{
+					"heading": "what-readers-notice-in-the-tabs",
+					"content": "**A tab with nothing in it** says so, such as \"The lineups are not out yet.\" The tab is there from the start, so none moves when you fill it."
+				},
+				{
+					"heading": "what-readers-notice-in-the-tabs",
+					"content": "**On paper** all tabs are printed under each other."
+				},
+				{
+					"heading": "what-readers-notice-in-the-tabs",
+					"content": "Without JavaScript the tabs are printed under each other too."
+				},
+				{
+					"heading": "if-you-build-the-tabs-yourself",
+					"content": "Use the **Tabs** block of WordPress and put any block in a tab. For the numbers, add the class `gaffr-tabs` under **Advanced** > **Additional CSS class(es)** of the Tabs block. It also sets the space between the tabs and how the open one looks."
+				},
+				{
+					"heading": "if-you-build-the-tabs-yourself",
+					"content": "Leave the **HTML anchor** of the Tabs block empty. With one, WordPress 7.2 handles each arrow key twice, and a keyboard skips every second tab. The tabs themselves can have an anchor. The patterns use `live`, `stats`, `lineups`, `table` and `scores`, so a link that ends in `#table` opens the table."
+				},
+				{
+					"heading": "if-you-build-the-tabs-yourself",
+					"content": "The numbers find their tabs in a second Tabs block too. Change the anchors of its tabs then: a page cannot have `live` twice."
+				},
+				{
+					"heading": "if-you-build-the-tabs-yourself",
+					"content": "Keep the names short. Five short ones fit in one row on a phone that is 390 pixels wide. Longer ones, or a narrower phone, can take a second row. The tabs have the font of the text around them, and the Tab List block has a setting for another one."
+				},
+				{
+					"heading": "if-you-build-the-tabs-yourself",
+					"content": "This was tested with a keyboard and with automated checks, not with a screen reader."
+				},
+				{
+					"heading": "next",
+					"content": "Cover a match live"
+				},
+				{
+					"heading": "next",
+					"content": "Cover a whole matchday"
+				}
+			],
+			"headings": [
+				{
+					"id": "add-it",
+					"content": "Add it"
+				},
+				{
+					"id": "what-readers-notice-in-the-tabs",
+					"content": "What readers notice in the tabs"
+				},
+				{
+					"id": "if-you-build-the-tabs-yourself",
+					"content": "If you build the tabs yourself"
+				},
+				{
+					"id": "next",
+					"content": "Next"
+				}
+			]
+		}
+	},
+	{
 		"title": "Write a match report",
 		"description": "The same blocks, typed by hand, for a match that is over.",
 		"url": "/cover/report/",
@@ -530,6 +651,234 @@
 		}
 	},
 	{
+		"title": "Cover a whole matchday",
+		"description": "One table and one list of scores that follow every match, on every page.",
+		"url": "/cover/competition/",
+		"structuredData": {
+			"contents": [
+				{
+					"content": "Keywords: competition league live table scores round fixtures paste postponed abandoned points deducted other matches"
+				},
+				{
+					"content": "A competition holds the teams, the table and the matches of a league. A live blog that belongs to it changes its match with every goal. Matches without a live blog get their score typed. The **Live Scores** block and a **Standings** block that follows show the result, on match pages and on your home page."
+				},
+				{
+					"content": "You need to be able to edit the posts of others, as editors can, to set it up and to type scores. Authors can link their live blog to a match."
+				},
+				{
+					"heading": "set-up-the-competition",
+					"content": "Go to **Competitions** in the menu of WordPress and choose **Add Competition**. Give it the name that readers know."
+				},
+				{
+					"heading": "set-up-the-competition",
+					"content": "Choose **Paste Table**. Copy the table from a spreadsheet or a web page, with the headings if you can, and paste it. Under **This is the table before**, choose **Today’s matches** or **The next round**: earlier matches are in the table, and adding one later does not count it twice. Then choose **Replace Table**. No table yet? Choose **Add Team** for each team."
+				},
+				{
+					"heading": "set-up-the-competition",
+					"content": "Check **Points** and **Teams Level on Points** in the settings. If your league puts head-to-head results first, choose **By hand**."
+				},
+				{
+					"heading": "set-up-the-competition",
+					"content": "Name the **Zones**, such as Promotion or Relegation, and type their places: `1`, or `2-3`. A zone belongs to the places, so teams move in and out of it."
+				},
+				{
+					"heading": "set-up-the-competition",
+					"content": "Publish it. Readers see nothing yet: a competition has no page of its own."
+				},
+				{
+					"heading": "set-up-the-competition",
+					"content": "If a name in a pasted table is not in the competition, Gaffr proposes the team that it most likely is. Check it, or add a new one."
+				},
+				{
+					"heading": "add-the-matches",
+					"content": "Choose **Add Match**, then the two teams and the kickoff. The time is that of your site."
+				},
+				{
+					"heading": "add-the-matches",
+					"content": "The round follows from the date. A match some days later starts the next one. If that is wrong, choose the **Round** yourself. To change its name, such as Matchday 18, use **Round** in the settings."
+				},
+				{
+					"heading": "add-the-matches",
+					"content": "You can leave out the matches that have a live blog. They are added when that post is published."
+				},
+				{
+					"heading": "link-a-live-blog",
+					"content": "Select the **Live Blog** block in the match post and open its settings."
+				},
+				{
+					"heading": "link-a-live-blog",
+					"content": "Under **Competition**, choose the competition, the home team and the away team."
+				},
+				{
+					"heading": "link-a-live-blog",
+					"content": "Check the **Kickoff**. A new match has none until you type it, and readers do not see the match before it begins."
+				},
+				{
+					"heading": "link-a-live-blog",
+					"content": "The settings say whether the match was found, or will be added. The scoreboard in the post now has the names and crests of the competition. Save the post, or publish it."
+				},
+				{
+					"heading": "link-a-live-blog",
+					"content": "The live blog can be on long before the kickoff. The match starts with the first entry that has a minute, or with the type Kickoff, or at its kickoff if there is none."
+				},
+				{
+					"heading": "link-a-live-blog",
+					"content": "From then on, every goal, correction and final whistle in the live blog changes the match. The live blog also takes over a score that somebody typed for the match, up to two days after its kickoff. Set the live blog itself to **Live** when it begins, or open pages look for goals only every five minutes. Nothing counts while the post is a draft, is private or has a password."
+				},
+				{
+					"heading": "show-it-to-readers",
+					"content": "Add **Live Scores** to the match posts and the home page. In a post with a live blog it shows the competition of that live blog. Elsewhere, choose one. It shows the round that is on. A round that is over stays for two days, and then the next one takes its place."
+				},
+				{
+					"heading": "show-it-to-readers",
+					"content": "Add **Standings**, choose **Follow a competition** under **Source**. The same goes for its competition."
+				},
+				{
+					"heading": "show-it-to-readers",
+					"content": "Or start the match post with a pattern that has it all."
+				},
+				{
+					"heading": "during-the-matches",
+					"content": "Type the other scores in the competition, or under **Other Matches** in the settings of any live blog that belongs to it. They are published at once. You do not have to save."
+				},
+				{
+					"heading": "during-the-matches",
+					"content": "**Plus and minus** add one goal and take one away. If a colleague does the same at that moment, both count."
+				},
+				{
+					"heading": "during-the-matches",
+					"content": "**A number that you type** replaces the one that you saw. If somebody has changed it since, yours is not taken, and you see theirs."
+				},
+				{
+					"heading": "during-the-matches",
+					"content": "**The first goal** sets a match to Live. A score that you type for a match of another day sets it to Full time."
+				},
+				{
+					"heading": "during-the-matches",
+					"content": "**Full time** changes only the status. The points are in the table already."
+				},
+				{
+					"heading": "during-the-matches",
+					"content": "Three hours after the kickoff, a match that nobody has closed shows **Latest** in place of Live. Its score still counts. The competition asks you whether it is over."
+				},
+				{
+					"heading": "a-goal-is-taken-back-or-a-result-is-corrected",
+					"content": "Correct the entry in the live blog, or the typed score, also a week later. Choose the round above the matches to find an old one. The table works itself out again."
+				},
+				{
+					"heading": "a-match-is-postponed",
+					"content": "Set it to **Postponed** and write a **Note for readers**. When there is a new date, type it under **New kickoff**. The match is then **Not started** again, and you can type its score. It keeps its round, and counts from the day it is played."
+				},
+				{
+					"heading": "the-kickoff-changes",
+					"content": "Type the new one in the competition, or in the settings of the live blog. The last change counts."
+				},
+				{
+					"heading": "a-match-is-abandoned",
+					"content": "Set it to **Abandoned**. It does not count. If the league lets the score stand, turn on **Count the score in the table**."
+				},
+				{
+					"heading": "the-league-takes-points-away",
+					"content": "Open **Starting Table** and type the number under **Taken away**, at the end of the row. You may have to scroll the table sideways. A field for the reason opens below the table. Readers see both. If the table that you pasted has the lower points already, a notice offers to show the difference as points taken away, and the total stays the same. Save the competition."
+				},
+				{
+					"heading": "two-teams-are-level-on-everything",
+					"content": "They keep the order of the starting table. A notice offers to put the other one first."
+				},
+				{
+					"heading": "the-table-does-not-agree-with-the-league",
+					"content": "Paste the official one, and choose under **This is the table before**:"
+				},
+				{
+					"heading": "the-table-does-not-agree-with-the-league",
+					"content": "**The next round**, for a table from today. It has all matches that began until now, also those whose score you type later."
+				},
+				{
+					"heading": "the-table-does-not-agree-with-the-league",
+					"content": "**A round**, such as Matchday 18, for a table from before it. All its matches are added, also one that was played a day or two before the others."
+				},
+				{
+					"heading": "the-table-does-not-agree-with-the-league",
+					"content": "A match that you add later, and that began before the table was made, needs its round: **Add Match** asks for it. For a live blog, Gaffr takes the last round of the table."
+				},
+				{
+					"heading": "the-table-does-not-agree-with-the-league",
+					"content": "A match that is in the table already says so in its row, and shows its score without changing the table. While a match is on, choose its round and not the next one, or its goals are not added."
+				},
+				{
+					"heading": "the-live-blog-is-unpublished-or-deleted",
+					"content": "The match keeps the last score, and you can type the next one. If the post comes back, it takes over again."
+				},
+				{
+					"heading": "what-it-cannot-do",
+					"content": "Groups, matches over two legs and split seasons need a competition for each table. Head-to-head results are not worked out. Gaffr fetches no scores from anywhere: somebody has to type them."
+				}
+			],
+			"headings": [
+				{
+					"id": "set-up-the-competition",
+					"content": "Set up the competition"
+				},
+				{
+					"id": "add-the-matches",
+					"content": "Add the matches"
+				},
+				{
+					"id": "link-a-live-blog",
+					"content": "Link a live blog"
+				},
+				{
+					"id": "show-it-to-readers",
+					"content": "Show it to readers"
+				},
+				{
+					"id": "during-the-matches",
+					"content": "During the matches"
+				},
+				{
+					"id": "when-something-changes",
+					"content": "When something changes"
+				},
+				{
+					"id": "a-goal-is-taken-back-or-a-result-is-corrected",
+					"content": "A goal is taken back, or a result is corrected"
+				},
+				{
+					"id": "a-match-is-postponed",
+					"content": "A match is postponed"
+				},
+				{
+					"id": "the-kickoff-changes",
+					"content": "The kickoff changes"
+				},
+				{
+					"id": "a-match-is-abandoned",
+					"content": "A match is abandoned"
+				},
+				{
+					"id": "the-league-takes-points-away",
+					"content": "The league takes points away"
+				},
+				{
+					"id": "two-teams-are-level-on-everything",
+					"content": "Two teams are level on everything"
+				},
+				{
+					"id": "the-table-does-not-agree-with-the-league",
+					"content": "The table does not agree with the league"
+				},
+				{
+					"id": "the-live-blog-is-unpublished-or-deleted",
+					"content": "The live blog is unpublished or deleted"
+				},
+				{
+					"id": "what-it-cannot-do",
+					"content": "What it cannot do"
+				}
+			]
+		}
+	},
+	{
 		"title": "Work with other editors",
 		"description": "What two people can do in one live blog, and where WordPress gets in the way.",
 		"url": "/cover/together/",
@@ -568,6 +917,10 @@
 				{
 					"heading": "if-two-of-you-edit-the-same-entry",
 					"content": "**Keep Mine** replaces what the other person wrote. **Use Theirs** drops your change. The same question comes with **Restore Entry** or **Publish as New Entry** when the other person has deleted it."
+				},
+				{
+					"heading": "type-the-scores-of-other-matches",
+					"content": "Scores in a competition are published one by one too, and the same lock applies to its screen. The second person can type them under **Other Matches** in the settings of a live blog instead. Two people never overwrite each other there: plus adds one, and a typed number only replaces the one that was seen."
 				},
 				{
 					"heading": "let-several-people-in-at-once",
@@ -610,6 +963,10 @@
 				{
 					"id": "if-two-of-you-edit-the-same-entry",
 					"content": "If two of you edit the same entry"
+				},
+				{
+					"id": "type-the-scores-of-other-matches",
+					"content": "Type the scores of other matches"
 				},
 				{
 					"id": "let-several-people-in-at-once",
@@ -761,6 +1118,22 @@
 					"content": "A number you typed has a mark, and stays until you choose **Use Live Blog** in the toolbar. Do that once the entries are right, or the next goal will not count."
 				},
 				{
+					"heading": "the-league-table-does-not-change",
+					"content": "The post with the live blog has to be published, without a password."
+				},
+				{
+					"heading": "the-league-table-does-not-change",
+					"content": "Look under **Competition** in the settings of the live blog. It says when another live blog has the match, or when one of the teams already plays at that time."
+				},
+				{
+					"heading": "the-league-table-does-not-change",
+					"content": "The goal needs a team."
+				},
+				{
+					"heading": "the-league-table-does-not-change",
+					"content": "A match that the starting table has already does not count again. Its row in the competition says so. See **This is the table before** in Paste Table."
+				},
+				{
 					"heading": "a-player-did-not-get-the-goal-or-the-card",
 					"content": "The name in the entry has to fit one name in the lineup. The editor says so when it fits none, or more than one. Edit the entry and pick the player from the list."
 				},
@@ -829,6 +1202,10 @@
 				{
 					"id": "the-score-is-wrong",
 					"content": "The score is wrong"
+				},
+				{
+					"id": "the-league-table-does-not-change",
+					"content": "The league table does not change"
 				},
 				{
 					"id": "a-player-did-not-get-the-goal-or-the-card",
@@ -985,6 +1362,10 @@
 					"content": "The settings are saved with the post, except for the type labels, which change at once."
 				},
 				{
+					"heading": "let-it-change-a-league-table",
+					"content": "Choose the competition and the two teams under **Competition** in the settings, and save the post. Every goal then changes the live scores and the table on all pages. Cover a whole matchday shows how."
+				},
+				{
 					"heading": "turn-it-into-ordinary-blocks",
 					"content": "When it is over, you can keep the live blog as it is. It makes no more requests."
 				},
@@ -995,6 +1376,10 @@
 				{
 					"heading": "on-small-screens-and-with-a-screen-reader",
 					"content": "The feed is one column, so it fits any screen. New entries are announced with one short message, such as the score and the number of updates, not read out one by one. The page does not jump while somebody is reading: they get a button to the new entries. The pulsing dot stops for people who ask their device for less motion."
+				},
+				{
+					"heading": "on-small-screens-and-with-a-screen-reader",
+					"content": "In a closed tab, new entries go in at once, and the tab says how many there are."
 				},
 				{
 					"heading": "on-small-screens-and-with-a-screen-reader",
@@ -1035,6 +1420,10 @@
 					"content": "Settings"
 				},
 				{
+					"id": "let-it-change-a-league-table",
+					"content": "Let it change a league table"
+				},
+				{
 					"id": "turn-it-into-ordinary-blocks",
 					"content": "Turn it into ordinary blocks"
 				},
@@ -1065,6 +1454,10 @@
 				{
 					"heading": "add-it",
 					"content": "Add the **Scoreboard** block and type the two teams. Everything else is optional, and what you leave empty does not show on the page. To add a crest, choose the picture above a team."
+				},
+				{
+					"heading": "add-it",
+					"content": "If the live blog in the post belongs to a competition, the names come from there, and so do crests and the line above them until you set your own."
 				},
 				{
 					"heading": "type-a-result",
@@ -1410,7 +1803,7 @@
 				},
 				{
 					"heading": "goals-cards-and-substitutions",
-					"content": "\"J. Marsh\" finds Jonas Marsh. A name that fits two players marks neither, and the editor says so."
+					"content": "\"J. Morvy\" finds Jonas Morvy. A name that fits two players marks neither, and the editor says so."
 				},
 				{
 					"heading": "goals-cards-and-substitutions",
@@ -1627,7 +2020,34 @@
 		"structuredData": {
 			"contents": [
 				{
-					"content": "Keywords: soccer football league table ranking points"
+					"content": "Keywords: soccer football league table ranking points live as it stands competition"
+				},
+				{
+					"content": "A table is typed in the block, or it follows a competition and changes with every goal. The next section is about a table that follows, and the rest of this page about typed tables."
+				},
+				{
+					"heading": "follow-a-competition",
+					"content": "Choose **Follow a competition** under **Source** in the sidebar, then the competition. In a post with a live blog, it starts with that of the live blog. What you typed before stays in the block, in case you go back."
+				},
+				{
+					"heading": "follow-a-competition",
+					"content": "The line under the title says **As it stands** while matches are on, and **After Matchday 18** when they are over."
+				},
+				{
+					"heading": "follow-a-competition",
+					"content": "A dot marks the teams that play. Turn it off with **Playing now**."
+				},
+				{
+					"heading": "follow-a-competition",
+					"content": "**Movement** compares with the table before the first kickoff of the round."
+				},
+				{
+					"heading": "follow-a-competition",
+					"content": "In a match post, both teams of the match are highlighted."
+				},
+				{
+					"heading": "follow-a-competition",
+					"content": "Teams, points and zones are set in the competition, and columns in the block. Form and **Last updated** are only for typed tables."
 				},
 				{
 					"heading": "create-a-table",
@@ -1732,6 +2152,10 @@
 			],
 			"headings": [
 				{
+					"id": "follow-a-competition",
+					"content": "Follow a competition"
+				},
+				{
 					"id": "create-a-table",
 					"content": "Create a table"
 				},
@@ -1770,6 +2194,117 @@
 				{
 					"id": "see-it-in-gunnr",
 					"content": "See it in Gunnr"
+				},
+				{
+					"id": "style-it",
+					"content": "Style it"
+				}
+			]
+		}
+	},
+	{
+		"title": "Live Scores",
+		"description": "The scores of all matches of a round, up to date while they are played.",
+		"url": "/blocks/live-scores/",
+		"structuredData": {
+			"contents": [
+				{
+					"content": "Keywords: results fixtures round matchday other matches competition"
+				},
+				{
+					"heading": "add-it",
+					"content": "Set up a competition with its matches."
+				},
+				{
+					"heading": "add-it",
+					"content": "Add the **Live Scores** block to a post, a page or a template, and choose the competition. In a post with a live blog, it starts with that of the live blog."
+				},
+				{
+					"heading": "add-it",
+					"content": "There is nothing to type in the block. The scores come from live blogs and from the competition."
+				},
+				{
+					"heading": "what-it-shows",
+					"content": "The round that is on, or else the next one. A round that is over stays for two days."
+				},
+				{
+					"heading": "what-it-shows",
+					"content": "| In place of the minute | Means                                                    |\n| ---------------------- | -------------------------------------------------------- |\n| A time                 | The kickoff. The date is there too when it is not today. |",
+					"table": "table-0"
+				},
+				{
+					"heading": "what-it-shows",
+					"content": "| In place of the minute | Means                                                              |\n| ---------------------- | ------------------------------------------------------------------ |\n| A minute, such as 71′  | That of the latest entry in the live blog, for about four minutes. |",
+					"table": "table-0"
+				},
+				{
+					"heading": "what-it-shows",
+					"content": "| In place of the minute | Means                                  |\n| ---------------------- | -------------------------------------- |\n| **Live**               | It is on. A typed match has no minute. |",
+					"table": "table-0"
+				},
+				{
+					"heading": "what-it-shows",
+					"content": "| In place of the minute | Means                |\n| ---------------------- | -------------------- |\n| **HT**, **FT**         | Halftime, full time. |",
+					"table": "table-0"
+				},
+				{
+					"heading": "what-it-shows",
+					"content": "| In place of the minute | Means                                    |\n| ---------------------- | ---------------------------------------- |\n| **Latest**             | It must be over, and nobody has said so. |",
+					"table": "table-0"
+				},
+				{
+					"heading": "what-it-shows",
+					"content": "| In place of the minute       | Means                                       |\n| ---------------------------- | ------------------------------------------- |\n| **Postponed**, **Abandoned** | With the note for readers, if there is one. |",
+					"table": "table-0"
+				},
+				{
+					"heading": "what-it-shows",
+					"content": "In a match post, the match of that post is marked with **This match**. The others link to their live blogs."
+				},
+				{
+					"heading": "settings",
+					"content": "| Setting         | What it does       |\n| --------------- | ------------------ |\n| **Competition** | Which one to show. |",
+					"table": "table-1"
+				},
+				{
+					"heading": "settings",
+					"content": "| Setting                    | What it does         |\n| -------------------------- | -------------------- |\n| **Show postponed matches** | Off leaves them out. |",
+					"table": "table-1"
+				},
+				{
+					"heading": "settings",
+					"content": "| Setting                | What it does              |\n| ---------------------- | ------------------------- |\n| **Link to live blogs** | Off leaves the links out. |",
+					"table": "table-1"
+				},
+				{
+					"heading": "on-open-pages",
+					"content": "Scores change without a reload. On a page with a live blog that is on, they come along with its updates. Other pages ask once a minute, from ten minutes before a kickoff until the last match is over, and not in a tab in the background. A number that changes is marked for a moment, and nothing on the page moves down. Screen readers hear a goal once, such as \"Cedar Athletic 1, Dogwood Athletic 0.\""
+				},
+				{
+					"heading": "on-open-pages",
+					"content": "This was tested with a keyboard and with automated checks, not with a screen reader."
+				},
+				{
+					"heading": "style-it",
+					"content": "Colors, type, spacing and borders are in the block's **Styles** settings. For a whole theme, use `gaffr/live-scores` in `theme.json`. Gaffr in your theme shows how, and the style reference has every property, class name and attribute of the block."
+				}
+			],
+			"headings": [
+				{
+					"id": "add-it",
+					"content": "Add it"
+				},
+				{
+					"id": "what-it-shows",
+					"content": "What it shows"
+				},
+				{
+					"id": "settings",
+					"content": "Settings"
+				},
+				{
+					"id": "on-open-pages",
+					"content": "On open pages"
 				},
 				{
 					"id": "style-it",
@@ -2197,6 +2732,11 @@
 				},
 				{
 					"heading": "blocks-in-themejson",
+					"content": "| Block       | Name                | Selector                      | Keys   |\n| ----------- | ------------------- | ----------------------------- | ------ |\n| Live Scores | `gaffr/live-scores` | `.wp-block-gaffr-live-scores` | Shared |",
+					"table": "table-0"
+				},
+				{
+					"heading": "blocks-in-themejson",
 					"content": "| Block     | Name             | Selector                   | Keys   |\n| --------- | ---------------- | -------------------------- | ------ |\n| Live Blog | `gaffr/liveblog` | `.wp-block-gaffr-liveblog` | Shared |",
 					"table": "table-0"
 				},
@@ -2325,22 +2865,22 @@
 				},
 				{
 					"heading": "custom-properties",
-					"content": "| Property        | Default        | Blocks                                                | What it changes                                              |\n| --------------- | -------------- | ----------------------------------------------------- | ------------------------------------------------------------ |\n| `--gaffr-muted` | `currentColor` | Lineup, Live Blog, Player Card, Scoreboard, Standings | Secondary text, such as the venue, notes and table headings. |",
+					"content": "| Property        | Default        | Blocks                                                             | What it changes                                              |\n| --------------- | -------------- | ------------------------------------------------------------------ | ------------------------------------------------------------ |\n| `--gaffr-muted` | `currentColor` | Lineup, Live Scores, Live Blog, Player Card, Scoreboard, Standings | Secondary text, such as the venue, notes and table headings. |",
 					"table": "table-1"
 				},
 				{
 					"heading": "custom-properties",
-					"content": "| Property          | Default                                               | Blocks                       | What it changes                                                                                                        |\n| ----------------- | ----------------------------------------------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------- |\n| `--gaffr-surface` | `color-mix(in oklab, currentColor 2.5%, transparent)` | Lineup, Live Blog, Standings | Key events, pinned entries, the pitch and highlighted rows. Keep it see-through, so that it works on every background. |",
+					"content": "| Property          | Default                                               | Blocks                                    | What it changes                                                                                                        |\n| ----------------- | ----------------------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |\n| `--gaffr-surface` | `color-mix(in oklab, currentColor 2.5%, transparent)` | Lineup, Live Scores, Live Blog, Standings | Key events, pinned entries, the pitch and highlighted rows. Keep it see-through, so that it works on every background. |",
 					"table": "table-1"
 				},
 				{
 					"heading": "custom-properties",
-					"content": "| Property       | Default                                              | Blocks                                                                | What it changes    |\n| -------------- | ---------------------------------------------------- | --------------------------------------------------------------------- | ------------------ |\n| `--gaffr-line` | `color-mix(in oklab, currentColor 18%, transparent)` | Lineup, Live Blog, Player Card, Scoreboard, Standings, Match Timeline | Rules and borders. |",
+					"content": "| Property       | Default                                              | Blocks                                                                             | What it changes    |\n| -------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------ |\n| `--gaffr-line` | `color-mix(in oklab, currentColor 18%, transparent)` | Lineup, Live Scores, Live Blog, Player Card, Scoreboard, Standings, Match Timeline | Rules and borders. |",
 					"table": "table-1"
 				},
 				{
 					"heading": "custom-properties",
-					"content": "| Property                  | Default                 | Blocks                                                                | What it changes                                             |\n| ------------------------- | ----------------------- | --------------------------------------------------------------------- | ----------------------------------------------------------- |\n| `--gaffr-font-size-small` | `max(0.875em, 0.75rem)` | Lineup, Live Blog, Player Card, Scoreboard, Standings, Match Timeline | Secondary text and chips. Never below 12 pixels by default. |",
+					"content": "| Property                  | Default                 | Blocks                                                                             | What it changes                                             |\n| ------------------------- | ----------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------- |\n| `--gaffr-font-size-small` | `max(0.875em, 0.75rem)` | Lineup, Live Scores, Live Blog, Player Card, Scoreboard, Standings, Match Timeline | Secondary text and chips. Never below 12 pixels by default. |",
 					"table": "table-1"
 				},
 				{
@@ -2385,12 +2925,12 @@
 				},
 				{
 					"heading": "custom-properties",
-					"content": "| Property         | Default        | Blocks                                         | What it changes                                                                                                   |\n| ---------------- | -------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |\n| `--gaffr-accent` | `currentColor` | Live Blog, Match Stats, Player Card, Standings | The edge and star of pinned entries, the player number, the home side in match stats and zone 2 in the standings. |",
+					"content": "| Property       | Default   | Blocks                                        | What it changes                                                 |\n| -------------- | --------- | --------------------------------------------- | --------------------------------------------------------------- |\n| `--gaffr-live` | `#e0203a` | Live Scores, Live Blog, Scoreboard, Standings | The dot next to a live status. It has a ring in the text color. |",
 					"table": "table-1"
 				},
 				{
 					"heading": "custom-properties",
-					"content": "| Property       | Default   | Blocks                | What it changes                                                 |\n| -------------- | --------- | --------------------- | --------------------------------------------------------------- |\n| `--gaffr-live` | `#e0203a` | Live Blog, Scoreboard | The dot next to a live status. It has a ring in the text color. |",
+					"content": "| Property         | Default        | Blocks                                         | What it changes                                                                                                                                            |\n| ---------------- | -------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `--gaffr-accent` | `currentColor` | Live Blog, Match Stats, Player Card, Standings | The edge and star of pinned entries, the player number, the home side in match stats and zone 2 in the standings. Also the number after the name of a tab. |",
 					"table": "table-1"
 				},
 				{
@@ -2514,7 +3054,12 @@
 				},
 				{
 					"heading": "class-names",
-					"content": "| Block     | Wrapper and states                                                                   | Parts                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |\n| --------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Live Blog | `.wp-block-gaffr-liveblog`, `.is-not-started`, `.is-live`, `.is-paused`, `.is-ended` | `.gaffr-liveblog__announcer`, `.gaffr-liveblog__content`, `.gaffr-liveblog__dot`, `.gaffr-liveblog__empty`, `.gaffr-liveblog__entry` with `.is-pinned`, `.is-new`, `.is-beyond`, `.gaffr-liveblog__entry--<kind>`, `.gaffr-liveblog__feed`, `.gaffr-liveblog__header`, `.gaffr-liveblog__image`, `.gaffr-liveblog__key-event`, `.gaffr-liveblog__key-events`, `.gaffr-liveblog__key-events-list`, `.gaffr-liveblog__key-events-title`, `.gaffr-liveblog__labels`, `.gaffr-liveblog__meta`, `.gaffr-liveblog__minute`, `.gaffr-liveblog__more`, `.gaffr-liveblog__more-wrap`, `.gaffr-liveblog__new`, `.gaffr-liveblog__new-wrap`, `.gaffr-liveblog__pin`, `.gaffr-liveblog__status`, `.gaffr-liveblog__status-label`, `.gaffr-liveblog__text`, `.gaffr-liveblog__updated`, `.gaffr-liveblog__who` |",
+					"content": "| Block       | Wrapper and states                                                  | Parts                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |\n| ----------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Live Scores | `.wp-block-gaffr-live-scores`, `.has-no-postponed`, `.has-no-links` | `.gaffr-live-scores__between`, `.gaffr-live-scores__blog`, `.gaffr-live-scores__caption`, `.gaffr-live-scores__digits`, `.gaffr-live-scores__digits--away`, `.gaffr-live-scores__digits--home`, `.gaffr-live-scores__dot`, `.gaffr-live-scores__empty`, `.gaffr-live-scores__game` with `.is-scheduled`, `.is-live`, `.is-half-time`, `.is-ended`, `.is-postponed`, `.is-abandoned`, `.is-here`, `.gaffr-live-scores__games`, `.gaffr-live-scores__here`, `.gaffr-live-scores__link`, `.gaffr-live-scores__more`, `.gaffr-live-scores__name`, `.gaffr-live-scores__name--away`, `.gaffr-live-scores__name--home`, `.gaffr-live-scores__round`, `.gaffr-live-scores__status`, `.gaffr-live-scores__teams`, `.gaffr-live-scores__title` |",
+					"table": "table-2"
+				},
+				{
+					"heading": "class-names",
+					"content": "| Block     | Wrapper and states                                                                   | Parts                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |\n| --------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Live Blog | `.wp-block-gaffr-liveblog`, `.is-not-started`, `.is-live`, `.is-paused`, `.is-ended` | `.gaffr-liveblog__content`, `.gaffr-liveblog__dot`, `.gaffr-liveblog__empty`, `.gaffr-liveblog__entry` with `.is-pinned`, `.is-new`, `.is-beyond`, `.gaffr-liveblog__entry--<kind>`, `.gaffr-liveblog__feed`, `.gaffr-liveblog__header`, `.gaffr-liveblog__image`, `.gaffr-liveblog__key-event`, `.gaffr-liveblog__key-events`, `.gaffr-liveblog__key-events-list`, `.gaffr-liveblog__key-events-title`, `.gaffr-liveblog__labels`, `.gaffr-liveblog__meta`, `.gaffr-liveblog__minute`, `.gaffr-liveblog__more`, `.gaffr-liveblog__more-wrap`, `.gaffr-liveblog__new`, `.gaffr-liveblog__new-wrap`, `.gaffr-liveblog__pin`, `.gaffr-liveblog__status`, `.gaffr-liveblog__status-label`, `.gaffr-liveblog__text`, `.gaffr-liveblog__updated`, `.gaffr-liveblog__who` |",
 					"table": "table-2"
 				},
 				{
@@ -2529,12 +3074,12 @@
 				},
 				{
 					"heading": "class-names",
-					"content": "| Block      | Wrapper and states                                                     | Parts                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |\n| ---------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Scoreboard | `.wp-block-gaffr-scoreboard`, `.is-scheduled`, `.is-live`, `.is-ended` | `.gaffr-scoreboard__board`, `.gaffr-scoreboard__competition`, `.gaffr-scoreboard__crest`, `.gaffr-scoreboard__details`, `.gaffr-scoreboard__digits`, `.gaffr-scoreboard__dot`, `.gaffr-scoreboard__live`, `.gaffr-scoreboard__middle`, `.gaffr-scoreboard__name`, `.gaffr-scoreboard__score`, `.gaffr-scoreboard__scorers`, `.gaffr-scoreboard__scorers--away`, `.gaffr-scoreboard__scorers--home`, `.gaffr-scoreboard__sentence`, `.gaffr-scoreboard__separator`, `.gaffr-scoreboard__side`, `.gaffr-scoreboard__side--away`, `.gaffr-scoreboard__side--home`, `.gaffr-scoreboard__status`, `.gaffr-scoreboard__status-text`, `.gaffr-scoreboard__venue`, `.gaffr-scoreboard__versus` |",
+					"content": "| Block      | Wrapper and states                                                                                           | Parts                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |\n| ---------- | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Scoreboard | `.wp-block-gaffr-scoreboard`, `.is-scheduled`, `.is-live`, `.is-ended`, `.has-room`, `.has-room-for-scorers` | `.gaffr-scoreboard__board`, `.gaffr-scoreboard__competition`, `.gaffr-scoreboard__crest`, `.gaffr-scoreboard__details`, `.gaffr-scoreboard__digits`, `.gaffr-scoreboard__dot`, `.gaffr-scoreboard__live`, `.gaffr-scoreboard__middle`, `.gaffr-scoreboard__name`, `.gaffr-scoreboard__score`, `.gaffr-scoreboard__scorers`, `.gaffr-scoreboard__scorers--away`, `.gaffr-scoreboard__scorers--home`, `.gaffr-scoreboard__sentence`, `.gaffr-scoreboard__separator`, `.gaffr-scoreboard__side`, `.gaffr-scoreboard__side--away`, `.gaffr-scoreboard__side--home`, `.gaffr-scoreboard__status`, `.gaffr-scoreboard__status-text`, `.gaffr-scoreboard__venue`, `.gaffr-scoreboard__versus` |",
 					"table": "table-2"
 				},
 				{
 					"heading": "class-names",
-					"content": "| Block     | Wrapper and states          | Parts                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |\n| --------- | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Standings | `.wp-block-gaffr-standings` | `.gaffr-standings__against`, `.gaffr-standings__caption`, `.gaffr-standings__column--<column>`, `.gaffr-standings__crest`, `.gaffr-standings__detail`, `.gaffr-standings__difference`, `.gaffr-standings__drawn`, `.gaffr-standings__for`, `.gaffr-standings__goals`, `.gaffr-standings__legend`, `.gaffr-standings__lost`, `.gaffr-standings__movement`, `.gaffr-standings__movement--down`, `.gaffr-standings__movement--same`, `.gaffr-standings__movement--up`, `.gaffr-standings__played`, `.gaffr-standings__points`, `.gaffr-standings__position`, `.gaffr-standings__results`, `.gaffr-standings__row` with `.is-highlighted`, `.gaffr-standings__row--zone-1`, `.gaffr-standings__row--zone-2`, `.gaffr-standings__row--zone-3`, `.gaffr-standings__row--zone-4`, `.gaffr-standings__scroll`, `.gaffr-standings__table`, `.gaffr-standings__team`, `.gaffr-standings__team-inner`, `.gaffr-standings__updated`, `.gaffr-standings__won`, `.gaffr-standings__zone`, `.gaffr-standings__zone--1`, `.gaffr-standings__zone--2`, `.gaffr-standings__zone--3`, `.gaffr-standings__zone--4` |",
+					"content": "| Block     | Wrapper and states          | Parts                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |\n| --------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |\n| Standings | `.wp-block-gaffr-standings` | `.gaffr-standings__against`, `.gaffr-standings__caption`, `.gaffr-standings__column--<column>`, `.gaffr-standings__crest`, `.gaffr-standings__detail`, `.gaffr-standings__difference`, `.gaffr-standings__dot`, `.gaffr-standings__drawn`, `.gaffr-standings__for`, `.gaffr-standings__goals`, `.gaffr-standings__legend`, `.gaffr-standings__legend-playing`, `.gaffr-standings__lost`, `.gaffr-standings__movement`, `.gaffr-standings__movement--down`, `.gaffr-standings__movement--same`, `.gaffr-standings__movement--up`, `.gaffr-standings__name`, `.gaffr-standings__notes`, `.gaffr-standings__played`, `.gaffr-standings__playing`, `.gaffr-standings__points`, `.gaffr-standings__position`, `.gaffr-standings__results`, `.gaffr-standings__row` with `.is-highlighted`, `.is-rising`, `.gaffr-standings__row--zone-1`, `.gaffr-standings__row--zone-2`, `.gaffr-standings__row--zone-3`, `.gaffr-standings__row--zone-4`, `.gaffr-standings__scroll`, `.gaffr-standings__stand`, `.gaffr-standings__table`, `.gaffr-standings__team`, `.gaffr-standings__team-inner`, `.gaffr-standings__title`, `.gaffr-standings__updated`, `.gaffr-standings__won`, `.gaffr-standings__zone`, `.gaffr-standings__zone--1`, `.gaffr-standings__zone--2`, `.gaffr-standings__zone--3`, `.gaffr-standings__zone--4`, `.gaffr-standings__zone-name` |",
 					"table": "table-2"
 				},
 				{
@@ -2555,13 +3100,49 @@
 					"content": "Kinds: `update`, `goal`, `yellow-card`, `red-card`, `card`, `substitution`, `review`, `kick-off`, `half-time`, `full-time`. Icon names: `update`, `goal`, `yellow-card`, `second-yellow-card`, `red-card`, `card`, `substitution`, `sub-on`, `sub-off`, `review`, `whistle`, `play`, `pause`, `stop`, `moved-up`, `moved-down`, `not-moved`, `star`."
 				},
 				{
+					"heading": "gaffr_competition_interval",
+					"content": "Filters how often open pages ask for the scores of a competition, while matches are on."
+				},
+				{
+					"heading": "gaffr_competition_interval",
+					"content": "| Parameter  | Type  | What it is                |\n| ---------- | ----- | ------------------------- |\n| `$seconds` | `int` | Seconds between requests. |",
+					"table": "table-3"
+				},
+				{
+					"heading": "gaffr_competition_interval",
+					"content": "| Parameter         | Type  | What it is             |\n| ----------------- | ----- | ---------------------- |\n| `$competition_id` | `int` | ID of the competition. |",
+					"table": "table-3"
+				},
+				{
+					"heading": "gaffr_competition_interval",
+					"content": "In `includes/competition-updates.php`."
+				},
+				{
+					"heading": "gaffr_competition_is_public",
+					"content": "Filters whether everyone may see the scores and the table of a competition."
+				},
+				{
+					"heading": "gaffr_competition_is_public",
+					"content": "| Parameter | Type   | What it is               |\n| --------- | ------ | ------------------------ |\n| `$public` | `bool` | Whether they are public. |",
+					"table": "table-4"
+				},
+				{
+					"heading": "gaffr_competition_is_public",
+					"content": "| Parameter         | Type  | What it is             |\n| ----------------- | ----- | ---------------------- |\n| `$competition_id` | `int` | ID of the competition. |",
+					"table": "table-4"
+				},
+				{
+					"heading": "gaffr_competition_is_public",
+					"content": "In `includes/competitions.php`."
+				},
+				{
 					"heading": "gaffr_followers",
 					"content": "Filters the blocks of other plugins that follow a live blog. Such a block is dynamic, has no inner blocks, and has the attributes \"source\", which is empty, \"manual\" or \"liveblog\", \"liveblogId\", both strings and empty by default, and \"followsSince\", a number that is 0 by default: entries until that time do not count. In a post with a live blog, the first block that has \"liveblog\" follows it, or else the first with an empty source. Its render callback gets the attributes as the entries have changed them, also for pages that are open. There an element with \"data-gaffr-key\", such as a row of a table, is moved when its place changes, and IDs stay as they were. Each key is there once in a block. When a function fails or returns something else than an array, the block shows what was last published for it, or what the post has."
 				},
 				{
 					"heading": "gaffr_followers",
 					"content": "| Parameter    | Type      | What it is                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |\n| ------------ | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `$followers` | `array[]` | Arrays keyed by block name, with these keys. \"follow\" is a function that gets the attributes and the entries since they were last updated, oldest first. It returns an array with the new \"attributes\", and \"problems\": messages for the editor, keyed by the ID of an entry that could change nothing. The function also gets a third array: the \"status\" of the live blog, its \"unit\", such as \"lap\", the \"count\" with its \"number\", \"since\", \"until\", \"entry\" and \"steps\", or null for minutes, and all \"entries\". \"fields\" are the names of the attributes that an editor can update without saving the post. \"players\" is optional: a function that gets the attributes and returns whom or what an entry can be about, as arrays with a \"value\" and an optional \"label\" that says more. An entry has the value in \"player\", as plain text of 80 characters at most. |",
-					"table": "table-3"
+					"table": "table-5"
 				},
 				{
 					"heading": "gaffr_followers",
@@ -2574,7 +3155,7 @@
 				{
 					"heading": "gaffr_icons",
 					"content": "| Parameter | Type       | What it is                                            |\n| --------- | ---------- | ----------------------------------------------------- |\n| `$icons`  | `string[]` | Shapes in SVG on a 24 by 24 grid, keyed by icon name. |",
-					"table": "table-4"
+					"table": "table-6"
 				},
 				{
 					"heading": "gaffr_icons",
@@ -2587,7 +3168,7 @@
 				{
 					"heading": "gaffr_kinds",
 					"content": "| Parameter | Type      | What it is                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |\n| --------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `$kinds`  | `array[]` | Arrays with a label and an icon, keyed by slug. The icon is a name from `gaffr_icons` or SVG markup. An optional kind is offered only once it is renamed or used, or when a sport lists it. One with \"team\" can belong to a team and a player. One with \"period\" set to \"start\" or \"end\" shows its label in place of the minute on scoreboards. One with \"ends_match\" also ends the match there, until play goes on. One with \"points\" adds that many to the score of its team, and lists the player as a scorer. A goal has 1. They are saved with the entry, so a change is for new entries. \"short\", such as \"con\", goes after the minute of a scorer, and without a player the label takes the place of the name. One with \"sport\" is offered only in blocks for that sport, and one without in all of them. One with \"player\", the label of a field, asks whom or what it is about when a block in the post follows the live blog and has a list of them. It has no effect with \"team\" or \"points\", which ask for a player of a team. \"value\" is the label of a second field next to it, for a short text such as a new place, and \"value_text\", such as \"P%s\", says how it is printed. See the gaffr_followers filter. Start the slugs of your own kinds with the name of your plugin, such as \"rugby-try\", and never remove or replace those of Gaffr, which other matches on the site use. |",
-					"table": "table-5"
+					"table": "table-7"
 				},
 				{
 					"heading": "gaffr_kinds",
@@ -2600,17 +3181,17 @@
 				{
 					"heading": "gaffr_liveblog_interval",
 					"content": "| Parameter  | Type  | What it is              |\n| ---------- | ----- | ----------------------- |\n| `$seconds` | `int` | Seconds between checks. |",
-					"table": "table-6"
+					"table": "table-8"
 				},
 				{
 					"heading": "gaffr_liveblog_interval",
 					"content": "| Parameter  | Type  | What it is                              |\n| ---------- | ----- | --------------------------------------- |\n| `$post_id` | `int` | ID of the post that contains the block. |",
-					"table": "table-6"
+					"table": "table-8"
 				},
 				{
 					"heading": "gaffr_liveblog_interval",
 					"content": "| Parameter      | Type     | What it is    |\n| -------------- | -------- | ------------- |\n| `$liveblog_id` | `string` | Live blog ID. |",
-					"table": "table-6"
+					"table": "table-8"
 				},
 				{
 					"heading": "gaffr_liveblog_interval",
@@ -2623,17 +3204,17 @@
 				{
 					"heading": "gaffr_liveblog_is_public",
 					"content": "| Parameter | Type   | What it is                      |\n| --------- | ------ | ------------------------------- |\n| `$public` | `bool` | Whether the entries are public. |",
-					"table": "table-7"
+					"table": "table-9"
 				},
 				{
 					"heading": "gaffr_liveblog_is_public",
 					"content": "| Parameter  | Type  | What it is                              |\n| ---------- | ----- | --------------------------------------- |\n| `$post_id` | `int` | ID of the post that contains the block. |",
-					"table": "table-7"
+					"table": "table-9"
 				},
 				{
 					"heading": "gaffr_liveblog_is_public",
 					"content": "| Parameter      | Type     | What it is    |\n| -------------- | -------- | ------------- |\n| `$liveblog_id` | `string` | Live blog ID. |",
-					"table": "table-7"
+					"table": "table-9"
 				},
 				{
 					"heading": "gaffr_liveblog_is_public",
@@ -2646,17 +3227,17 @@
 				{
 					"heading": "gaffr_liveblog_schema",
 					"content": "| Parameter | Type    | What it is            |\n| --------- | ------- | --------------------- |\n| `$schema` | `array` | LiveBlogPosting data. |",
-					"table": "table-8"
+					"table": "table-10"
 				},
 				{
 					"heading": "gaffr_liveblog_schema",
 					"content": "| Parameter  | Type  | What it is                              |\n| ---------- | ----- | --------------------------------------- |\n| `$post_id` | `int` | ID of the post that contains the block. |",
-					"table": "table-8"
+					"table": "table-10"
 				},
 				{
 					"heading": "gaffr_liveblog_schema",
 					"content": "| Parameter      | Type     | What it is    |\n| -------------- | -------- | ------------- |\n| `$liveblog_id` | `string` | Live blog ID. |",
-					"table": "table-8"
+					"table": "table-10"
 				},
 				{
 					"heading": "gaffr_liveblog_schema",
@@ -2668,8 +3249,8 @@
 				},
 				{
 					"heading": "gaffr_sports",
-					"content": "| Parameter | Type      | What it is                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |\n| --------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `$sports` | `array[]` | Arrays keyed by slug, with any of these keys. \"columns\" are those of a table after the team, in order: arrays keyed by slug, with a \"short\" heading and a \"label\" for the full name. On a narrow screen some columns do not show. An optional \"priority\" from 1 to 99 says which: the lowest goes first, and those with the same one go together. One with \"text\" set to true has words, such as the team of a driver, and not a number. On a narrow screen the first of them goes under the name. \"for\", \"against\", \"goals\" for both in one column, \"difference\" and \"points\" have a meaning when a table is pasted or sorted, and \"team\", \"crest\", \"zone\", \"highlight\", \"form\", \"movement\", \"was\" and \"position\" are not free. \"formations\" are arrays with a \"label\" and \"places\", keyed by numbers with hyphens that add up to the players. The places are x and y of each player, in percent of the field from the top left. \"field\" has a \"label\" and \"shapes\": the markings in SVG, on a field of 300 by 380. \"kinds\" are the slugs of Gaffr's own kinds without a sport, such as \"update\", that its live blogs and timelines offer: all of them by default, and none with an empty array. A listed optional one needs no new name. Kinds of other plugins are not affected. \"units\" are for a sport that does not count in minutes: arrays keyed by slug, of which a live blog uses the one in its \"unit\" attribute, or else the first. Each has a \"label\", such as \"Lap\", and a \"text\" with \"%s\", such as \"Lap %s\", for a number that is typed alone. Optional are a \"help\" that says what else can be typed, and \"lasts\": the seconds that a number is true for. Without it, that is until there is another one. Other keys are ignored. |",
-					"table": "table-9"
+					"content": "| Parameter | Type      | What it is                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |\n| --------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |\n| `$sports` | `array[]` | Arrays keyed by slug, with any of these keys. \"label\" is the name of the sport, such as \"Rugby\". \"columns\" are those of a table after the team, in order: arrays keyed by slug, with a \"short\" heading and a \"label\" for the full name. On a narrow screen some columns do not show. An optional \"priority\" from 1 to 99 says which: the lowest goes first, and those with the same one go together. One with \"text\" set to true has words, such as the team of a driver, and not a number. On a narrow screen the first of them goes under the name. \"for\", \"against\", \"goals\" for both in one column, \"difference\" and \"points\" have a meaning when a table is pasted or sorted, and \"team\", \"crest\", \"zone\", \"highlight\", \"form\", \"movement\", \"was\" and \"position\" are not free. \"formations\" are arrays with a \"label\" and \"places\", keyed by numbers with hyphens that add up to the players. The places are x and y of each player, in percent of the field from the top left. \"field\" has a \"label\" and \"shapes\": the markings in SVG, on a field of 300 by 380. \"kinds\" are the slugs of Gaffr's own kinds without a sport, such as \"update\", that its live blogs and timelines offer: all of them by default, and none with an empty array. A listed optional one needs no new name. Kinds of other plugins are not affected. \"units\" are for a sport that does not count in minutes: arrays keyed by slug, of which a live blog uses the one in its \"unit\" attribute, or else the first. Each has a \"label\", such as \"Lap\", and a \"text\" with \"%s\", such as \"Lap %s\", for a number that is typed alone. Optional are a \"help\" that says what else can be typed, and \"lasts\": the seconds that a number is true for. Without it, that is until there is another one. \"table\" says how a league counts. Without it, the sport has no competitions. \"win\", \"draw\" and \"loss\" are the points, which an editor can change. \"numbers\" are what is counted besides the score, such as tries: arrays keyed by slug, each with a \"label\" and \"kinds\", the slugs of the entries that add one for their team. In a match without a live blog they are typed. A column with the same slug adds them up. The slugs of columns that Gaffr fills itself, such as \"points\", are not free. \"bonus\" is a function that returns more points for a team. It gets the numbers of the team, with the \"score\", those of the other team, and an array with the \"side\", the \"status\" and the \"options\" that are on. \"bonus_column\" is the column that adds these points up. \"options\" are rules that an editor can turn off: labels keyed by slug. \"order\" lists the columns that decide the order, the first one first: \"points\", \"difference\" and \"for\" by default. \"words\" are the \"score\", such as \"Points\", the \"order\" after the points, such as \"Points difference, then points scored\", and the \"round\" with \"%s\", such as \"Round %s\". \"lasts\" are the seconds after which a match that nobody has closed is taken for over. Without it, that is three hours. Other keys are ignored. |",
+					"table": "table-11"
 				},
 				{
 					"heading": "gaffr_sports",
@@ -2682,7 +3263,7 @@
 				{
 					"heading": "gaffr_updates_max_age",
 					"content": "| Parameter  | Type  | What it is |\n| ---------- | ----- | ---------- |\n| `$seconds` | `int` | Seconds.   |",
-					"table": "table-10"
+					"table": "table-12"
 				},
 				{
 					"heading": "gaffr_updates_max_age",
@@ -2695,11 +3276,29 @@
 				{
 					"heading": "gaffr_updates_stale_if_error",
 					"content": "| Parameter  | Type  | What it is |\n| ---------- | ----- | ---------- |\n| `$seconds` | `int` | Seconds.   |",
-					"table": "table-11"
+					"table": "table-13"
 				},
 				{
 					"heading": "gaffr_updates_stale_if_error",
 					"content": "In `includes/rest.php`."
+				},
+				{
+					"heading": "gaffr_competition_changed",
+					"content": "Fires when the scores or the table of a competition have changed. For hosts that purge a CDN, or the pages that show them."
+				},
+				{
+					"heading": "gaffr_competition_changed",
+					"content": "| Parameter         | Type  | What it is             |\n| ----------------- | ----- | ---------------------- |\n| `$competition_id` | `int` | ID of the competition. |",
+					"table": "table-14"
+				},
+				{
+					"heading": "gaffr_competition_changed",
+					"content": "| Parameter | Type     | What it is                                      |\n| --------- | -------- | ----------------------------------------------- |\n| `$url`    | `string` | Address that the updates URL of it starts with. |",
+					"table": "table-14"
+				},
+				{
+					"heading": "gaffr_competition_changed",
+					"content": "In `includes/cache.php`."
 				},
 				{
 					"heading": "gaffr_entry_deleted",
@@ -2708,17 +3307,17 @@
 				{
 					"heading": "gaffr_entry_deleted",
 					"content": "| Parameter | Type    | What it is                     |\n| --------- | ------- | ------------------------------ |\n| `$entry`  | `array` | The entry. Its keys are below. |",
-					"table": "table-12"
+					"table": "table-15"
 				},
 				{
 					"heading": "gaffr_entry_deleted",
 					"content": "| Parameter  | Type  | What it is                              |\n| ---------- | ----- | --------------------------------------- |\n| `$post_id` | `int` | ID of the post that contains the block. |",
-					"table": "table-12"
+					"table": "table-15"
 				},
 				{
 					"heading": "gaffr_entry_deleted",
 					"content": "| Parameter      | Type     | What it is    |\n| -------------- | -------- | ------------- |\n| `$liveblog_id` | `string` | Live blog ID. |",
-					"table": "table-12"
+					"table": "table-15"
 				},
 				{
 					"heading": "gaffr_entry_deleted",
@@ -2731,22 +3330,22 @@
 				{
 					"heading": "gaffr_entry_saved",
 					"content": "| Parameter | Type    | What it is                     |\n| --------- | ------- | ------------------------------ |\n| `$entry`  | `array` | The entry. Its keys are below. |",
-					"table": "table-13"
+					"table": "table-16"
 				},
 				{
 					"heading": "gaffr_entry_saved",
 					"content": "| Parameter  | Type  | What it is                              |\n| ---------- | ----- | --------------------------------------- |\n| `$post_id` | `int` | ID of the post that contains the block. |",
-					"table": "table-13"
+					"table": "table-16"
 				},
 				{
 					"heading": "gaffr_entry_saved",
 					"content": "| Parameter      | Type     | What it is    |\n| -------------- | -------- | ------------- |\n| `$liveblog_id` | `string` | Live blog ID. |",
-					"table": "table-13"
+					"table": "table-16"
 				},
 				{
 					"heading": "gaffr_entry_saved",
 					"content": "| Parameter | Type   | What it is                          |\n| --------- | ------ | ----------------------------------- |\n| `$is_new` | `bool` | Whether the entry was just created. |",
-					"table": "table-13"
+					"table": "table-16"
 				},
 				{
 					"heading": "gaffr_entry_saved",
@@ -2759,22 +3358,22 @@
 				{
 					"heading": "gaffr_follower_saved",
 					"content": "| Parameter | Type    | What it is  |\n| --------- | ------- | ----------- |\n| `$fields` | `array` | Attributes. |",
-					"table": "table-14"
+					"table": "table-17"
 				},
 				{
 					"heading": "gaffr_follower_saved",
 					"content": "| Parameter  | Type  | What it is                              |\n| ---------- | ----- | --------------------------------------- |\n| `$post_id` | `int` | ID of the post that contains the block. |",
-					"table": "table-14"
+					"table": "table-17"
 				},
 				{
 					"heading": "gaffr_follower_saved",
 					"content": "| Parameter      | Type     | What it is    |\n| -------------- | -------- | ------------- |\n| `$liveblog_id` | `string` | Live blog ID. |",
-					"table": "table-14"
+					"table": "table-17"
 				},
 				{
 					"heading": "gaffr_follower_saved",
 					"content": "| Parameter | Type     | What it is  |\n| --------- | -------- | ----------- |\n| `$name`   | `string` | Block name. |",
-					"table": "table-14"
+					"table": "table-17"
 				},
 				{
 					"heading": "gaffr_follower_saved",
@@ -2787,26 +3386,49 @@
 				{
 					"heading": "gaffr_liveblog_status_changed",
 					"content": "| Parameter  | Type  | What it is                              |\n| ---------- | ----- | --------------------------------------- |\n| `$post_id` | `int` | ID of the post that contains the block. |",
-					"table": "table-15"
+					"table": "table-18"
 				},
 				{
 					"heading": "gaffr_liveblog_status_changed",
 					"content": "| Parameter      | Type     | What it is    |\n| -------------- | -------- | ------------- |\n| `$liveblog_id` | `string` | Live blog ID. |",
-					"table": "table-15"
+					"table": "table-18"
 				},
 				{
 					"heading": "gaffr_liveblog_status_changed",
 					"content": "| Parameter | Type     | What it is  |\n| --------- | -------- | ----------- |\n| `$status` | `string` | New status. |",
-					"table": "table-15"
+					"table": "table-18"
 				},
 				{
 					"heading": "gaffr_liveblog_status_changed",
 					"content": "| Parameter   | Type     | What it is       |\n| ----------- | -------- | ---------------- |\n| `$previous` | `string` | Previous status. |",
-					"table": "table-15"
+					"table": "table-18"
 				},
 				{
 					"heading": "gaffr_liveblog_status_changed",
 					"content": "In `includes/entries.php`."
+				},
+				{
+					"heading": "gaffr_match_saved",
+					"content": "Fires after a match of a competition is added or changed, by an editor or by its live blog."
+				},
+				{
+					"heading": "gaffr_match_saved",
+					"content": "| Parameter  | Type    | What it is                                                                                                                                    |\n| ---------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------- |\n| `$matchup` | `array` | The match: its \"id\", the IDs of the \"home\" and \"away\" teams, the \"kickoff\", the \"status\", the \"numbers\" of both with their \"score\", and more. |",
+					"table": "table-19"
+				},
+				{
+					"heading": "gaffr_match_saved",
+					"content": "| Parameter         | Type  | What it is             |\n| ----------------- | ----- | ---------------------- |\n| `$competition_id` | `int` | ID of the competition. |",
+					"table": "table-19"
+				},
+				{
+					"heading": "gaffr_match_saved",
+					"content": "| Parameter   | Type          | What it is                            |\n| ----------- | ------------- | ------------------------------------- |\n| `$previous` | `array\\|null` | The match before. Null for a new one. |",
+					"table": "table-19"
+				},
+				{
+					"heading": "gaffr_match_saved",
+					"content": "In `includes/matches.php`."
 				},
 				{
 					"heading": "gaffr_score_saved",
@@ -2815,17 +3437,17 @@
 				{
 					"heading": "gaffr_score_saved",
 					"content": "| Parameter | Type    | What it is                                                                                                                                                      |\n| --------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `$clean`  | `array` | The values. Any of `homeScore`, `awayScore` and `status`, and `homeScorers` and `awayScorers` as rows with a `text`. An empty one stands for the counted value. |",
-					"table": "table-16"
+					"table": "table-20"
 				},
 				{
 					"heading": "gaffr_score_saved",
 					"content": "| Parameter  | Type  | What it is                              |\n| ---------- | ----- | --------------------------------------- |\n| `$post_id` | `int` | ID of the post that contains the block. |",
-					"table": "table-16"
+					"table": "table-20"
 				},
 				{
 					"heading": "gaffr_score_saved",
 					"content": "| Parameter      | Type     | What it is    |\n| -------------- | -------- | ------------- |\n| `$liveblog_id` | `string` | Live blog ID. |",
-					"table": "table-16"
+					"table": "table-20"
 				},
 				{
 					"heading": "gaffr_score_saved",
@@ -2838,12 +3460,12 @@
 				{
 					"heading": "gaffr_updates_changed",
 					"content": "| Parameter  | Type  | What it is                              |\n| ---------- | ----- | --------------------------------------- |\n| `$post_id` | `int` | ID of the post that contains the block. |",
-					"table": "table-17"
+					"table": "table-21"
 				},
 				{
 					"heading": "gaffr_updates_changed",
 					"content": "| Parameter | Type     | What it is                                            |\n| --------- | -------- | ----------------------------------------------------- |\n| `$url`    | `string` | Address that the updates URLs of the post start with. |",
-					"table": "table-17"
+					"table": "table-21"
 				},
 				{
 					"heading": "gaffr_updates_changed",
@@ -2856,77 +3478,77 @@
 				{
 					"heading": "the-entry",
 					"content": "| Key  | Type  | What it is       |\n| ---- | ----- | ---------------- |\n| `id` | `int` | ID of the entry. |",
-					"table": "table-18"
+					"table": "table-22"
 				},
 				{
 					"heading": "the-entry",
 					"content": "| Key      | Type     | What it is                      |\n| -------- | -------- | ------------------------------- |\n| `minute` | `string` | As typed, such as 13 or Lap 34. |",
-					"table": "table-18"
+					"table": "table-22"
 				},
 				{
 					"heading": "the-entry",
 					"content": "| Key    | Type     | What it is                                        |\n| ------ | -------- | ------------------------------------------------- |\n| `kind` | `string` | Slug of the kind, such as `goal`. Empty for none. |",
-					"table": "table-18"
+					"table": "table-22"
 				},
 				{
 					"heading": "the-entry",
 					"content": "| Key       | Type     | What it is         |\n| --------- | -------- | ------------------ |\n| `content` | `string` | The text, in HTML. |",
-					"table": "table-18"
+					"table": "table-22"
 				},
 				{
 					"heading": "the-entry",
 					"content": "| Key     | Type  | What it is                                  |\n| ------- | ----- | ------------------------------------------- |\n| `image` | `int` | ID of the image in the Media Library, or 0. |",
-					"table": "table-18"
+					"table": "table-22"
 				},
 				{
 					"heading": "the-entry",
 					"content": "| Key      | Type   | What it is                 |\n| -------- | ------ | -------------------------- |\n| `pinned` | `bool` | Whether it is a key event. |",
-					"table": "table-18"
+					"table": "table-22"
 				},
 				{
 					"heading": "the-entry",
 					"content": "| Key    | Type     | What it is               |\n| ------ | -------- | ------------------------ |\n| `team` | `string` | `home`, `away` or empty. |",
-					"table": "table-18"
+					"table": "table-22"
 				},
 				{
 					"heading": "the-entry",
 					"content": "| Key      | Type     | What it is                                         |\n| -------- | -------- | -------------------------------------------------- |\n| `player` | `string` | Player, or the one who comes on in a substitution. |",
-					"table": "table-18"
+					"table": "table-22"
 				},
 				{
 					"heading": "the-entry",
 					"content": "| Key         | Type     | What it is                                 |\n| ----------- | -------- | ------------------------------------------ |\n| `playerOff` | `string` | The player who goes off in a substitution. |",
-					"table": "table-18"
+					"table": "table-22"
 				},
 				{
 					"heading": "the-entry",
 					"content": "| Key     | Type     | What it is                                                        |\n| ------- | -------- | ----------------------------------------------------------------- |\n| `value` | `string` | What else a kind of another plugin asks for, such as a new place. |",
-					"table": "table-18"
+					"table": "table-22"
 				},
 				{
 					"heading": "the-entry",
 					"content": "| Key      | Type        | What it is                                    |\n| -------- | ----------- | --------------------------------------------- |\n| `points` | `int\\|null` | What the entry adds to the score of its team. |",
-					"table": "table-18"
+					"table": "table-22"
 				},
 				{
 					"heading": "the-entry",
 					"content": "| Key    | Type  | What it is                                  |\n| ------ | ----- | ------------------------------------------- |\n| `date` | `int` | When it was published, as a Unix timestamp. |",
-					"table": "table-18"
+					"table": "table-22"
 				},
 				{
 					"heading": "the-entry",
 					"content": "| Key        | Type  | What it is                                 |\n| ---------- | ----- | ------------------------------------------ |\n| `modified` | `int` | When it last changed, as a Unix timestamp. |",
-					"table": "table-18"
+					"table": "table-22"
 				},
 				{
 					"heading": "the-entry",
 					"content": "| Key       | Type   | What it is                  |\n| --------- | ------ | --------------------------- |\n| `deleted` | `bool` | Whether it is in the trash. |",
-					"table": "table-18"
+					"table": "table-22"
 				},
 				{
 					"heading": "the-entry",
 					"content": "| Key       | Type     | What it is               |\n| --------- | -------- | ------------------------ |\n| `version` | `string` | Changes with every edit. |",
-					"table": "table-18"
+					"table": "table-22"
 				},
 				{
 					"heading": "form-guide",
@@ -2935,12 +3557,12 @@
 				{
 					"heading": "form-guide",
 					"content": "| Attribute  | Type   | Default | What it is |\n| ---------- | ------ | ------- | ---------- |\n| `teamName` | string | Empty   | Team.      |",
-					"table": "table-19"
+					"table": "table-23"
 				},
 				{
 					"heading": "form-guide",
 					"content": "| Attribute | Type   | Default | What it is                                                                                             |\n| --------- | ------ | ------- | ------------------------------------------------------------------------------------------------------ |\n| `labels`  | object | `{}`    | Letters and names of the results, when they are renamed: win, winName, draw, drawName, loss, lossName. |",
-					"table": "table-19"
+					"table": "table-23"
 				},
 				{
 					"heading": "lineup",
@@ -2949,82 +3571,101 @@
 				{
 					"heading": "lineup",
 					"content": "| Attribute | Type   | Default  | What it is                                                                   |\n| --------- | ------ | -------- | ---------------------------------------------------------------------------- |\n| `sport`   | string | `soccer` | Slug of the sport. Any other than soccer comes from the gaffr_sports filter. |",
-					"table": "table-20"
+					"table": "table-24"
 				},
 				{
 					"heading": "lineup",
 					"content": "| Attribute | Type     | Default | What it is                                                                                                               |\n| --------- | -------- | ------- | ------------------------------------------------------------------------------------------------------------------------ |\n| `source`  | `manual` | Empty   | Set to manual to follow no live blog. Empty follows the one in the post, unless a goal, card or substitution is entered. |",
-					"table": "table-20"
+					"table": "table-24"
 				},
 				{
 					"heading": "lineup",
 					"content": "| Attribute    | Type   | Default | What it is                                                          |\n| ------------ | ------ | ------- | ------------------------------------------------------------------- |\n| `liveblogId` | string | Empty   | ID of the live blog to follow. Empty for the first one in the post. |",
-					"table": "table-20"
+					"table": "table-24"
 				},
 				{
 					"heading": "lineup",
 					"content": "| Attribute | Type             | Default | What it is                                                                                                 |\n| --------- | ---------------- | ------- | ---------------------------------------------------------------------------------------------------------- |\n| `side`    | `home` or `away` | Empty   | Side of the team in the live blog. Empty to find it by the team name, or else by the order of the lineups. |",
-					"table": "table-20"
+					"table": "table-24"
 				},
 				{
 					"heading": "lineup",
 					"content": "| Attribute  | Type   | Default | What it is |\n| ---------- | ------ | ------- | ---------- |\n| `teamName` | string | Empty   | Team.      |",
-					"table": "table-20"
+					"table": "table-24"
 				},
 				{
 					"heading": "lineup",
 					"content": "| Attribute   | Type   | Default | What it is                                                                         |\n| ----------- | ------ | ------- | ---------------------------------------------------------------------------------- |\n| `formation` | string | Empty   | Numbers separated by hyphens, such as 4-3-3. Empty for the first one of the sport. |",
-					"table": "table-20"
+					"table": "table-24"
 				},
 				{
 					"heading": "lineup",
 					"content": "| Attribute   | Type    | Default | What it is                                                         |\n| ----------- | ------- | ------- | ------------------------------------------------------------------ |\n| `hasKeeper` | boolean | `true`  | Whether the first player stands alone at the back. Only in soccer. |",
-					"table": "table-20"
+					"table": "table-24"
 				},
 				{
 					"heading": "lineup",
 					"content": "| Attribute       | Type    | Default | What it is                      |\n| --------------- | ------- | ------- | ------------------------------- |\n| `showFormation` | boolean | `true`  | Whether to print the formation. |",
-					"table": "table-20"
+					"table": "table-24"
 				},
 				{
 					"heading": "lineup",
 					"content": "| Attribute   | Type    | Default | What it is                        |\n| ----------- | ------- | ------- | --------------------------------- |\n| `showBench` | boolean | `true`  | Whether to print the substitutes. |",
-					"table": "table-20"
+					"table": "table-24"
 				},
 				{
 					"heading": "lineup",
 					"content": "| Attribute   | Type    | Default | What it is                  |\n| ----------- | ------- | ------- | --------------------------- |\n| `showCoach` | boolean | `true`  | Whether to print the coach. |",
-					"table": "table-20"
+					"table": "table-24"
 				},
 				{
 					"heading": "lineup",
 					"content": "| Attribute | Type                         | Default | What it is                                                   |\n| --------- | ---------------------------- | ------- | ------------------------------------------------------------ |\n| `pitch`   | `field` or `plain` or `none` | `field` | The markings of the sport, a plain area, or none for a list. |",
-					"table": "table-20"
+					"table": "table-24"
 				},
 				{
 					"heading": "lineup",
 					"content": "| Attribute | Type  | Default | What it is                                                                                                                                                                |\n| --------- | ----- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `players` | array | `[]`    | Players, from the back line to the front: number, name, note, captain (true), goals, ownGoals, card (yellow, second-yellow, red or yellow-red), and on and off (minutes). |",
-					"table": "table-20"
+					"table": "table-24"
 				},
 				{
 					"heading": "lineup",
 					"content": "| Attribute | Type  | Default | What it is                                    |\n| --------- | ----- | ------- | --------------------------------------------- |\n| `bench`   | array | `[]`    | Substitutes, with the same fields as players. |",
-					"table": "table-20"
+					"table": "table-24"
 				},
 				{
 					"heading": "lineup",
 					"content": "| Attribute    | Type   | Default | What it is              |\n| ------------ | ------ | ------- | ----------------------- |\n| `benchLabel` | string | Empty   | Replaces \"Substitutes\". |",
-					"table": "table-20"
+					"table": "table-24"
 				},
 				{
 					"heading": "lineup",
 					"content": "| Attribute | Type   | Default | What it is |\n| --------- | ------ | ------- | ---------- |\n| `coach`   | string | Empty   | Coach.     |",
-					"table": "table-20"
+					"table": "table-24"
 				},
 				{
 					"heading": "lineup",
 					"content": "| Attribute    | Type   | Default | What it is        |\n| ------------ | ------ | ------- | ----------------- |\n| `coachLabel` | string | Empty   | Replaces \"Coach\". |",
-					"table": "table-20"
+					"table": "table-24"
+				},
+				{
+					"heading": "live-scores",
+					"content": "`gaffr/live-scores`"
+				},
+				{
+					"heading": "live-scores",
+					"content": "| Attribute     | Type   | Default | What it is                                                                 |\n| ------------- | ------ | ------- | -------------------------------------------------------------------------- |\n| `competition` | number | `0`     | ID of the competition to show, or 0 for that of the live blog in the post. |",
+					"table": "table-25"
+				},
+				{
+					"heading": "live-scores",
+					"content": "| Attribute       | Type    | Default | What it is                         |\n| --------------- | ------- | ------- | ---------------------------------- |\n| `showPostponed` | boolean | `true`  | Whether to show postponed matches. |",
+					"table": "table-25"
+				},
+				{
+					"heading": "live-scores",
+					"content": "| Attribute   | Type    | Default | What it is                                          |\n| ----------- | ------- | ------- | --------------------------------------------------- |\n| `showLinks` | boolean | `true`  | Whether to link to the live blogs of other matches. |",
+					"table": "table-25"
 				},
 				{
 					"heading": "live-blog",
@@ -3033,47 +3674,67 @@
 				{
 					"heading": "live-blog",
 					"content": "| Attribute | Type   | Default  | What it is                                                         |\n| --------- | ------ | -------- | ------------------------------------------------------------------ |\n| `sport`   | string | `soccer` | Slug of the sport, which decides the kinds that the editor offers. |",
-					"table": "table-21"
+					"table": "table-26"
 				},
 				{
 					"heading": "live-blog",
 					"content": "| Attribute | Type   | Default | What it is |\n| --------- | ------ | ------- | ---------- |\n| `unit`    | string | Empty   |            |",
-					"table": "table-21"
+					"table": "table-26"
 				},
 				{
 					"heading": "live-blog",
 					"content": "| Attribute    | Type   | Default | What it is                                                             |\n| ------------ | ------ | ------- | ---------------------------------------------------------------------- |\n| `liveblogId` | string | Empty   | ID of the live blog. The editor creates it. Never set it in a pattern. |",
-					"table": "table-21"
+					"table": "table-26"
 				},
 				{
 					"heading": "live-blog",
 					"content": "| Attribute | Type            | Default | What it is                    |\n| --------- | --------------- | ------- | ----------------------------- |\n| `order`   | `desc` or `asc` | `desc`  | Newest or oldest entry first. |",
-					"table": "table-21"
+					"table": "table-26"
 				},
 				{
 					"heading": "live-blog",
 					"content": "| Attribute | Type   | Default | What it is                                     |\n| --------- | ------ | ------- | ---------------------------------------------- |\n| `perPage` | number | `10`    | Entries shown before \"Load more\". 0 shows all. |",
-					"table": "table-21"
+					"table": "table-26"
 				},
 				{
 					"heading": "live-blog",
 					"content": "| Attribute   | Type    | Default | What it is                       |\n| ----------- | ------- | ------- | -------------------------------- |\n| `showKinds` | boolean | `true`  | Whether to print the kind chips. |",
-					"table": "table-21"
+					"table": "table-26"
 				},
 				{
 					"heading": "live-blog",
 					"content": "| Attribute       | Type    | Default | What it is                                                                                                          |\n| --------------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------- |\n| `showKeyEvents` | boolean | Not set | Whether to print the list of pinned entries. Without a value it is left out when a timeline in the post shows them. |",
-					"table": "table-21"
+					"table": "table-26"
 				},
 				{
 					"heading": "live-blog",
 					"content": "| Attribute    | Type               | Default | What it is                                                                                                                                                                                                                |\n| ------------ | ------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `timeFormat` | `label` or `clock` | `label` | The minute of the entry, or the time of publishing. The minute is free text: a number gets its prime and sets the order in a timeline, and other text, such as Lap 34, prints as typed and keeps the order of publishing. |",
-					"table": "table-21"
+					"table": "table-26"
 				},
 				{
 					"heading": "live-blog",
 					"content": "| Attribute  | Type                  | Default | What it is                          |\n| ---------- | --------------------- | ------- | ----------------------------------- |\n| `interval` | `30` or `60` or `120` | `60`    | Seconds between checks for updates. |",
-					"table": "table-21"
+					"table": "table-26"
+				},
+				{
+					"heading": "live-blog",
+					"content": "| Attribute     | Type   | Default | What it is                                             |\n| ------------- | ------ | ------- | ------------------------------------------------------ |\n| `competition` | number | `0`     | ID of the competition that the match belongs to, or 0. |",
+					"table": "table-26"
+				},
+				{
+					"heading": "live-blog",
+					"content": "| Attribute  | Type   | Default | What it is                              |\n| ---------- | ------ | ------- | --------------------------------------- |\n| `homeTeam` | string | Empty   | ID of the home team in the competition. |",
+					"table": "table-26"
+				},
+				{
+					"heading": "live-blog",
+					"content": "| Attribute  | Type   | Default | What it is                              |\n| ---------- | ------ | ------- | --------------------------------------- |\n| `awayTeam` | string | Empty   | ID of the away team in the competition. |",
+					"table": "table-26"
+				},
+				{
+					"heading": "live-blog",
+					"content": "| Attribute | Type   | Default | What it is                                                                                                        |\n| --------- | ------ | ------- | ----------------------------------------------------------------------------------------------------------------- |\n| `kickoff` | number | `0`     | Kickoff as a Unix timestamp, for a match that the competition does not have yet. 0 for when the live blog starts. |",
+					"table": "table-26"
 				},
 				{
 					"heading": "match-stats",
@@ -3082,12 +3743,12 @@
 				{
 					"heading": "match-stats",
 					"content": "| Attribute  | Type   | Default | What it is                                               |\n| ---------- | ------ | ------- | -------------------------------------------------------- |\n| `homeName` | string | Empty   | Home team. Empty for that of the scoreboard in the post. |",
-					"table": "table-22"
+					"table": "table-27"
 				},
 				{
 					"heading": "match-stats",
 					"content": "| Attribute  | Type   | Default | What it is           |\n| ---------- | ------ | ------- | -------------------- |\n| `awayName` | string | Empty   | Away team. The same. |",
-					"table": "table-22"
+					"table": "table-27"
 				},
 				{
 					"heading": "player-card",
@@ -3096,27 +3757,27 @@
 				{
 					"heading": "player-card",
 					"content": "| Attribute | Type   | Default | What it is              |\n| --------- | ------ | ------- | ----------------------- |\n| `photo`   | object | `{}`    | Image: id, url and alt. |",
-					"table": "table-23"
+					"table": "table-28"
 				},
 				{
 					"heading": "player-card",
 					"content": "| Attribute | Type   | Default | What it is |\n| --------- | ------ | ------- | ---------- |\n| `name`    | string | Empty   | Name.      |",
-					"table": "table-23"
+					"table": "table-28"
 				},
 				{
 					"heading": "player-card",
 					"content": "| Attribute | Type   | Default | What it is    |\n| --------- | ------ | ------- | ------------- |\n| `number`  | string | Empty   | Shirt number. |",
-					"table": "table-23"
+					"table": "table-28"
 				},
 				{
 					"heading": "player-card",
 					"content": "| Attribute  | Type   | Default | What it is |\n| ---------- | ------ | ------- | ---------- |\n| `position` | string | Empty   | Position.  |",
-					"table": "table-23"
+					"table": "table-28"
 				},
 				{
 					"heading": "player-card",
 					"content": "| Attribute | Type   | Default | What it is |\n| --------- | ------ | ------- | ---------- |\n| `team`    | string | Empty   | Team.      |",
-					"table": "table-23"
+					"table": "table-28"
 				},
 				{
 					"heading": "scoreboard",
@@ -3125,92 +3786,92 @@
 				{
 					"heading": "scoreboard",
 					"content": "| Attribute | Type     | Default | What it is                                                               |\n| --------- | -------- | ------- | ------------------------------------------------------------------------ |\n| `source`  | `manual` | Empty   | Set to manual to follow no live blog. Empty follows the one in the post. |",
-					"table": "table-24"
+					"table": "table-29"
 				},
 				{
 					"heading": "scoreboard",
 					"content": "| Attribute    | Type   | Default | What it is                                                          |\n| ------------ | ------ | ------- | ------------------------------------------------------------------- |\n| `liveblogId` | string | Empty   | ID of the live blog to follow. Empty for the first one in the post. |",
-					"table": "table-24"
+					"table": "table-29"
 				},
 				{
 					"heading": "scoreboard",
 					"content": "| Attribute  | Type   | Default | What it is |\n| ---------- | ------ | ------- | ---------- |\n| `homeName` | string | Empty   | Home team. |",
-					"table": "table-24"
+					"table": "table-29"
 				},
 				{
 					"heading": "scoreboard",
 					"content": "| Attribute  | Type   | Default | What it is |\n| ---------- | ------ | ------- | ---------- |\n| `awayName` | string | Empty   | Away team. |",
-					"table": "table-24"
+					"table": "table-29"
 				},
 				{
 					"heading": "scoreboard",
 					"content": "| Attribute   | Type   | Default | What it is         |\n| ----------- | ------ | ------- | ------------------ |\n| `homeCrest` | object | `{}`    | Image: id and url. |",
-					"table": "table-24"
+					"table": "table-29"
 				},
 				{
 					"heading": "scoreboard",
 					"content": "| Attribute   | Type   | Default | What it is         |\n| ----------- | ------ | ------- | ------------------ |\n| `awayCrest` | object | `{}`    | Image: id and url. |",
-					"table": "table-24"
+					"table": "table-29"
 				},
 				{
 					"heading": "scoreboard",
 					"content": "| Attribute   | Type   | Default | What it is  |\n| ----------- | ------ | ------- | ----------- |\n| `homeScore` | string | Empty   | Home score. |",
-					"table": "table-24"
+					"table": "table-29"
 				},
 				{
 					"heading": "scoreboard",
 					"content": "| Attribute   | Type   | Default | What it is  |\n| ----------- | ------ | ------- | ----------- |\n| `awayScore` | string | Empty   | Away score. |",
-					"table": "table-24"
+					"table": "table-29"
 				},
 				{
 					"heading": "scoreboard",
 					"content": "| Attribute | Type   | Default | What it is                                  |\n| --------- | ------ | ------- | ------------------------------------------- |\n| `versus`  | string | Empty   | Replaces \"v\", shown until there is a score. |",
-					"table": "table-24"
+					"table": "table-29"
 				},
 				{
 					"heading": "scoreboard",
 					"content": "| Attribute | Type                             | Default | What it is          |\n| --------- | -------------------------------- | ------- | ------------------- |\n| `state`   | `scheduled` or `live` or `ended` | `ended` | State of the match. |",
-					"table": "table-24"
+					"table": "table-29"
 				},
 				{
 					"heading": "scoreboard",
 					"content": "| Attribute | Type   | Default | What it is                    |\n| --------- | ------ | ------- | ----------------------------- |\n| `status`  | string | Empty   | Status or minute, such as FT. |",
-					"table": "table-24"
+					"table": "table-29"
 				},
 				{
 					"heading": "scoreboard",
 					"content": "| Attribute     | Type   | Default | What it is   |\n| ------------- | ------ | ------- | ------------ |\n| `competition` | string | Empty   | Competition. |",
-					"table": "table-24"
+					"table": "table-29"
 				},
 				{
 					"heading": "scoreboard",
 					"content": "| Attribute | Type   | Default | What it is |\n| --------- | ------ | ------- | ---------- |\n| `venue`   | string | Empty   | Venue.     |",
-					"table": "table-24"
+					"table": "table-29"
 				},
 				{
 					"heading": "scoreboard",
 					"content": "| Attribute     | Type  | Default | What it is                 |\n| ------------- | ----- | ------- | -------------------------- |\n| `homeScorers` | array | `[]`    | Scorers, each with a text. |",
-					"table": "table-24"
+					"table": "table-29"
 				},
 				{
 					"heading": "scoreboard",
 					"content": "| Attribute     | Type  | Default | What it is                 |\n| ------------- | ----- | ------- | -------------------------- |\n| `awayScorers` | array | `[]`    | Scorers, each with a text. |",
-					"table": "table-24"
+					"table": "table-29"
 				},
 				{
 					"heading": "scoreboard",
 					"content": "| Attribute         | Type    | Default | What it is                        |\n| ----------------- | ------- | ------- | --------------------------------- |\n| `showCompetition` | boolean | `true`  | Whether to print the competition. |",
-					"table": "table-24"
+					"table": "table-29"
 				},
 				{
 					"heading": "scoreboard",
 					"content": "| Attribute     | Type    | Default | What it is                    |\n| ------------- | ------- | ------- | ----------------------------- |\n| `showScorers` | boolean | `true`  | Whether to print the scorers. |",
-					"table": "table-24"
+					"table": "table-29"
 				},
 				{
 					"heading": "scoreboard",
 					"content": "| Attribute   | Type    | Default | What it is                  |\n| ----------- | ------- | ------- | --------------------------- |\n| `showVenue` | boolean | `true`  | Whether to print the venue. |",
-					"table": "table-24"
+					"table": "table-29"
 				},
 				{
 					"heading": "standings",
@@ -3218,58 +3879,73 @@
 				},
 				{
 					"heading": "standings",
-					"content": "| Attribute | Type   | Default  | What it is                                                                                         |\n| --------- | ------ | -------- | -------------------------------------------------------------------------------------------------- |\n| `sport`   | string | `soccer` | Slug of the sport. Any other than soccer comes from the gaffr_sports filter, with its own columns. |",
-					"table": "table-25"
+					"content": "| Attribute | Type          | Default | What it is                                                                        |\n| --------- | ------------- | ------- | --------------------------------------------------------------------------------- |\n| `source`  | `competition` | Empty   | Set to competition to follow one. Empty for the rows that are typed in the block. |",
+					"table": "table-30"
 				},
 				{
 					"heading": "standings",
-					"content": "| Attribute | Type   | Default | What it is          |\n| --------- | ------ | ------- | ------------------- |\n| `caption` | string | Empty   | Title of the table. |",
-					"table": "table-25"
+					"content": "| Attribute     | Type   | Default | What it is                                                                                                                |\n| ------------- | ------ | ------- | ------------------------------------------------------------------------------------------------------------------------- |\n| `competition` | number | `0`     | ID of the competition to follow, or 0 for that of the live blog in the post. It has the teams, the numbers and the zones. |",
+					"table": "table-30"
+				},
+				{
+					"heading": "standings",
+					"content": "| Attribute     | Type    | Default | What it is                                                                           |\n| ------------- | ------- | ------- | ------------------------------------------------------------------------------------ |\n| `showPlaying` | boolean | `true`  | Whether to mark the teams that play now. Only in a table that follows a competition. |",
+					"table": "table-30"
+				},
+				{
+					"heading": "standings",
+					"content": "| Attribute | Type   | Default  | What it is                                                                                         |\n| --------- | ------ | -------- | -------------------------------------------------------------------------------------------------- |\n| `sport`   | string | `soccer` | Slug of the sport. Any other than soccer comes from the gaffr_sports filter, with its own columns. |",
+					"table": "table-30"
+				},
+				{
+					"heading": "standings",
+					"content": "| Attribute | Type   | Default | What it is                                                                              |\n| --------- | ------ | ------- | --------------------------------------------------------------------------------------- |\n| `caption` | string | Empty   | Title of the table. Empty for the name of the competition, in a table that follows one. |",
+					"table": "table-30"
 				},
 				{
 					"heading": "standings",
 					"content": "| Attribute | Type  | Default | What it is                                                                                                                                                            |\n| --------- | ----- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `rows`    | array | `[]`    | Teams: team, crest, played, won, drawn, lost, for, against, difference (only one that was typed), points and other columns of the sport, zone (a slug) and highlight. |",
-					"table": "table-25"
+					"table": "table-30"
 				},
 				{
 					"heading": "standings",
 					"content": "| Attribute | Type   | Default | What it is                                        |\n| --------- | ------ | ------- | ------------------------------------------------- |\n| `labels`  | object | `{}`    | Headings, when they are renamed, keyed by column. |",
-					"table": "table-25"
+					"table": "table-30"
 				},
 				{
 					"heading": "standings",
 					"content": "| Attribute       | Type  | Default | What it is                                                                                                       |\n| --------------- | ----- | ------- | ---------------------------------------------------------------------------------------------------------------- |\n| `hiddenColumns` | array | `[]`    | Columns to leave out: played, won, drawn, lost, for, against, difference, points or another column of the sport. |",
-					"table": "table-25"
+					"table": "table-30"
 				},
 				{
 					"heading": "standings",
 					"content": "| Attribute  | Type    | Default | What it is                                                                                           |\n| ---------- | ------- | ------- | ---------------------------------------------------------------------------------------------------- |\n| `showForm` | boolean | `false` | Whether to print the last results, from form in rows: the letters W, D and L, the newest at the end. |",
-					"table": "table-25"
+					"table": "table-30"
 				},
 				{
 					"heading": "standings",
 					"content": "| Attribute      | Type    | Default | What it is                                                                                                                                                                 |\n| -------------- | ------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `showMovement` | boolean | `false` | Whether to print next to the position how a team has moved: movement in rows, such as +2, -1 or 0, or else worked out from was in rows, its places before the last rounds. |",
-					"table": "table-25"
+					"table": "table-30"
 				},
 				{
 					"heading": "standings",
 					"content": "| Attribute | Type  | Default | What it is                                                                        |\n| --------- | ----- | ------- | --------------------------------------------------------------------------------- |\n| `rounds`  | array | `[]`    | Matches played before each round that was in rows remembers. The editor saves it. |",
-					"table": "table-25"
+					"table": "table-30"
 				},
 				{
 					"heading": "standings",
 					"content": "| Attribute | Type   | Default | What it is                                                                        |\n| --------- | ------ | ------- | --------------------------------------------------------------------------------- |\n| `updated` | number | Not set | When the teams or numbers last changed, as a Unix timestamp. The editor saves it. |",
-					"table": "table-25"
+					"table": "table-30"
 				},
 				{
 					"heading": "standings",
 					"content": "| Attribute     | Type    | Default | What it is                                    |\n| ------------- | ------- | ------- | --------------------------------------------- |\n| `showUpdated` | boolean | `false` | Whether to print that moment under the table. |",
-					"table": "table-25"
+					"table": "table-30"
 				},
 				{
 					"heading": "standings",
 					"content": "| Attribute | Type  | Default                                                                                                                 | What it is                                      |\n| --------- | ----- | ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |\n| `zones`   | array | `[{\"slug\":\"zone-1\",\"label\":\"\"},{\"slug\":\"zone-2\",\"label\":\"\"},{\"slug\":\"zone-3\",\"label\":\"\"},{\"slug\":\"zone-4\",\"label\":\"\"}]` | Up to four zones, each with a slug and a label. |",
-					"table": "table-25"
+					"table": "table-30"
 				},
 				{
 					"heading": "match-timeline",
@@ -3278,32 +3954,32 @@
 				{
 					"heading": "match-timeline",
 					"content": "| Attribute | Type   | Default  | What it is                                                         |\n| --------- | ------ | -------- | ------------------------------------------------------------------ |\n| `sport`   | string | `soccer` | Slug of the sport, which decides the kinds that the editor offers. |",
-					"table": "table-26"
+					"table": "table-31"
 				},
 				{
 					"heading": "match-timeline",
 					"content": "| Attribute | Type                   | Default | What it is                                                                                                                                  |\n| --------- | ---------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------- |\n| `source`  | `manual` or `liveblog` | Empty   | Events typed in the block, or the key events of a live blog. Empty follows the live blog in the post until the block has events of its own. |",
-					"table": "table-26"
+					"table": "table-31"
 				},
 				{
 					"heading": "match-timeline",
 					"content": "| Attribute    | Type   | Default | What it is                                                          |\n| ------------ | ------ | ------- | ------------------------------------------------------------------- |\n| `liveblogId` | string | Empty   | ID of the live blog to follow. Empty for the first one in the post. |",
-					"table": "table-26"
+					"table": "table-31"
 				},
 				{
 					"heading": "match-timeline",
 					"content": "| Attribute  | Type   | Default | What it is |\n| ---------- | ------ | ------- | ---------- |\n| `homeName` | string | Empty   | Home team. |",
-					"table": "table-26"
+					"table": "table-31"
 				},
 				{
 					"heading": "match-timeline",
 					"content": "| Attribute  | Type   | Default | What it is |\n| ---------- | ------ | ------- | ---------- |\n| `awayName` | string | Empty   | Away team. |",
-					"table": "table-26"
+					"table": "table-31"
 				},
 				{
 					"heading": "match-timeline",
 					"content": "| Attribute | Type   | Default | What it is                                         |\n| --------- | ------ | ------- | -------------------------------------------------- |\n| `labels`  | object | `{}`    | Kind labels, when they are renamed, keyed by kind. |",
-					"table": "table-26"
+					"table": "table-31"
 				},
 				{
 					"heading": "result",
@@ -3312,17 +3988,17 @@
 				{
 					"heading": "result",
 					"content": "| Attribute | Type                      | Default | What it is |\n| --------- | ------------------------- | ------- | ---------- |\n| `result`  | `win` or `draw` or `loss` | Empty   | Result.    |",
-					"table": "table-27"
+					"table": "table-32"
 				},
 				{
 					"heading": "result",
 					"content": "| Attribute  | Type   | Default | What it is |\n| ---------- | ------ | ------- | ---------- |\n| `opponent` | string | Empty   | Opponent.  |",
-					"table": "table-27"
+					"table": "table-32"
 				},
 				{
 					"heading": "result",
 					"content": "| Attribute | Type   | Default | What it is |\n| --------- | ------ | ------- | ---------- |\n| `score`   | string | Empty   | Score.     |",
-					"table": "table-27"
+					"table": "table-32"
 				},
 				{
 					"heading": "stat",
@@ -3331,17 +4007,17 @@
 				{
 					"heading": "stat",
 					"content": "| Attribute | Type   | Default | What it is        |\n| --------- | ------ | ------- | ----------------- |\n| `label`   | string | Empty   | Name of the stat. |",
-					"table": "table-28"
+					"table": "table-33"
 				},
 				{
 					"heading": "stat",
 					"content": "| Attribute | Type   | Default | What it is               |\n| --------- | ------ | ------- | ------------------------ |\n| `home`    | string | Empty   | Value for the home team. |",
-					"table": "table-28"
+					"table": "table-33"
 				},
 				{
 					"heading": "stat",
 					"content": "| Attribute | Type   | Default | What it is               |\n| --------- | ------ | ------- | ------------------------ |\n| `away`    | string | Empty   | Value for the away team. |",
-					"table": "table-28"
+					"table": "table-33"
 				},
 				{
 					"heading": "player-stat",
@@ -3350,12 +4026,12 @@
 				{
 					"heading": "player-stat",
 					"content": "| Attribute | Type   | Default | What it is        |\n| --------- | ------ | ------- | ----------------- |\n| `label`   | string | Empty   | Name of the stat. |",
-					"table": "table-29"
+					"table": "table-34"
 				},
 				{
 					"heading": "player-stat",
 					"content": "| Attribute | Type   | Default | What it is |\n| --------- | ------ | ------- | ---------- |\n| `value`   | string | Empty   | Value.     |",
-					"table": "table-29"
+					"table": "table-34"
 				},
 				{
 					"heading": "event",
@@ -3364,22 +4040,22 @@
 				{
 					"heading": "event",
 					"content": "| Attribute | Type   | Default | What it is                                                                                                            |\n| --------- | ------ | ------- | --------------------------------------------------------------------------------------------------------------------- |\n| `minute`  | string | Empty   | Free text. A number, such as 13 or 45+2, is a minute and gets its prime. Other text, such as Lap 34, prints as typed. |",
-					"table": "table-30"
+					"table": "table-35"
 				},
 				{
 					"heading": "event",
 					"content": "| Attribute | Type   | Default | What it is        |\n| --------- | ------ | ------- | ----------------- |\n| `kind`    | string | Empty   | Slug of the kind. |",
-					"table": "table-30"
+					"table": "table-35"
 				},
 				{
 					"heading": "event",
 					"content": "| Attribute | Type             | Default | What it is         |\n| --------- | ---------------- | ------- | ------------------ |\n| `side`    | `home` or `away` | Empty   | Side of the event. |",
-					"table": "table-30"
+					"table": "table-35"
 				},
 				{
 					"heading": "event",
 					"content": "| Attribute | Type   | Default | What it is |\n| --------- | ------ | ------- | ---------- |\n| `text`    | string | Empty   | Text.      |",
-					"table": "table-30"
+					"table": "table-35"
 				}
 			],
 			"headings": [
@@ -3398,6 +4074,14 @@
 				{
 					"id": "filters",
 					"content": "Filters"
+				},
+				{
+					"id": "gaffr_competition_interval",
+					"content": "`gaffr_competition_interval`"
+				},
+				{
+					"id": "gaffr_competition_is_public",
+					"content": "`gaffr_competition_is_public`"
 				},
 				{
 					"id": "gaffr_followers",
@@ -3440,6 +4124,10 @@
 					"content": "Actions"
 				},
 				{
+					"id": "gaffr_competition_changed",
+					"content": "`gaffr_competition_changed`"
+				},
+				{
 					"id": "gaffr_entry_deleted",
 					"content": "`gaffr_entry_deleted`"
 				},
@@ -3454,6 +4142,10 @@
 				{
 					"id": "gaffr_liveblog_status_changed",
 					"content": "`gaffr_liveblog_status_changed`"
+				},
+				{
+					"id": "gaffr_match_saved",
+					"content": "`gaffr_match_saved`"
 				},
 				{
 					"id": "gaffr_score_saved",
@@ -3478,6 +4170,10 @@
 				{
 					"id": "lineup",
 					"content": "Lineup"
+				},
+				{
+					"id": "live-scores",
+					"content": "Live Scores"
 				},
 				{
 					"id": "live-blog",
@@ -3882,7 +4578,7 @@
 				},
 				{
 					"heading": "when-your-plugin-is-turned-off",
-					"content": "The points are saved with an entry when it is published, so the score stays, and so do the names and minutes of the scorers and the events in the timeline. What comes from your kinds is gone until the plugin is back: the note after a minute, so \"Marsh 13′ (con)\" is \"Marsh 13′\", and the label in place of a missing name, so \"Penalty 30′\" is \"30′\". A change of the points is for new entries. Entries of your kinds lose their icon and label until the plugin is back, and keep the rest, also when somebody edits them. The label of a period of your own is gone from the scoreboard as well: it then shows the last minute, or \"Ended\"."
+					"content": "The points are saved with an entry when it is published, so the score stays, and so do the names and minutes of the scorers and the events in the timeline. What comes from your kinds is gone until the plugin is back: the note after a minute, so \"Morvy 13′ (con)\" is \"Morvy 13′\", and the label in place of a missing name, so \"Penalty 30′\" is \"30′\". A change of the points is for new entries. Entries of your kinds lose their icon and label until the plugin is back, and keep the rest, also when somebody edits them. The label of a period of your own is gone from the scoreboard as well: it then shows the last minute, or \"Ended\"."
 				},
 				{
 					"heading": "when-your-plugin-is-turned-off",
@@ -3920,7 +4616,7 @@
 				},
 				{
 					"heading": "what-a-kind-can-say",
-					"content": "| Key     | What it does                                                                                                                    |\n| ------- | ------------------------------------------------------------------------------------------------------------------------------- |\n| `short` | Goes after the minute in the list of scorers: \"Marsh 13′ (con)\". Without a player, the list has the label in place of the name. |",
+					"content": "| Key     | What it does                                                                                                                    |\n| ------- | ------------------------------------------------------------------------------------------------------------------------------- |\n| `short` | Goes after the minute in the list of scorers: \"Morvy 13′ (con)\". Without a player, the list has the label in place of the name. |",
 					"table": "table-2"
 				},
 				{
@@ -3942,6 +4638,11 @@
 					"heading": "what-a-kind-can-say",
 					"content": "| Key        | What it does                                                      |\n| ---------- | ----------------------------------------------------------------- |\n| `optional` | Offered only once an editor renames it, or when a sport lists it. |",
 					"table": "table-2"
+				},
+				{
+					"heading": "what-a-sport-can-say",
+					"content": "| Key     | What it does                                                                |\n| ------- | --------------------------------------------------------------------------- |\n| `label` | Name of the sport, such as \"Rugby\". Editors see it when a site has several. |",
+					"table": "table-3"
 				},
 				{
 					"heading": "what-a-sport-can-say",
@@ -3970,7 +4671,63 @@
 				},
 				{
 					"heading": "what-a-sport-can-say",
+					"content": "| `table` | How a league counts. See Let a league count your sport. Without it, the sport has no competitions. |"
+				},
+				{
+					"heading": "what-a-sport-can-say",
 					"content": "Gaffr ignores keys that it does not know, so a plugin can use one from a newer version."
+				},
+				{
+					"heading": "let-a-league-count-your-sport",
+					"content": "With `table`, editors can make competitions for your sport. The live blogs with that `sport` can belong to them, and the table counts as you say. A sport without a league, such as racing, leaves it out and offers nothing of this."
+				},
+				{
+					"heading": "let-a-league-count-your-sport",
+					"content": "| Key                   | What it does                                                                    |\n| --------------------- | ------------------------------------------------------------------------------- |\n| `win`, `draw`, `loss` | Points. An editor can change them in each competition. 3, 1 and 0 without them. |",
+					"table": "table-4"
+				},
+				{
+					"heading": "let-a-league-count-your-sport",
+					"content": "| Key       | What it does                                                                                                                                                                                                                                                                                                                         |\n| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |\n| `numbers` | What is counted besides the score, such as tries. Each has a `label`, and `kinds`: every entry of one of these kinds adds one for its team. In a match without a live blog the number is typed next to the score. A column with the same slug adds them up. Slugs that Gaffr fills itself, such as `points` and `for`, are not free. |",
+					"table": "table-4"
+				},
+				{
+					"heading": "let-a-league-count-your-sport",
+					"content": "| Key     | What it does                                                                                                                                                                                                                                                                                                                                                         |\n| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `bonus` | A function that returns more points for a team in one match. It gets the numbers of the team, with its `score`, those of the other team, and an array with the `side`, the `status` and the `options` that are on. It runs again and again while a match is on, so it only works with what it gets. When it fails, the team gets no bonus and `WP_DEBUG` reports it. |",
+					"table": "table-4"
+				},
+				{
+					"heading": "let-a-league-count-your-sport",
+					"content": "| Key            | What it does                                                                      |\n| -------------- | --------------------------------------------------------------------------------- |\n| `bonus_column` | Slug of the column that adds these points up. They count in `points` in any case. |",
+					"table": "table-4"
+				},
+				{
+					"heading": "let-a-league-count-your-sport",
+					"content": "| Key       | What it does                                                |\n| --------- | ----------------------------------------------------------- |\n| `options` | Rules that an editor can turn off, as labels keyed by slug. |",
+					"table": "table-4"
+				},
+				{
+					"heading": "let-a-league-count-your-sport",
+					"content": "| Key     | What it does                                                                                     |\n| ------- | ------------------------------------------------------------------------------------------------ |\n| `order` | Columns that decide the order, the first one first. `points`, `difference` and `for` without it. |",
+					"table": "table-4"
+				},
+				{
+					"heading": "let-a-league-count-your-sport",
+					"content": "| Key     | What it does                                                                                              |\n| ------- | --------------------------------------------------------------------------------------------------------- |\n| `words` | The name of the `score`, the `order` after the points in words, and the `round` with `%s` for its number. |",
+					"table": "table-4"
+				},
+				{
+					"heading": "let-a-league-count-your-sport",
+					"content": "| Key     | What it does                                                                                  |\n| ------- | --------------------------------------------------------------------------------------------- |\n| `lasts` | Seconds after which a match that nobody has closed is taken for over. Three hours without it. |",
+					"table": "table-4"
+				},
+				{
+					"heading": "let-a-league-count-your-sport",
+					"content": "Gaffr fills the columns `played`, `won`, `drawn`, `lost`, `for`, `against`, `goals`, `difference` and `points`, and those of `numbers` and `bonus_column`. Any other column keeps what the starting table has."
+				},
+				{
+					"heading": "let-a-league-count-your-sport",
+					"content": "When your plugin is turned off, the scores still show. The table does not, because it would be wrong without its bonus points."
 				},
 				{
 					"heading": "what-works-without-more-code",
@@ -4065,6 +4822,10 @@
 				{
 					"id": "what-a-sport-can-say",
 					"content": "What a sport can say"
+				},
+				{
+					"id": "let-a-league-count-your-sport",
+					"content": "Let a league count your sport"
 				},
 				{
 					"id": "what-works-without-more-code",
@@ -4193,6 +4954,57 @@
 					"content": "With `from`, the number that you counted from, nothing changes when somebody else has published another one since. The answer has the number that counts now."
 				},
 				{
+					"heading": "competitions",
+					"content": "These start with `/wp-json/gaffr/v1/competitions`. The number after it is the ID of the competition."
+				},
+				{
+					"heading": "competitions",
+					"content": "| Route | Method | Who                 | What it does                        |\n| ----- | ------ | ------------------- | ----------------------------------- |\n| `/`   | GET    | Who can write posts | The competitions, with their teams. |",
+					"table": "table-2"
+				},
+				{
+					"heading": "competitions",
+					"content": "| Route           | Method | Who      | What it does                        |\n| --------------- | ------ | -------- | ----------------------------------- |\n| `/<id>/updates` | GET    | Everyone | Scores of the round, and the table. |",
+					"table": "table-2"
+				},
+				{
+					"heading": "competitions",
+					"content": "| Route   | Method | Who                 | What it does                                                           |\n| ------- | ------ | ------------------- | ---------------------------------------------------------------------- |\n| `/<id>` | GET    | Who can write posts | A round with its matches. `number` picks another one than the current. |",
+					"table": "table-2"
+				},
+				{
+					"heading": "competitions",
+					"content": "| Route           | Method | Who                              | What it does                                                                    |\n| --------------- | ------ | -------------------------------- | ------------------------------------------------------------------------------- |\n| `/<id>/matches` | POST   | Who can edit the posts of others | Add a match: `home` and `away` are IDs of teams, `kickoff` is a Unix timestamp. |",
+					"table": "table-2"
+				},
+				{
+					"heading": "competitions",
+					"content": "| Route                   | Method      | Who      | What it does                            |\n| ----------------------- | ----------- | -------- | --------------------------------------- |\n| `/<id>/matches/<match>` | PUT, DELETE | The same | Change a match, or put it in the trash. |",
+					"table": "table-2"
+				},
+				{
+					"heading": "competitions",
+					"content": "| Route                           | Method | Who      | What it does   |\n| ------------------------------- | ------ | -------- | -------------- |\n| `/<id>/matches/<match>/restore` | POST   | The same | Bring it back. |",
+					"table": "table-2"
+				},
+				{
+					"heading": "competitions",
+					"content": "| Route                   | Method | Who      | What it does                 |\n| ----------------------- | ------ | -------- | ---------------------------- |\n| `/<id>/rounds/<number>` | PUT    | The same | Give a round another `name`. |",
+					"table": "table-2"
+				},
+				{
+					"heading": "competitions",
+					"content": "One more goal for the home team:"
+				},
+				{
+					"heading": "competitions",
+					"content": "A score that replaces the one you have seen. If it is another one by now, the answer is a 409 with the match as it is:"
+				},
+				{
+					"heading": "competitions",
+					"content": "`status` is `scheduled`, `live`, `half-time`, `full-time`, `postponed` or `abandoned`. A match that follows a live blog takes only the last two, and an empty one to follow it again. `counts` lets the score of an abandoned match stand, and `note` is for readers."
+				},
+				{
 					"heading": "when-two-people-change-the-same-entry",
 					"content": "Send the `version` you read with the change. If somebody was faster, the answer is a 409 with the entry as it is now, and nothing is overwritten."
 				},
@@ -4225,6 +5037,10 @@
 				{
 					"id": "update-a-block-of-another-plugin",
 					"content": "Update a block of another plugin"
+				},
+				{
+					"id": "competitions",
+					"content": "Competitions"
 				},
 				{
 					"id": "when-two-people-change-the-same-entry",
@@ -4280,6 +5096,30 @@
 				{
 					"heading": "what-open-pages-do",
 					"content": "As a rule of thumb, divide the open pages by the interval: 6,000 pages at 60 seconds make about 110 requests per second. Each one starts WordPress, unless something in front answers it."
+				},
+				{
+					"heading": "scores-and-tables-of-a-competition",
+					"content": "**A page with a live blog that is on asks for nothing more.** The scores and the table come in the same answer."
+				},
+				{
+					"heading": "scores-and-tables-of-a-competition",
+					"content": "**Other pages start to ask**, such as a home page with Live Scores. That is new traffic on a busy page: one address for each competition, the same for all readers, every 60 seconds."
+				},
+				{
+					"heading": "scores-and-tables-of-a-competition",
+					"content": "**Only while matches are on**, from ten minutes before a kickoff until the last one is over, or three hours after its kickoff."
+				},
+				{
+					"heading": "scores-and-tables-of-a-competition",
+					"content": "**WordPress makes this answer once** and adds it to those of the live blogs. A goal makes the answer of its live blog and that of the competition old, and no other."
+				},
+				{
+					"heading": "scores-and-tables-of-a-competition",
+					"content": "The filter `gaffr_competition_interval` changes the 60 seconds."
+				},
+				{
+					"heading": "scores-and-tables-of-a-competition",
+					"content": "A page cache can keep a home page from before the round. It then catches up with its first request. When no match is on, a cached page stays as it is until the cache has a new one. `gaffr_competition_changed` runs after every change, for a host that wants to clear it."
 				},
 				{
 					"heading": "before-a-big-match",
@@ -4348,6 +5188,10 @@
 					"content": "What open pages do"
 				},
 				{
+					"id": "scores-and-tables-of-a-competition",
+					"content": "Scores and tables of a competition"
+				},
+				{
 					"id": "before-a-big-match",
 					"content": "Before a big match"
 				},
@@ -4391,6 +5235,21 @@
 				},
 				{
 					"heading": "what-is-where",
+					"content": "| What                                                       | Where                                                               |\n| ---------------------------------------------------------- | ------------------------------------------------------------------- |\n| A competition: its teams, starting table, points and zones | A post of the type `gaffr_competition`, in the block in its content |",
+					"table": "table-0"
+				},
+				{
+					"heading": "what-is-where",
+					"content": "| What                     | Where                                                                     |\n| ------------------------ | ------------------------------------------------------------------------- |\n| Matches of a competition | One post each, of the type `gaffr_match`. They belong to the competition. |",
+					"table": "table-0"
+				},
+				{
+					"heading": "what-is-where",
+					"content": "| What                       | Where                                                              |\n| -------------------------- | ------------------------------------------------------------------ |\n| The table of a competition | Nowhere. It is worked out from the starting table and the matches. |",
+					"table": "table-0"
+				},
+				{
+					"heading": "what-is-where",
 					"content": "| What                                | Where                                      |\n| ----------------------------------- | ------------------------------------------ |\n| Everything else you type in a block | In the content of the post, like any block |",
 					"table": "table-0"
 				},
@@ -4401,6 +5260,10 @@
 				{
 					"heading": "copy-and-move",
 					"content": "**Export and import.** The WordPress exporter takes the entries along. Pictures can end up with another one's number on a site that already has content, so check them."
+				},
+				{
+					"heading": "copy-and-move",
+					"content": "**Competitions** go along with their matches. The importer of WordPress can give posts new numbers. Gaffr corrects them in live blogs and tables when it is done."
 				},
 				{
 					"heading": "copy-and-move",
@@ -4419,6 +5282,10 @@
 					"content": "Deleting a post for good deletes its entries."
 				},
 				{
+					"heading": "delete",
+					"content": "A competition in the trash shows nowhere. Its matches wait with it, and go when it is deleted for good."
+				},
+				{
 					"heading": "turn-the-plugin-off",
 					"content": "Deactivated, the blocks print nothing and the rest of the page stays as it is. Activate Gaffr again and they are back."
 				},
@@ -4428,7 +5295,7 @@
 				},
 				{
 					"heading": "remove-everything",
-					"content": "Deleting the plugin keeps your entries, in case you come back. To delete them too, add this to `wp-config.php` **before** you delete the plugin:"
+					"content": "Deleting the plugin keeps your entries and competitions, in case you come back. To delete them too, add this to `wp-config.php` **before** you delete the plugin:"
 				},
 				{
 					"heading": "remove-everything",
@@ -4506,6 +5373,10 @@
 				{
 					"heading": "change-the-plugin",
 					"content": "Before a larger change, open an issue. It saves you work that may not fit."
+				},
+				{
+					"heading": "change-the-plugin",
+					"content": "AGENTS.md has all the rules in one place, for people and for coding agents: which files are written by scripts, what changes together, and how to take a picture."
 				},
 				{
 					"heading": "change-the-plugin",
@@ -4630,7 +5501,11 @@
 				},
 				{
 					"heading": "gaffr-rugby",
-					"content": "**Tables** with points for and against, the points difference, and bonus points."
+					"content": "**A league table that follows every match**, with points for and against and the points difference. It works out the bonus points for tries and for close defeats: cover a whole matchday."
+				},
+				{
+					"heading": "gaffr-rugby",
+					"content": "**A page for the match** to start from, in tabs or without."
 				},
 				{
 					"heading": "gaffr-rugby",

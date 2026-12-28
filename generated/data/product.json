@@ -12,6 +12,8 @@
 				"Live Blog: entries appear on open pages without a reload, with minutes, types, images and key events. It works for any event.",
 				"Scoreboard, Match Timeline and Lineup follow the live blog in the same post: a goal, card or substitution is typed once.",
 				"Match Stats, Form Guide, Player Card and Standings, and every block also works by hand.",
+				"Competitions, with Live Scores and a table that follow all matches of a round.",
+				"Two patterns for a match page, one of them with tabs.",
 				"The blocks take their colors and type from any block theme.",
 				"Other plugins can add a sport, and blocks that follow the live blog."
 			]
@@ -78,6 +80,22 @@
 						120
 					],
 					"default": 60
+				},
+				"competition": {
+					"type": "number",
+					"default": 0
+				},
+				"homeTeam": {
+					"type": "string",
+					"default": ""
+				},
+				"awayTeam": {
+					"type": "string",
+					"default": ""
+				},
+				"kickoff": {
+					"type": "number",
+					"default": 0
 				}
 			},
 			"supports": {
@@ -815,6 +833,22 @@
 				"soccer"
 			],
 			"attributes": {
+				"source": {
+					"type": "string",
+					"enum": [
+						"",
+						"competition"
+					],
+					"default": ""
+				},
+				"competition": {
+					"type": "number",
+					"default": 0
+				},
+				"showPlaying": {
+					"type": "boolean",
+					"default": true
+				},
 				"sport": {
 					"type": "string",
 					"default": "soccer"
@@ -931,6 +965,83 @@
 				"interactivity": {
 					"clientNavigation": true
 				}
+			}
+		},
+		{
+			"slug": "live-scores",
+			"name": "gaffr/live-scores",
+			"title": "Live Scores",
+			"description": "Show the scores of all matches of a round.",
+			"keywords": [
+				"scores",
+				"results",
+				"fixtures",
+				"football",
+				"soccer"
+			],
+			"attributes": {
+				"competition": {
+					"type": "number",
+					"default": 0
+				},
+				"showPostponed": {
+					"type": "boolean",
+					"default": true
+				},
+				"showLinks": {
+					"type": "boolean",
+					"default": true
+				}
+			},
+			"supports": {
+				"html": false,
+				"anchor": true,
+				"align": [
+					"wide",
+					"full"
+				],
+				"color": {
+					"background": true,
+					"text": true,
+					"link": true,
+					"gradients": true,
+					"__experimentalDefaultControls": {
+						"background": true,
+						"text": true
+					}
+				},
+				"spacing": {
+					"margin": true,
+					"padding": true,
+					"__experimentalDefaultControls": {
+						"padding": true
+					}
+				},
+				"typography": {
+					"fontSize": true,
+					"lineHeight": true,
+					"__experimentalFontFamily": true,
+					"__experimentalFontWeight": true,
+					"__experimentalFontStyle": true,
+					"__experimentalTextTransform": true,
+					"__experimentalLetterSpacing": true,
+					"__experimentalDefaultControls": {
+						"fontSize": true
+					}
+				},
+				"__experimentalBorder": {
+					"color": true,
+					"radius": true,
+					"style": true,
+					"width": true,
+					"__experimentalDefaultControls": {
+						"color": true,
+						"radius": true,
+						"style": true,
+						"width": true
+					}
+				},
+				"shadow": true
 			}
 		}
 	]

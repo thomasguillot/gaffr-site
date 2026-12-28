@@ -52,8 +52,8 @@ function gaffr_site_seed() {
 		)
 	);
 	$names = array(
-		'Lakemont Athletic' => '1 Stroud, 2 Abney, 4 Kerrigan, 5 Molina-Tate, 3 Whitlock, 7 Fenn, 8 Garrity, 6 Osei-Hart, 11 Pryor, 9 Harker, 10 Delacroix',
-		'Port Ellery'       => '1 Wexley, 2 Osterman, 5 Quill, 6 Dembinski, 3 Lowe, 8 Ahlgren, 4 Castellan, 7 Marsh, 10 Venn, 11 Ito-Reyes, 9 Brandvold',
+		'Lakemont Athletic' => '1 Strudwen, 2 Abvell, 4 Kerrowby, 5 Molina-Tate, 3 Whitsorrow, 7 Fenwold, 8 Galmorrow, 6 Osei-Hart, 11 Prindow, 9 Harvold, 10 Delacorn',
+		'Port Ellery'       => '1 Wexley, 2 Osterman, 5 Quelm, 6 Dembinski, 3 Lorvey, 8 Ahldane, 4 Castorley, 7 Morvy, 10 Venn, 11 Ito-Reyes, 9 Brandvold',
 	);
 	$teams = '';
 	foreach ( $names as $team => $players ) {
