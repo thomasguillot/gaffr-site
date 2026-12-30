@@ -18,7 +18,7 @@ const pageOf = ( slug: string ) => pages.find( ( { block } ) => block === slug )
 ---
 
 <Base title="live match coverage for WordPress" description="Gaffr adds a live blog, live scores and a league table that follows every goal to WordPress, with scoreboard, lineup and more. They take the look of your theme.">
-	<Lead title="Live match coverage for WordPress">
+	<Lead title="Live match coverage for WordPress" headlineFirst>
 		<Image slot="stage" class="lead__picture print" src={ crowd } alt="Drawing of a crowd in the rain under two sets of stadium lights" widths={ [ 480, 832, 1248, 1664 ] } sizes="(min-width: 84rem) 80rem, 100vw" loading="eager" fetchpriority="high" />
 		<p class="lead__standfirst">Gaffr is a WordPress plugin for covering soccer, or football. Publish a goal in the live blog, and the scoreboard, the lineup, the live scores and the league table follow. It works with the theme you already have: the blocks take on its colors and type.</p>
 		<Buttons />
@@ -99,3 +99,8 @@ const pageOf = ( slug: string ) => pages.find( ( { block } ) => block === slug )
 		</div>
 	</section>
 </Base>
+
+<style is:global>
+	.lead.lead--headline-first { background: none; }
+	.lead.lead--headline-first::before { display: none; }
+</style>
