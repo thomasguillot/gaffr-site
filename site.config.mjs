@@ -30,7 +30,7 @@ export default defineSite( {
 	examples: {
 		plugin: 'gaffr',
 		themes: [ { slug: 'gunnr', name: 'Gunnr' }, { slug: 'ipsum', name: 'Ipsum' }, { slug: 'twentytwentyfive', name: 'Twenty Twenty-Five' } ],
-		styles: '.example>.wp-block-gaffr-lineup{max-width:30rem}.example>*+*{margin-block-start:2.5rem!important}.example>.wp-block-columns{max-width:70rem}body::before{content:none!important}',
+		styles: '.example>.wp-block-gaffr-lineup{max-width:30rem}.example>*+*{margin-block-start:2.5rem!important}.example>.wp-block-columns{max-width:70rem}body::before{content:none!important}html{height:100%}body{display:flex;flex-direction:column;min-height:100%!important}body>.wp-site-blocks{margin-block:auto!important;width:100%}',
 	},
 	related: {
 		slug: 'gunnr',
