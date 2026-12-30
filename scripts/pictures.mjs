@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { root } from 'documentation-site/config';
 import { folderOf } from 'documentation-site/files';
-import { api, close, editor, finish, open, origin, sharp, visit } from 'documentation-site/playground';
+import { api, close, editor, finish, open, origin, sharp, show, visit } from 'documentation-site/playground';
 
 const only = process.argv.slice( 2 );
 const out = join( root, 'images' );
@@ -24,8 +24,11 @@ const sports = [ 'racing', 'rugby' ];
 await open( [
 	...[ 'twentytwentyfive', 'ipsum' ].map( ( slug ) => ( { step: 'installTheme', themeData: { resource: 'wordpress.org/themes', slug }, options: { activate: slug === 'ipsum' } } ) ),
 	{ step: 'activatePlugin', pluginPath: 'gaffr/gaffr.php' },
+	{ step: 'runPHP', code: '<?php require "/wordpress/wp-load.php"; update_option( "timezone_string", "America/New_York" );' },
+	// It turns off every other plugin.
+	{ step: 'wp-cli', command: 'wp eval-file /wordpress/wp-content/plugins/gaffr/demo/seed.php' },
 	...sports.map( ( sport ) => ( { step: 'activatePlugin', pluginPath: `gaffr-${ sport }/gaffr-${ sport }.php` } ) ),
-	{ step: 'runPHP', code: '<?php require "/wordpress/wp-load.php"; wp_set_current_user( 1 ); update_option( "permalink_structure", "/%postname%/" ); gaffr_site_seed();' },
+	{ step: 'runPHP', code: '<?php require "/wordpress/wp-load.php"; wp_set_current_user( 1 ); gaffr_site_seed();' },
 	...sports.map( ( sport ) => ( { step: 'wp-cli', command: `wp eval-file /wordpress/wp-content/plugins/gaffr-${ sport }/demo/seed.php` } ) ),
 ], [
 	[ folderOf( 'gaffr' ), 'plugins/gaffr' ],
@@ -52,12 +55,13 @@ async function picture( name, task ) {
 const stack = async ( path, blocks ) => {
 	const parts = [];
 	for ( const [ slug, selector ] of blocks ) {
-		parts.push( await visit( 800, 900, 2, async ( page ) => {
+		parts.push( await visit( 1280, 900, 2, async ( page ) => {
 			await page.goto( `${ origin }/?look=${ slug }&theme=ipsum` );
-			await page.addStyleTag( { content: '#wpadminbar{display:none!important}html{margin-top:0!important}.look{--look:24px}.gaffr-timeline__event:nth-child(n+6),.gaffr-liveblog__key-events,.gaffr-liveblog__more-wrap,.gaffr-liveblog__entry:nth-child(n+5){display:none!important}' } );
+			await page.addStyleTag( { content: '#wpadminbar{display:none!important}html{margin-top:0!important}.look{--look:24px;margin-inline:auto!important;width:800px!important}.gaffr-timeline__event:nth-child(n+6),.gaffr-liveblog__key-events,.gaffr-liveblog__more-wrap,.gaffr-liveblog__entry:nth-child(n+5){display:none!important}' } );
 			await page.waitForTimeout( 500 );
 			const box = await page.locator( selector ).first().boundingBox();
-			return page.screenshot( { fullPage: true, clip: { x: 0, y: Math.max( 0, box.y - 20 ), width: 800, height: box.height + 40 } } );
+			const { x } = await page.locator( '.look' ).boundingBox();
+			return page.screenshot( { fullPage: true, clip: { x, y: Math.max( 0, box.y - 24 ), width: 800, height: box.height + 48 } } );
 		} ) );
 	}
 	const sizes = await Promise.all( parts.map( ( item ) => sharp( item ).metadata() ) );
@@ -96,9 +100,40 @@ await picture( 'before-after', async ( path ) => join2( path, [ await look( 'loo
 await picture( 'sections', async ( path ) => sharp( await look( 'look-sections', 'twentytwentyfive', 1240, { style: '.look{--look:0;display:grid;grid-template-columns:repeat(3,1fr)}.look>*{margin:0!important}' } ) ).toFile( path ) );
 await picture( 'standings-phone', async ( path ) => join2( path, [ await look( 'look-table', 'ipsum', 358, { style: '.look{--look:20px}' } ), await look( 'look-table', 'ipsum', 685, { style: '.look{--look:20px}' } ) ], { background: '#fcfcfc' } ) );
 
+/** A page of the demo of Gaffr, as a visitor sees it. */
+const read = ( slug, width, height, task ) => visit( width, height, 2, async ( page, context ) => {
+	await context.clearCookies();
+	await context.addCookies( [ { name: 'playground_auto_login_already_happened', value: '1', url: origin } ] );
+	// The site signs in every request that comes without its cookie, and the blocks ask for news without cookies.
+	await page.route( '**/wp-json/gaffr/**', async ( route ) => {
+		const answer = await fetch( route.request().url(), { headers: { cookie: 'playground_auto_login_already_happened=1' } } );
+		await route.fulfill( { status: answer.status, contentType: 'application/json', body: await answer.text() } );
+	} );
+	await show( page, `/${ slug }/` );
+	return task( page );
+} );
+/** A block and 24 pixels around it. */
+const around = async ( page, path, block ) => {
+	// Ipsum has a search button that floats above the page.
+	await page.evaluate( () => {
+		for ( const item of document.querySelectorAll( 'body *' ) ) {
+			if ( [ 'fixed', 'sticky' ].includes( getComputedStyle( item ).position ) ) {
+				item.style.display = 'none';
+			}
+		}
+	} );
+	const { x, y, width, height } = await block.boundingBox();
+	const left = Math.max( 0, x - 24 );
+	await page.screenshot( { path, fullPage: true, clip: { x: left, y: y - 24, width: Math.min( page.viewportSize().width - left, width + 48 ), height: height + 48 } } );
+};
+const soccer = 'lakemont-athletic-port-ellery-live';
+const inTabs = 'saltmarsh-quarry-town-live';
+await picture( 'live-scores-1', ( path ) => read( soccer, 390, 844, ( page ) => around( page, path, page.locator( '.wp-block-gaffr-live-scores' ) ) ) );
+await picture( 'standings-1', ( path ) => read( 'table', 1280, 900, ( page ) => around( page, path, page.locator( '.wp-block-gaffr-standings' ).first() ) ) );
+
 /** Tools for the editor of one post. */
-async function write( path, task ) {
-	await visit( 1280, 900, 2, async ( page ) => {
+async function write( path, task, height = 900 ) {
+	await visit( 1280, height, 2, async ( page ) => {
 		await editor( page, path );
 		await page.evaluate( () => window.wp.data.dispatch( 'core/interface' ).disableComplementaryArea( 'core' ) );
 		await page.waitForTimeout( 800 );
@@ -236,19 +271,19 @@ await picture( 'lineup-marks', ( path ) => write( newPost, async ( kit ) => {
 	await kit.canvas().getByRole( 'button', { name: /4-3-3/ } ).click();
 	await kit.pause();
 	await kit.block( 'lineup' ).getByRole( 'textbox', { name: /name/ } ).first().click();
-	await kit.paste( '1 Wexley\n2 Osterman (C)\n5 Quill\n6 Dembinski\n3 Lowe\n8 Ahlgren\n4 Castellan\n7 Marsh\n10 Venn\n11 Ito-Reyes\n9 Brandvold\nSubstitutes\n13 Adair\n19 Hartigan' );
+	await kit.paste( '1 Wexley\n2 Osterman (C)\n5 Quelm\n6 Dembinski\n3 Lorvey\n8 Ahldane\n4 Castorley\n7 Morvy\n10 Venn\n11 Ito-Reyes\n9 Brandvold\nSubstitutes\n13 Adlisk\n19 Hartmoss' );
 	await kit.block( 'lineup' ).getByText( 'Brandvold' ).click();
 	await kit.tool( /Goals, cards/ );
 	await kit.shoot( path, 'lineup', { height: 730 } );
 } ) );
 
 /** The editor of one of the live posts that scripts/site.php makes. */
-const live = async ( slug, task ) => {
+const live = async ( slug, task, { type = 'posts', height } = {} ) => {
 	const id = await visit( 1280, 900, 1, async ( page ) => {
 		await editor( page, newPost );
-		return ( await api( page, '/wp/v2/posts?slug=' + slug ) )[ 0 ].id;
+		return ( await api( page, `/wp/v2/${ type }?slug=${ slug }` ) )[ 0 ].id;
 	} );
-	await write( `/wp-admin/post.php?post=${ id }&action=edit`, ( kit ) => task( kit, id ) );
+	await write( `/wp-admin/post.php?post=${ id }&action=edit`, ( kit ) => task( kit, id ), height );
 };
 const compose = async ( { block, page, pause, type }, minute, kind, text ) => {
 	const form = block( 'liveblog' );
@@ -332,6 +367,84 @@ await picture( 'live-blog-laps', ( path ) => write( newPost, async ( kit ) => {
 	}
 	await kit.bare( true );
 	await kit.shoot( path, 'liveblog', { floats: false } );
+} ) );
+
+/** The canvas of a competition, without its toolbar. */
+const league = ( height, task ) => live( 'seaboard-league', async ( kit ) => {
+	await kit.page.evaluate( () => window.wp.data.dispatch( 'core/edit-post' ).openGeneralSidebar( 'edit-post/block' ) );
+	await kit.select( 'competition' );
+	await kit.bare( true );
+	await kit.pause( 1200 );
+	await task( kit );
+}, { type: 'gaffr_competition', height } );
+// A field for a date has the format of the computer that takes the picture. The site is American.
+const american = ( { canvas, page } ) => Promise.all( [ ...new Set( [ canvas(), page.mainFrame() ] ) ].map( ( frame ) => frame.evaluate( () => {
+	for ( const field of document.querySelectorAll( 'input[type="datetime-local"]' ) ) {
+		const [ year, month, day, hour, minute ] = field.value.split( /\D/ );
+		const copy = field.cloneNode();
+		copy.type = 'text';
+		copy.value = `${ month }/${ day }/${ year }, ${ String( hour % 12 || 12 ).padStart( 2, '0' ) }:${ minute } ${ hour < 12 ? 'AM' : 'PM' }`;
+		field.after( copy );
+		field.style.display = 'none';
+	}
+} ) ) );
+const rest = async ( { canvas, page, pause } ) => {
+	await canvas().evaluate( () => document.activeElement.blur() );
+	await page.mouse.move( 700, 5 );
+	await page.addStyleTag( { content: '.components-snackbar-list{display:none!important}' } );
+	await pause( 700 );
+};
+
+await picture( 'competition-1', ( path ) => league( 1960, async ( kit ) => {
+	await kit.canvas().getByText( 'Starting Table', { exact: true } ).click();
+	await rest( kit );
+	await american( kit );
+	await kit.page.screenshot( { path } );
+} ) );
+await picture( 'competition-2', ( path ) => league( 900, async ( kit ) => {
+	await american( kit );
+	await kit.canvas().getByRole( 'button', { name: 'Paste Table' } ).click();
+	const dialog = kit.page.getByRole( 'dialog' );
+	await dialog.getByRole( 'textbox' ).first().fill( team.replace( 'Lakemont Athletic', 'Lakemont Ath.' ) );
+	await rest( kit );
+	await kit.page.screenshot( { path } );
+} ) );
+await picture( 'competition-3', ( path ) => live( soccer, async ( kit ) => {
+	await kit.page.evaluate( () => window.wp.data.dispatch( 'core/edit-post' ).openGeneralSidebar( 'edit-post/block' ) );
+	await kit.select( 'liveblog' );
+	await kit.pause( 2000 );
+	await rest( kit );
+	await american( kit );
+	await kit.page.screenshot( { path } );
+}, { height: 1300 } ) );
+await picture( 'match-page-1', ( path ) => write( newPost, async ( { page, pause } ) => {
+	await page.getByRole( 'button', { name: 'Block Inserter', exact: true } ).click();
+	await page.getByRole( 'tab', { name: 'Patterns' } ).click();
+	await page.getByRole( 'tab', { name: 'Soccer', exact: true } ).or( page.getByRole( 'button', { name: 'Soccer', exact: true } ) ).first().click();
+	await pause( 6000 );
+	await page.getByRole( 'option', { name: 'Live Match with Tabs' } ).hover();
+	await pause( 1000 );
+	await page.screenshot( { path } );
+} ) );
+// Last, because it changes the scores.
+await picture( 'match-page-2', ( path ) => read( inTabs, 390, 844, async ( page ) => {
+	await page.getByRole( 'tab', { name: 'Table' } ).click();
+	await visit( 1280, 900, 1, async ( desk ) => {
+		await editor( desk, newPost );
+		const publish = async ( slug, entries ) => {
+			const [ { id } ] = await api( desk, '/wp/v2/posts?slug=' + slug );
+			const { raw } = ( await api( desk, `/wp/v2/posts/${ id }?context=edit` ) ).content;
+			for ( const entry of entries ) {
+				await api( desk, `/gaffr/v1/liveblogs/${ id }/${ raw.match( /"liveblogId":"([^"]+)"/ )[ 1 ] }/entries`, 'POST', entry );
+			}
+		};
+		await publish( inTabs, [ { minute: '68', content: 'A free kick, a long way out. Everybody goes up for it.' }, { minute: '69', content: 'Everybody comes back.' }, { minute: '70', content: 'Twenty minutes to find a winner.' } ] );
+		await publish( soccer, [ { minute: '70', kind: 'goal', team: 'away', player: 'Venn', content: 'Lakemont Athletic 1–3 Port Ellery.' } ] );
+	} );
+	await page.waitForFunction( () => /3/.test( document.querySelector( '[role="tab"]' ).textContent ) && /1/.test( [ ...document.querySelectorAll( '[role="tab"]' ) ].at( -1 ).textContent ), null, { timeout: 150000 } );
+	await page.locator( '[role="tablist"]' ).evaluate( ( list ) => scrollTo( 0, list.getBoundingClientRect().top + scrollY - 280 ) );
+	await page.waitForTimeout( 600 );
+	await page.screenshot( { path } );
 } ) );
 
 await close();

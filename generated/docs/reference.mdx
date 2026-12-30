@@ -21,6 +21,7 @@ Every block below that is not inside another one takes these keys: `color.backgr
 | --- | --- | --- | --- |
 | Form Guide | `gaffr/form-guide` | `.wp-block-gaffr-form-guide` | Shared, `spacing.blockGap` |
 | Lineup | `gaffr/lineup` | `.wp-block-gaffr-lineup` | Shared |
+| Live Scores | `gaffr/live-scores` | `.wp-block-gaffr-live-scores` | Shared |
 | Live Blog | `gaffr/liveblog` | `.wp-block-gaffr-liveblog` | Shared |
 | Match Stats | `gaffr/match-stats` | `.wp-block-gaffr-match-stats` | Shared, `spacing.blockGap` |
 | Player Card | `gaffr/player-card` | `.wp-block-gaffr-player-card` | Shared, `spacing.blockGap` |
@@ -58,10 +59,10 @@ Set them on `:root`, on a block or on anything around it. Set them in your style
 | `--gaffr-chip-radius` | `--gaffr-radius` | Form Guide, Live Blog, Standings, Match Timeline | Corners of kind chips and of form guide results. |
 | `--gaffr-button-background` | `oklch(from currentcolor clamp(0, (0.6 - l) * 1000, 1) 0 0 / 1)` | Form Guide | The match shown for a form guide result. Set it together with the button color. |
 | `--gaffr-button-color` | `inherit` | Form Guide | Text of the match shown for a form guide result. |
-| `--gaffr-muted` | `currentColor` | Lineup, Live Blog, Player Card, Scoreboard, Standings | Secondary text, such as the venue, notes and table headings. |
-| `--gaffr-surface` | `color-mix(in oklab, currentColor 2.5%, transparent)` | Lineup, Live Blog, Standings | Key events, pinned entries, the pitch and highlighted rows. Keep it see-through, so that it works on every background. |
-| `--gaffr-line` | `color-mix(in oklab, currentColor 18%, transparent)` | Lineup, Live Blog, Player Card, Scoreboard, Standings, Match Timeline | Rules and borders. |
-| `--gaffr-font-size-small` | `max(0.875em, 0.75rem)` | Lineup, Live Blog, Player Card, Scoreboard, Standings, Match Timeline | Secondary text and chips. Never below 12 pixels by default. |
+| `--gaffr-muted` | `currentColor` | Lineup, Live Scores, Live Blog, Player Card, Scoreboard, Standings | Secondary text, such as the venue, notes and table headings. |
+| `--gaffr-surface` | `color-mix(in oklab, currentColor 2.5%, transparent)` | Lineup, Live Scores, Live Blog, Standings | Key events, pinned entries, the pitch and highlighted rows. Keep it see-through, so that it works on every background. |
+| `--gaffr-line` | `color-mix(in oklab, currentColor 18%, transparent)` | Lineup, Live Scores, Live Blog, Player Card, Scoreboard, Standings, Match Timeline | Rules and borders. |
+| `--gaffr-font-size-small` | `max(0.875em, 0.75rem)` | Lineup, Live Scores, Live Blog, Player Card, Scoreboard, Standings, Match Timeline | Secondary text and chips. Never below 12 pixels by default. |
 | `--gaffr-yellow-card` | `#f5c400` | Lineup, Live Blog, Match Timeline | Yellow cards. |
 | `--gaffr-red-card` | `#c8102e` | Lineup, Live Blog, Match Timeline | Red cards. |
 | `--gaffr-number-radius` | `50%` | Lineup | Shirt numbers. 0 makes them square. |
@@ -70,8 +71,8 @@ Set them on `:root`, on a block or on anything around it. Set them in your style
 | `--gaffr-pitch` | `--gaffr-surface` | Lineup | The pitch. |
 | `--gaffr-pitch-color` | `inherit` | Lineup | Names on the pitch. Set it together with the pitch. |
 | `--gaffr-pitch-line` | `--gaffr-line` | Lineup | Markings on the pitch. |
-| `--gaffr-accent` | `currentColor` | Live Blog, Match Stats, Player Card, Standings | The edge and star of pinned entries, the player number, the home side in match stats and zone 2 in the standings. |
-| `--gaffr-live` | `#e0203a` | Live Blog, Scoreboard | The dot next to a live status. It has a ring in the text color. |
+| `--gaffr-live` | `#e0203a` | Live Scores, Live Blog, Scoreboard, Standings | The dot next to a live status. It has a ring in the text color. |
+| `--gaffr-accent` | `currentColor` | Live Blog, Match Stats, Player Card, Standings | The edge and star of pinned entries, the player number, the home side in match stats and zone 2 in the standings. Also the number after the name of a tab. |
 | `--gaffr-gap` | `var(--wp--style--block-gap, 1rem)` | Live Blog | Space between the parts of the live blog. |
 | `--gaffr-chip-background` | `transparent` | Live Blog, Match Timeline | Kind chips. |
 | `--gaffr-chip-border` | `--gaffr-line` | Live Blog, Match Timeline | Kind chips. |
@@ -106,11 +107,12 @@ The plugin sets `--gaffr-share`, `--gaffr-x`, `--gaffr-y` itself. Leave those al
 | --- | --- | --- |
 | Form Guide | `.wp-block-gaffr-form-guide` | `.gaffr-form-guide__chip`, `.gaffr-form-guide__chip--draw`, `.gaffr-form-guide__chip--loss`, `.gaffr-form-guide__chip--win`, `.gaffr-form-guide__detail`, `.gaffr-form-guide__result`, `.gaffr-form-guide__results`, `.gaffr-form-guide__team` |
 | Lineup | `.wp-block-gaffr-lineup`, `.has-pitch-soccer`, `.has-pitch-<sport>`, `.has-pitch-plain`, `.has-pitch-none` | `.gaffr-lineup__armband`, `.gaffr-lineup__bench`, `.gaffr-lineup__bench-title`, `.gaffr-lineup__captain`, `.gaffr-lineup__coach`, `.gaffr-lineup__coach-label`, `.gaffr-lineup__formation`, `.gaffr-lineup__header`, `.gaffr-lineup__mark`, `.gaffr-lineup__mark--goal`, `.gaffr-lineup__mark--own-goal`, `.gaffr-lineup__mark--red-card`, `.gaffr-lineup__mark--second-yellow-card`, `.gaffr-lineup__mark--sub-off`, `.gaffr-lineup__mark--sub-on`, `.gaffr-lineup__mark--yellow-card`, `.gaffr-lineup__markings`, `.gaffr-lineup__marks`, `.gaffr-lineup__name`, `.gaffr-lineup__note`, `.gaffr-lineup__number`, `.gaffr-lineup__pitch`, `.gaffr-lineup__player`, `.gaffr-lineup__players`, `.gaffr-lineup__substitute`, `.gaffr-lineup__substitutes`, `.gaffr-lineup__team` |
-| Live Blog | `.wp-block-gaffr-liveblog`, `.is-not-started`, `.is-live`, `.is-paused`, `.is-ended` | `.gaffr-liveblog__announcer`, `.gaffr-liveblog__content`, `.gaffr-liveblog__dot`, `.gaffr-liveblog__empty`, `.gaffr-liveblog__entry` with `.is-pinned`, `.is-new`, `.is-beyond`, `.gaffr-liveblog__entry--<kind>`, `.gaffr-liveblog__feed`, `.gaffr-liveblog__header`, `.gaffr-liveblog__image`, `.gaffr-liveblog__key-event`, `.gaffr-liveblog__key-events`, `.gaffr-liveblog__key-events-list`, `.gaffr-liveblog__key-events-title`, `.gaffr-liveblog__labels`, `.gaffr-liveblog__meta`, `.gaffr-liveblog__minute`, `.gaffr-liveblog__more`, `.gaffr-liveblog__more-wrap`, `.gaffr-liveblog__new`, `.gaffr-liveblog__new-wrap`, `.gaffr-liveblog__pin`, `.gaffr-liveblog__status`, `.gaffr-liveblog__status-label`, `.gaffr-liveblog__text`, `.gaffr-liveblog__updated`, `.gaffr-liveblog__who` |
+| Live Scores | `.wp-block-gaffr-live-scores`, `.has-no-postponed`, `.has-no-links` | `.gaffr-live-scores__between`, `.gaffr-live-scores__blog`, `.gaffr-live-scores__caption`, `.gaffr-live-scores__digits`, `.gaffr-live-scores__digits--away`, `.gaffr-live-scores__digits--home`, `.gaffr-live-scores__dot`, `.gaffr-live-scores__empty`, `.gaffr-live-scores__game` with `.is-scheduled`, `.is-live`, `.is-half-time`, `.is-ended`, `.is-postponed`, `.is-abandoned`, `.is-here`, `.gaffr-live-scores__games`, `.gaffr-live-scores__here`, `.gaffr-live-scores__link`, `.gaffr-live-scores__more`, `.gaffr-live-scores__name`, `.gaffr-live-scores__name--away`, `.gaffr-live-scores__name--home`, `.gaffr-live-scores__round`, `.gaffr-live-scores__status`, `.gaffr-live-scores__teams`, `.gaffr-live-scores__title` |
+| Live Blog | `.wp-block-gaffr-liveblog`, `.is-not-started`, `.is-live`, `.is-paused`, `.is-ended` | `.gaffr-liveblog__content`, `.gaffr-liveblog__dot`, `.gaffr-liveblog__empty`, `.gaffr-liveblog__entry` with `.is-pinned`, `.is-new`, `.is-beyond`, `.gaffr-liveblog__entry--<kind>`, `.gaffr-liveblog__feed`, `.gaffr-liveblog__header`, `.gaffr-liveblog__image`, `.gaffr-liveblog__key-event`, `.gaffr-liveblog__key-events`, `.gaffr-liveblog__key-events-list`, `.gaffr-liveblog__key-events-title`, `.gaffr-liveblog__labels`, `.gaffr-liveblog__meta`, `.gaffr-liveblog__minute`, `.gaffr-liveblog__more`, `.gaffr-liveblog__more-wrap`, `.gaffr-liveblog__new`, `.gaffr-liveblog__new-wrap`, `.gaffr-liveblog__pin`, `.gaffr-liveblog__status`, `.gaffr-liveblog__status-label`, `.gaffr-liveblog__text`, `.gaffr-liveblog__updated`, `.gaffr-liveblog__who` |
 | Match Stats | `.wp-block-gaffr-match-stats` | `.gaffr-match-stats__bar`, `.gaffr-match-stats__label`, `.gaffr-match-stats__row`, `.gaffr-match-stats__rows`, `.gaffr-match-stats__side`, `.gaffr-match-stats__side--away`, `.gaffr-match-stats__side--home`, `.gaffr-match-stats__sides`, `.gaffr-match-stats__value`, `.gaffr-match-stats__values` |
 | Player Card | `.wp-block-gaffr-player-card` | `.gaffr-player-card__body`, `.gaffr-player-card__heading`, `.gaffr-player-card__name`, `.gaffr-player-card__number`, `.gaffr-player-card__photo`, `.gaffr-player-card__position`, `.gaffr-player-card__stat`, `.gaffr-player-card__stats` |
-| Scoreboard | `.wp-block-gaffr-scoreboard`, `.is-scheduled`, `.is-live`, `.is-ended` | `.gaffr-scoreboard__board`, `.gaffr-scoreboard__competition`, `.gaffr-scoreboard__crest`, `.gaffr-scoreboard__details`, `.gaffr-scoreboard__digits`, `.gaffr-scoreboard__dot`, `.gaffr-scoreboard__live`, `.gaffr-scoreboard__middle`, `.gaffr-scoreboard__name`, `.gaffr-scoreboard__score`, `.gaffr-scoreboard__scorers`, `.gaffr-scoreboard__scorers--away`, `.gaffr-scoreboard__scorers--home`, `.gaffr-scoreboard__sentence`, `.gaffr-scoreboard__separator`, `.gaffr-scoreboard__side`, `.gaffr-scoreboard__side--away`, `.gaffr-scoreboard__side--home`, `.gaffr-scoreboard__status`, `.gaffr-scoreboard__status-text`, `.gaffr-scoreboard__venue`, `.gaffr-scoreboard__versus` |
-| Standings | `.wp-block-gaffr-standings` | `.gaffr-standings__against`, `.gaffr-standings__caption`, `.gaffr-standings__column--<column>`, `.gaffr-standings__crest`, `.gaffr-standings__detail`, `.gaffr-standings__difference`, `.gaffr-standings__drawn`, `.gaffr-standings__for`, `.gaffr-standings__goals`, `.gaffr-standings__legend`, `.gaffr-standings__lost`, `.gaffr-standings__movement`, `.gaffr-standings__movement--down`, `.gaffr-standings__movement--same`, `.gaffr-standings__movement--up`, `.gaffr-standings__played`, `.gaffr-standings__points`, `.gaffr-standings__position`, `.gaffr-standings__results`, `.gaffr-standings__row` with `.is-highlighted`, `.gaffr-standings__row--zone-1`, `.gaffr-standings__row--zone-2`, `.gaffr-standings__row--zone-3`, `.gaffr-standings__row--zone-4`, `.gaffr-standings__scroll`, `.gaffr-standings__table`, `.gaffr-standings__team`, `.gaffr-standings__team-inner`, `.gaffr-standings__updated`, `.gaffr-standings__won`, `.gaffr-standings__zone`, `.gaffr-standings__zone--1`, `.gaffr-standings__zone--2`, `.gaffr-standings__zone--3`, `.gaffr-standings__zone--4` |
+| Scoreboard | `.wp-block-gaffr-scoreboard`, `.is-scheduled`, `.is-live`, `.is-ended`, `.has-room`, `.has-room-for-scorers` | `.gaffr-scoreboard__board`, `.gaffr-scoreboard__competition`, `.gaffr-scoreboard__crest`, `.gaffr-scoreboard__details`, `.gaffr-scoreboard__digits`, `.gaffr-scoreboard__dot`, `.gaffr-scoreboard__live`, `.gaffr-scoreboard__middle`, `.gaffr-scoreboard__name`, `.gaffr-scoreboard__score`, `.gaffr-scoreboard__scorers`, `.gaffr-scoreboard__scorers--away`, `.gaffr-scoreboard__scorers--home`, `.gaffr-scoreboard__sentence`, `.gaffr-scoreboard__separator`, `.gaffr-scoreboard__side`, `.gaffr-scoreboard__side--away`, `.gaffr-scoreboard__side--home`, `.gaffr-scoreboard__status`, `.gaffr-scoreboard__status-text`, `.gaffr-scoreboard__venue`, `.gaffr-scoreboard__versus` |
+| Standings | `.wp-block-gaffr-standings` | `.gaffr-standings__against`, `.gaffr-standings__caption`, `.gaffr-standings__column--<column>`, `.gaffr-standings__crest`, `.gaffr-standings__detail`, `.gaffr-standings__difference`, `.gaffr-standings__dot`, `.gaffr-standings__drawn`, `.gaffr-standings__for`, `.gaffr-standings__goals`, `.gaffr-standings__legend`, `.gaffr-standings__legend-playing`, `.gaffr-standings__lost`, `.gaffr-standings__movement`, `.gaffr-standings__movement--down`, `.gaffr-standings__movement--same`, `.gaffr-standings__movement--up`, `.gaffr-standings__name`, `.gaffr-standings__notes`, `.gaffr-standings__played`, `.gaffr-standings__playing`, `.gaffr-standings__points`, `.gaffr-standings__position`, `.gaffr-standings__results`, `.gaffr-standings__row` with `.is-highlighted`, `.is-rising`, `.gaffr-standings__row--zone-1`, `.gaffr-standings__row--zone-2`, `.gaffr-standings__row--zone-3`, `.gaffr-standings__row--zone-4`, `.gaffr-standings__scroll`, `.gaffr-standings__stand`, `.gaffr-standings__table`, `.gaffr-standings__team`, `.gaffr-standings__team-inner`, `.gaffr-standings__title`, `.gaffr-standings__updated`, `.gaffr-standings__won`, `.gaffr-standings__zone`, `.gaffr-standings__zone--1`, `.gaffr-standings__zone--2`, `.gaffr-standings__zone--3`, `.gaffr-standings__zone--4`, `.gaffr-standings__zone-name` |
 | Match Timeline | `.wp-block-gaffr-timeline`, `.has-sides`, `.has-no-sides` | `.gaffr-timeline__body`, `.gaffr-timeline__event`, `.gaffr-timeline__event--away`, `.gaffr-timeline__event--home`, `.gaffr-timeline__event--none`, `.gaffr-timeline__events`, `.gaffr-timeline__minute`, `.gaffr-timeline__side`, `.gaffr-timeline__sides`, `.gaffr-timeline__team`, `.gaffr-timeline__text` |
 
 </div>
@@ -122,6 +124,36 @@ Kind chips, in the live blog and the timeline: `.gaffr-chip--<kind>`, `.gaffr-ch
 Kinds: `update`, `goal`, `yellow-card`, `red-card`, `card`, `substitution`, `review`, `kick-off`, `half-time`, `full-time`. Icon names: `update`, `goal`, `yellow-card`, `second-yellow-card`, `red-card`, `card`, `substitution`, `sub-on`, `sub-off`, `review`, `whistle`, `play`, `pause`, `stop`, `moved-up`, `moved-down`, `not-moved`, `star`.
 
 ## Filters
+
+### `gaffr_competition_interval`
+
+Filters how often open pages ask for the scores of a competition, while matches are on.
+
+<div class="scroll scroll--wide" role="region" aria-label="gaffr_competition_interval" tabindex="0">
+
+| Parameter | Type | What it is |
+| --- | --- | --- |
+| `$seconds` | `int` | Seconds between requests. |
+| `$competition_id` | `int` | ID of the competition. |
+
+</div>
+
+In `includes/competition-updates.php`.
+
+### `gaffr_competition_is_public`
+
+Filters whether everyone may see the scores and the table of a competition.
+
+<div class="scroll scroll--wide" role="region" aria-label="gaffr_competition_is_public" tabindex="0">
+
+| Parameter | Type | What it is |
+| --- | --- | --- |
+| `$public` | `bool` | Whether they are public. |
+| `$competition_id` | `int` | ID of the competition. |
+
+</div>
+
+In `includes/competitions.php`.
 
 ### `gaffr_followers`
 
@@ -221,7 +253,7 @@ Filters the sports, besides soccer, that blocks can be for. A block uses one onl
 
 | Parameter | Type | What it is |
 | --- | --- | --- |
-| `$sports` | `array[]` | Arrays keyed by slug, with any of these keys. "columns" are those of a table after the team, in order: arrays keyed by slug, with a "short" heading and a "label" for the full name. On a narrow screen some columns do not show. An optional "priority" from 1 to 99 says which: the lowest goes first, and those with the same one go together. One with "text" set to true has words, such as the team of a driver, and not a number. On a narrow screen the first of them goes under the name. "for", "against", "goals" for both in one column, "difference" and "points" have a meaning when a table is pasted or sorted, and "team", "crest", "zone", "highlight", "form", "movement", "was" and "position" are not free. "formations" are arrays with a "label" and "places", keyed by numbers with hyphens that add up to the players. The places are x and y of each player, in percent of the field from the top left. "field" has a "label" and "shapes": the markings in SVG, on a field of 300 by 380. "kinds" are the slugs of Gaffr's own kinds without a sport, such as "update", that its live blogs and timelines offer: all of them by default, and none with an empty array. A listed optional one needs no new name. Kinds of other plugins are not affected. "units" are for a sport that does not count in minutes: arrays keyed by slug, of which a live blog uses the one in its "unit" attribute, or else the first. Each has a "label", such as "Lap", and a "text" with "%s", such as "Lap %s", for a number that is typed alone. Optional are a "help" that says what else can be typed, and "lasts": the seconds that a number is true for. Without it, that is until there is another one. Other keys are ignored. |
+| `$sports` | `array[]` | Arrays keyed by slug, with any of these keys. "label" is the name of the sport, such as "Rugby". "columns" are those of a table after the team, in order: arrays keyed by slug, with a "short" heading and a "label" for the full name. On a narrow screen some columns do not show. An optional "priority" from 1 to 99 says which: the lowest goes first, and those with the same one go together. One with "text" set to true has words, such as the team of a driver, and not a number. On a narrow screen the first of them goes under the name. "for", "against", "goals" for both in one column, "difference" and "points" have a meaning when a table is pasted or sorted, and "team", "crest", "zone", "highlight", "form", "movement", "was" and "position" are not free. "formations" are arrays with a "label" and "places", keyed by numbers with hyphens that add up to the players. The places are x and y of each player, in percent of the field from the top left. "field" has a "label" and "shapes": the markings in SVG, on a field of 300 by 380. "kinds" are the slugs of Gaffr's own kinds without a sport, such as "update", that its live blogs and timelines offer: all of them by default, and none with an empty array. A listed optional one needs no new name. Kinds of other plugins are not affected. "units" are for a sport that does not count in minutes: arrays keyed by slug, of which a live blog uses the one in its "unit" attribute, or else the first. Each has a "label", such as "Lap", and a "text" with "%s", such as "Lap %s", for a number that is typed alone. Optional are a "help" that says what else can be typed, and "lasts": the seconds that a number is true for. Without it, that is until there is another one. "table" says how a league counts. Without it, the sport has no competitions. "win", "draw" and "loss" are the points, which an editor can change. "numbers" are what is counted besides the score, such as tries: arrays keyed by slug, each with a "label" and "kinds", the slugs of the entries that add one for their team. In a match without a live blog they are typed. A column with the same slug adds them up. The slugs of columns that Gaffr fills itself, such as "points", are not free. "bonus" is a function that returns more points for a team. It gets the numbers of the team, with the "score", those of the other team, and an array with the "side", the "status" and the "options" that are on. "bonus_column" is the column that adds these points up. "options" are rules that an editor can turn off: labels keyed by slug. "order" lists the columns that decide the order, the first one first: "points", "difference" and "for" by default. "words" are the "score", such as "Points", the "order" after the points, such as "Points difference, then points scored", and the "round" with "%s", such as "Round %s". "lasts" are the seconds after which a match that nobody has closed is taken for over. Without it, that is three hours. Other keys are ignored. |
 
 </div>
 
@@ -256,6 +288,21 @@ Filters how many seconds longer a shared cache may use an answer while the site 
 In `includes/rest.php`.
 
 ## Actions
+
+### `gaffr_competition_changed`
+
+Fires when the scores or the table of a competition have changed. For hosts that purge a CDN, or the pages that show them.
+
+<div class="scroll scroll--wide" role="region" aria-label="gaffr_competition_changed" tabindex="0">
+
+| Parameter | Type | What it is |
+| --- | --- | --- |
+| `$competition_id` | `int` | ID of the competition. |
+| `$url` | `string` | Address that the updates URL of it starts with. |
+
+</div>
+
+In `includes/cache.php`.
 
 ### `gaffr_entry_deleted`
 
@@ -323,6 +370,22 @@ Fires after a live blog's status changes.
 </div>
 
 In `includes/entries.php`.
+
+### `gaffr_match_saved`
+
+Fires after a match of a competition is added or changed, by an editor or by its live blog.
+
+<div class="scroll scroll--wide" role="region" aria-label="gaffr_match_saved" tabindex="0">
+
+| Parameter | Type | What it is |
+| --- | --- | --- |
+| `$matchup` | `array` | The match: its "id", the IDs of the "home" and "away" teams, the "kickoff", the "status", the "numbers" of both with their "score", and more. |
+| `$competition_id` | `int` | ID of the competition. |
+| `$previous` | `array\|null` | The match before. Null for a new one. |
+
+</div>
+
+In `includes/matches.php`.
 
 ### `gaffr_score_saved`
 
@@ -423,6 +486,20 @@ What the actions above pass as `$entry`:
 
 </div>
 
+### Live Scores
+
+`gaffr/live-scores`
+
+<div class="scroll scroll--wide" role="region" aria-label="Live Scores" tabindex="0">
+
+| Attribute | Type | Default | What it is |
+| --- | --- | --- | --- |
+| `competition` | number | `0` | ID of the competition to show, or 0 for that of the live blog in the post. |
+| `showPostponed` | boolean | `true` | Whether to show postponed matches. |
+| `showLinks` | boolean | `true` | Whether to link to the live blogs of other matches. |
+
+</div>
+
 ### Live Blog
 
 `gaffr/liveblog`
@@ -440,6 +517,10 @@ What the actions above pass as `$entry`:
 | `showKeyEvents` | boolean | Not set | Whether to print the list of pinned entries. Without a value it is left out when a timeline in the post shows them. |
 | `timeFormat` | `label` or `clock` | `label` | The minute of the entry, or the time of publishing. The minute is free text: a number gets its prime and sets the order in a timeline, and other text, such as Lap 34, prints as typed and keeps the order of publishing. |
 | `interval` | `30` or `60` or `120` | `60` | Seconds between checks for updates. |
+| `competition` | number | `0` | ID of the competition that the match belongs to, or 0. |
+| `homeTeam` | string | Empty | ID of the home team in the competition. |
+| `awayTeam` | string | Empty | ID of the away team in the competition. |
+| `kickoff` | number | `0` | Kickoff as a Unix timestamp, for a match that the competition does not have yet. 0 for when the live blog starts. |
 
 </div>
 
@@ -509,8 +590,11 @@ What the actions above pass as `$entry`:
 
 | Attribute | Type | Default | What it is |
 | --- | --- | --- | --- |
+| `source` | `competition` | Empty | Set to competition to follow one. Empty for the rows that are typed in the block. |
+| `competition` | number | `0` | ID of the competition to follow, or 0 for that of the live blog in the post. It has the teams, the numbers and the zones. |
+| `showPlaying` | boolean | `true` | Whether to mark the teams that play now. Only in a table that follows a competition. |
 | `sport` | string | `soccer` | Slug of the sport. Any other than soccer comes from the gaffr_sports filter, with its own columns. |
-| `caption` | string | Empty | Title of the table. |
+| `caption` | string | Empty | Title of the table. Empty for the name of the competition, in a table that follows one. |
 | `rows` | array | `[]` | Teams: team, crest, played, won, drawn, lost, for, against, difference (only one that was typed), points and other columns of the sport, zone (a slug) and highlight. |
 | `labels` | object | `{}` | Headings, when they are renamed, keyed by column. |
 | `hiddenColumns` | array | `[]` | Columns to leave out: played, won, drawn, lost, for, against, difference, points or another column of the sport. |

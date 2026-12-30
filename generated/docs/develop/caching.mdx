@@ -20,6 +20,17 @@ Each open page asks the same address for news, at the interval set in the block:
 
 As a rule of thumb, divide the open pages by the interval: 6,000 pages at 60 seconds make about 110 requests per second. Each one starts WordPress, unless something in front answers it.
 
+### Scores and tables of a competition
+
+- **A page with a live blog that is on asks for nothing more.** The scores and the table come in the same answer.
+- **Other pages start to ask**, such as a home page with Live Scores. That is new traffic on a busy page: one address for each competition, the same for all readers, every 60 seconds.
+- **Only while matches are on**, from ten minutes before a kickoff until the last one is over, or three hours after its kickoff.
+- **WordPress makes this answer once** and adds it to those of the live blogs. A goal makes the answer of its live blog and that of the competition old, and no other.
+
+The filter `gaffr_competition_interval` changes the 60 seconds.
+
+A page cache can keep a home page from before the round. It then catches up with its first request. When no match is on, a cached page stays as it is until the cache has a new one. `gaffr_competition_changed` runs after every change, for a host that wants to clear it.
+
 ## Before a big match
 
 1. **Add a persistent object cache**, such as Redis or Memcached. The stored answer then does not touch the database.

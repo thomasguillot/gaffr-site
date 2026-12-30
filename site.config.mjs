@@ -30,7 +30,7 @@ export default defineSite( {
 	examples: {
 		plugin: 'gaffr',
 		themes: [ { slug: 'gunnr', name: 'Gunnr' }, { slug: 'ipsum', name: 'Ipsum' }, { slug: 'twentytwentyfive', name: 'Twenty Twenty-Five' } ],
-		styles: '.example>.wp-block-gaffr-lineup{max-width:30rem}',
+		styles: '.example>.wp-block-gaffr-lineup{max-width:30rem}.example>*+*{margin-block-start:2.5rem!important}.example>.wp-block-columns{max-width:70rem}body::before{content:none!important}',
 	},
 	related: {
 		slug: 'gunnr',
@@ -56,7 +56,7 @@ export default defineSite( {
 	// The site of the other product has the same files: "npm run family" says when they differ.
 	alike: [ 'look.mjs', 'scripts/design.mjs', 'examples' ],
 	alt: {
-		'rugby.png': 'A rugby match: Brackenholt 27, Saltmarrow 21, with the scorers of tries, conversions and penalties, the first events of the timeline, and a league table with P, W, D, L, PF, PA, PD, BP and Pts',
+		'rugby.png': 'A rugby match: Brackenholt 27, Saltmarrow 21, with the scorers of tries, conversions and penalties, the first events of the timeline, and the table of the Seven Tides League after round 9, with points for and against, the points difference and bonus points',
 	},
 	/** Every attribute of a block is described on its page or in the reference. */
 	checkDoc( page, source, say ) {
@@ -88,7 +88,9 @@ export default defineSite( {
 			title: 'Guides',
 			pages: [
 				{ text: 'Cover a match live', href: '/cover/live/', doc: 'cover/live.md', keywords: 'match day goal card substitution own goal penalty var kickoff half-time soccer football' },
+				{ text: 'One page for the match', href: '/cover/match-page/', doc: 'cover/match-page.md', keywords: 'match day pattern tabs live stats lineups table scores soccer football' },
 				{ text: 'Write a match report', href: '/cover/report/', doc: 'cover/report.md', keywords: 'recap by hand manual result after soccer football' },
+				{ text: 'Cover a whole matchday', href: '/cover/competition/', doc: 'cover/competition.md', keywords: 'competition league live table scores round fixtures paste postponed abandoned points deducted other matches' },
 				{ text: 'Work with other editors', href: '/cover/together/', doc: 'cover/together.md', keywords: 'lock take over several people team conflict' },
 				{ text: 'Live events other than soccer', href: '/cover/other-events/', doc: 'cover/other-events.md', keywords: 'election race concert lap sport rugby tennis' },
 				{ text: 'Extensions', href: '/extensions/' },
@@ -105,7 +107,8 @@ export default defineSite( {
 				{ text: 'Lineup', block: 'lineup', href: '/blocks/lineup/', doc: 'blocks/lineup.md', keywords: 'formation team sheet players bench captain pitch' },
 				{ text: 'Form Guide', block: 'form-guide', href: '/blocks/form-guide/', doc: 'blocks/form-guide.md', keywords: 'results win draw loss last five' },
 				{ text: 'Player Card', block: 'player-card', href: '/blocks/player-card/', doc: 'blocks/player-card.md', keywords: 'photo profile number position' },
-				{ text: 'Standings', block: 'standings', href: '/blocks/standings/', doc: 'blocks/standings.md', keywords: 'soccer football league table ranking points' },
+				{ text: 'Standings', block: 'standings', href: '/blocks/standings/', doc: 'blocks/standings.md', keywords: 'soccer football league table ranking points live as it stands competition' },
+				{ text: 'Live Scores', block: 'live-scores', href: '/blocks/live-scores/', doc: 'blocks/live-scores.md', keywords: 'results fixtures round matchday other matches competition' },
 			],
 		},
 		{

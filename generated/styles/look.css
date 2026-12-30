@@ -140,6 +140,10 @@
 	--wp--custom--typography--text-leading: 1.58;
 }
 :root, .band {
+	--mark-size: 2rem;
+	--mark-room: 0rem;
+	--mark-light: block;
+	--mark-dark: none;
 	--header-lip: none;
 	--font-text: var(--wp--custom--typography--text);
 	--font-ui: var(--wp--preset--font-family--sans);

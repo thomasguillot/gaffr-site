@@ -17,10 +17,10 @@ const about = new Map( ( await getCollection( 'docs' ) ).map( ( { data } ) => [ 
 const pageOf = ( slug: string ) => pages.find( ( { block } ) => block === slug )!.href!;
 ---
 
-<Base title="live match coverage for WordPress" description="Gaffr adds a live blog and seven match blocks to WordPress: scoreboard, timeline, stats, lineup and more. They take the look of your theme.">
+<Base title="live match coverage for WordPress" description="Gaffr adds a live blog, live scores and a league table that follows every goal to WordPress, with scoreboard, lineup and more. They take the look of your theme.">
 	<Lead title="Live match coverage for WordPress">
 		<Image slot="stage" class="lead__picture print" src={ crowd } alt="Drawing of a crowd in the rain under two sets of stadium lights" widths={ [ 480, 832, 1248, 1664 ] } sizes="(min-width: 84rem) 80rem, 100vw" loading="eager" fetchpriority="high" />
-		<p class="lead__standfirst">Gaffr is a WordPress plugin for covering soccer, or football. Publish a goal in the live blog, and the scoreboard, the timeline and the lineup follow. It works with the theme you already have: the blocks take on its colors and type.</p>
+		<p class="lead__standfirst">Gaffr is a WordPress plugin for covering soccer, or football. Publish a goal in the live blog, and the scoreboard, the lineup, the live scores and the league table follow. It works with the theme you already have: the blocks take on its colors and type.</p>
 		<Buttons blueprint="blueprint.json" />
 		<Fragment slot="rail">
 			<h2 class="label">In the plugin</h2>
@@ -44,7 +44,23 @@ const pageOf = ( slug: string ) => pages.find( ( { block } ) => block === slug )
 		</div>
 	</Section>
 
-	<Section title="The eight blocks" id="blocks">
+	<Section title="A table that moves with every goal" id="matchday" more={ { href: '/cover/competition/', text: 'Cover a whole matchday' } }>
+		<div class="split">
+			<p class="intro">Set up the league once: its teams, its table and its matches. From then on, a goal in any live blog changes the scores and the table on every page that shows them, while the match is still on.</p>
+			<ul class="ruled">
+				<li>Live Scores has all matches of the round. Those without a live blog get their goals with a plus button.</li>
+				<li>The table shows who goes up and down as it stands, and who is playing.</li>
+				<li>Take back a goal or correct a result, and the table works itself out again.</li>
+				<li>Two patterns set up the page for a match, <a href="/cover/match-page/">with tabs or without</a>.</li>
+			</ul>
+		</div>
+		<div class="matchday" data-frames>
+			<div class="picker-bar"><ThemePicker name="matchday-theme" /></div>
+			<Frame block="live-scores" example="live-scores-match" label={ false } maxHeight={ 880 } />
+		</div>
+	</Section>
+
+	<Section title="The nine blocks" id="blocks">
 		<p class="intro">Pick a theme to see them change. Ipsum and Twenty Twenty-Five know nothing about Gaffr: the blocks read their colors, fonts and spacing, and do the same in any other block theme. Gunnr adds a few touches of its own, and you do not need it.</p>
 		<div data-frames>
 			<div class="picker-bar"><ThemePicker name="blocks-theme" /></div>

@@ -16,7 +16,7 @@ Gaffr is a soccer plugin. The live blog, and the score, scorers and timeline tha
 
 For motor racing there is [Gaffr Racing](https://github.com/thomasguillot/gaffr-extensions/tree/main/racing).
 
-<Shot src={ picture1 } alt="A rugby match: Brackenholt 27, Saltmarrow 21, with the scorers of tries, conversions and penalties, the first events of the timeline, and a league table with P, W, D, L, PF, PA, PD, BP and Pts" />
+<Shot src={ picture1 } alt="A rugby match: Brackenholt 27, Saltmarrow 21, with the scorers of tries, conversions and penalties, the first events of the timeline, and the table of the Seven Tides League after round 9, with points for and against, the points difference and bonus points" />
 
 ## Or start small
 
@@ -366,7 +366,7 @@ When your plugin is off, the block prints what it saved, and the entries keep th
 
 ## When your plugin is turned off
 
-The points are saved with an entry when it is published, so the score stays, and so do the names and minutes of the scorers and the events in the timeline. What comes from your kinds is gone until the plugin is back: the note after a minute, so "Marsh 13′ (con)" is "Marsh 13′", and the label in place of a missing name, so "Penalty 30′" is "30′". A change of the points is for new entries. Entries of your kinds lose their icon and label until the plugin is back, and keep the rest, also when somebody edits them. The label of a period of your own is gone from the scoreboard as well: it then shows the last minute, or "Ended".
+The points are saved with an entry when it is published, so the score stays, and so do the names and minutes of the scorers and the events in the timeline. What comes from your kinds is gone until the plugin is back: the note after a minute, so "Morvy 13′ (con)" is "Morvy 13′", and the label in place of a missing name, so "Penalty 30′" is "30′". A change of the points is for new entries. Entries of your kinds lose their icon and label until the plugin is back, and keep the rest, also when somebody edits them. The label of a period of your own is gone from the scoreboard as well: it then shows the last minute, or "Ended".
 
 A lineup keeps its players and loses the markings. Players in places of your own go back to the rows of the formation. A table has the columns of soccer again, and keeps the numbers in yours for when the plugin is back. Save headings and labels that have to stay, such as "Points for and against", in the attributes of your variation.
 
@@ -380,7 +380,7 @@ A lineup keeps its players and loses the markings. Players in places of your own
 | `team` | The entry has a team and a player, without points. For cards, for example. |
 | `period` | `start` or `end`: the scoreboard shows the label in place of the minute, and the entry is put before or after the others with that minute. |
 | `ends_match` | The scoreboard no longer shows the match as live, until an entry with a later minute or a new period follows. |
-| `short` | Goes after the minute in the list of scorers: "Marsh 13′ (con)". Without a player, the list has the label in place of the name. |
+| `short` | Goes after the minute in the list of scorers: "Morvy 13′ (con)". Without a player, the list has the label in place of the name. |
 | `player` | Label of a field for whom or what the entry is about, such as "Driver". It shows when a [block of yours follows](#let-a-block-of-yours-follow-the-live-blog) the live blog. It has no effect in a kind with `team` or `points`, which asks for a player of a team. |
 | `value`, `value_text` | Label of a second field for a short text, such as "New place", and how it is printed, such as `P%s`. |
 | `sport` | Offered only in blocks with this `sport`. The kinds of Gaffr without one, such as cards, substitutions and halftime, are there in every sport that does not [list its own](#choose-gaffrs-types-for-your-sport). |
@@ -390,13 +390,71 @@ A lineup keeps its players and loses the markings. Players in places of your own
 
 | Key | What it does |
 | --- | --- |
+| `label` | Name of the sport, such as "Rugby". Editors see it when a site has several. |
 | `kinds` | Slugs of Gaffr's Types to offer. See [Choose Gaffr's Types for your sport](#choose-gaffrs-types-for-your-sport). |
 | `units` | For a sport that does not count in minutes: laps, hours, stages, rounds. Arrays keyed by slug. A live blog uses the one in its `unit` attribute, which a variation or a pattern can set and the editor can change, or else the first. Each has a `label` such as "Lap", and a `text` with `%s`, such as "Lap %s": a number that is typed alone shows like that, in the language of the site, and still sets the order of the timeline. Optional are a `help` that says what else can be typed, and `lasts`, the seconds that a number is true for. When a [block of yours follows](#let-a-block-of-yours-follow-the-live-blog), the live blog in the editor also has buttons to count without an entry. |
 | `columns` | Columns of a table after the team, in order, keyed by slug. Each has a `label` with the full name, and a `short` heading. Gaffr's own are `played`, `won`, `drawn`, `lost`, `for`, `against`, `difference` and `points`. A table is sorted by `points`, then by `difference`, which is worked out from `for` and `against` when it is empty. With `goals` in place of those two, a sport has both numbers in one column. A narrow table leaves columns out, the one with the lowest `priority` first, and those with the same one together. It is a number from 1 to 99, and optional: `difference` has 90, `played` 80, `won`, `drawn` and `lost` 70, `for`, `against` and `goals` 40, and one of your own just under 60. `points` always shows. A column with `text` set to true has words, such as the team of a driver. It starts at the same side as the names and has room for its longest text. Where a table has no room for it, the first one goes in small letters under the name. |
 | `formations` | Formations of a lineup, keyed by numbers with hyphens such as `3-2-2`. Each has a `label` and `places`: x and y of every player, in percent of the field from the top left, as `array( 26, 10 )`, also in right-to-left languages. If one of them is not two numbers, the players go in rows. The first formation is the default. |
 | `field` | The markings: a `label` for the setting, and `shapes` in SVG on a field of 300 by 380. They are drawn as lines of 1.5 in the color of the text. |
 
+| `table` | How a league counts. See [Let a league count your sport](#let-a-league-count-your-sport). Without it, the sport has no competitions. |
+
 Gaffr ignores keys that it does not know, so a plugin can use one from a newer version.
+
+## Let a league count your sport
+
+With `table`, editors can make [competitions](/cover/competition/) for your sport. The live blogs with that `sport` can belong to them, and the table counts as you say. A sport without a league, such as racing, leaves it out and offers nothing of this.
+
+```php
+add_filter( 'gaffr_sports', function ( $sports ) {
+	$sports['hoopla']['label'] = 'Hoopla';
+	$sports['hoopla']['table'] = array(
+		'win'          => 5,
+		'draw'         => 2,
+		'loss'         => 1,
+		'numbers'      => array(
+			'rings' => array( 'label' => 'Rings', 'kinds' => array( 'hoopla-ring' ) ),
+		),
+		'options'      => array(
+			'rings' => 'Bonus point for three rings',
+			'close' => 'Bonus point for a defeat by one',
+		),
+		'bonus'        => function ( $own, $other, $play ) {
+			$points = 0;
+			if ( ! empty( $play['options']['rings'] ) && $own['rings'] >= 3 ) {
+				$points++;
+			}
+			if ( ! empty( $play['options']['close'] ) && 1 === $other['score'] - $own['score'] ) {
+				$points++;
+			}
+			return $points;
+		},
+		'bonus_column' => 'hoopla-bonus',
+		'order'        => array( 'points', 'rings', 'difference' ),
+		'words'        => array(
+			'score' => 'Pegs',
+			'order' => 'Rings, then the difference',
+			'round' => 'Fair %s',
+		),
+	);
+	return $sports;
+}, 20 );
+```
+
+| Key | What it does |
+| --- | --- |
+| `win`, `draw`, `loss` | Points. An editor can change them in each competition. 3, 1 and 0 without them. |
+| `numbers` | What is counted besides the score, such as tries. Each has a `label`, and `kinds`: every entry of one of these kinds adds one for its team. In a match without a live blog the number is typed next to the score. A column with the same slug adds them up. Slugs that Gaffr fills itself, such as `points` and `for`, are not free. |
+| `bonus` | A function that returns more points for a team in one match. It gets the numbers of the team, with its `score`, those of the other team, and an array with the `side`, the `status` and the `options` that are on. It runs again and again while a match is on, so it only works with what it gets. When it fails, the team gets no bonus and `WP_DEBUG` reports it. |
+| `bonus_column` | Slug of the column that adds these points up. They count in `points` in any case. |
+| `options` | Rules that an editor can turn off, as labels keyed by slug. |
+| `order` | Columns that decide the order, the first one first. `points`, `difference` and `for` without it. |
+| `words` | The name of the `score`, the `order` after the points in words, and the `round` with `%s` for its number. |
+| `lasts` | Seconds after which a match that nobody has closed is taken for over. Three hours without it. |
+
+Gaffr fills the columns `played`, `won`, `drawn`, `lost`, `for`, `against`, `goals`, `difference` and `points`, and those of `numbers` and `bonus_column`. Any other column keeps what the starting table has.
+
+When your plugin is turned off, the scores still show. The table does not, because it would be wrong without its bonus points.
 
 ## What works without more code
 
