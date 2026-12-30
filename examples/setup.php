@@ -3,13 +3,17 @@
  * Runs a live blog and a competition behind the examples that have them, on the throwaway site that renders them.
  */
 
+// The league with a live blog, and the one that is typed only. With one, a live blog of an earlier page would feed the typed match.
 const EXAMPLE_COMPETITION = 900001;
+const EXAMPLE_TYPED       = 900002;
 
 add_action(
 	'site_example',
 	static function ( $markup ) {
 		if ( str_contains( $markup, '"competition":' . EXAMPLE_COMPETITION ) ) {
-			example_competition( str_contains( $markup, '"homeTeam"' ) );
+			example_competition( EXAMPLE_COMPETITION );
+		} elseif ( str_contains( $markup, '"competition":' . EXAMPLE_TYPED ) ) {
+			example_competition( EXAMPLE_TYPED );
 		}
 		if ( ! str_contains( $markup, '"liveblogId"' ) ) {
 			return;
@@ -79,14 +83,14 @@ add_filter(
 /**
  * Creates the league of the examples, with matchday 18 on.
  *
- * @param bool $has_live_blog Whether the match of the live blog is left for it to add.
+ * @param int $id Post ID of the league. The live blog adds its own match to EXAMPLE_COMPETITION.
  */
-function example_competition( $has_live_blog ) {
+function example_competition( $id ) {
 	wp_set_current_user( 1 );
 	foreach ( get_posts( array( 'post_type' => 'gaffr_match', 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids' ) ) as $match ) {
 		wp_delete_post( $match, true );
 	}
-	wp_delete_post( EXAMPLE_COMPETITION, true );
+	wp_delete_post( $id, true );
 	$teams = array();
 	foreach ( array(
 		array( 'Port Ellery', 17, 11, 4, 2, 36, 18, 37 ),
@@ -112,7 +116,7 @@ function example_competition( $has_live_blog ) {
 	}
 	wp_insert_post(
 		array(
-			'import_id'    => EXAMPLE_COMPETITION,
+			'import_id'    => $id,
 			'post_type'    => 'gaffr_competition',
 			'post_status'  => 'publish',
 			'post_title'   => 'Seaboard League',
@@ -124,14 +128,14 @@ function example_competition( $has_live_blog ) {
 		array( 'three-pines', 'ashgrove', 82, array( 'status' => 'postponed', 'note' => 'Flooded field. New date to come.' ) ),
 		array( 'saltmarsh', 'quarry-town', 82, array( 'status' => 'live', 'home' => array( 'score' => 1 ), 'away' => array( 'score' => 1 ) ) ),
 	);
-	if ( ! $has_live_blog ) {
+	if ( EXAMPLE_TYPED === $id ) {
 		$matches[] = array( 'lakemont-athletic', 'port-ellery', 82, array( 'status' => 'live', 'home' => array( 'score' => 1 ), 'away' => array( 'score' => 2 ) ) );
 	}
 	foreach ( $matches as list( $home, $away, $ago, $result ) ) {
-		$match = gaffr_create_match( EXAMPLE_COMPETITION, array( 'home' => $home, 'away' => $away, 'kickoff' => time() - $ago * MINUTE_IN_SECONDS, 'round' => 18 ) );
+		$match = gaffr_create_match( $id, array( 'home' => $home, 'away' => $away, 'kickoff' => time() - $ago * MINUTE_IN_SECONDS, 'round' => 18 ) );
 		if ( is_wp_error( $match ) ) {
 			wp_die( esc_html( $match->get_error_message() ), '', 500 );
 		}
-		gaffr_update_match( EXAMPLE_COMPETITION, $match['id'], $result );
+		gaffr_update_match( $id, $match['id'], $result );
 	}
 }
