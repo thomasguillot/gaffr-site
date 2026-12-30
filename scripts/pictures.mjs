@@ -444,6 +444,14 @@ await picture( 'match-page-2', ( path ) => read( inTabs, 390, 844, async ( page 
 	await page.waitForFunction( () => /3/.test( document.querySelector( '[role="tab"]' ).textContent ) && /1/.test( [ ...document.querySelectorAll( '[role="tab"]' ) ].at( -1 ).textContent ), null, { timeout: 150000 } );
 	await page.locator( '[role="tablist"]' ).evaluate( ( list ) => scrollTo( 0, list.getBoundingClientRect().top + scrollY - 280 ) );
 	await page.waitForTimeout( 600 );
+	// Ipsum has a search button that floats above the page.
+	await page.evaluate( () => {
+		for ( const item of document.querySelectorAll( 'body *' ) ) {
+			if ( [ 'fixed', 'sticky' ].includes( getComputedStyle( item ).position ) && ! item.closest( '[role="tablist"]' ) && ! item.querySelector( '[role="tablist"]' ) ) {
+				item.style.display = 'none';
+			}
+		}
+	} );
 	await page.screenshot( { path } );
 } ) );
 
