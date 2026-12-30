@@ -5685,7 +5685,7 @@
 					"content": "Keywords: racing motorsport formula endurance gt rally rugby union sevens sport add plugin"
 				},
 				{
-					"content": "Gaffr is made for soccer. An extension is a small plugin that adds another sport to the same blocks. Posts about soccer on the same site stay as they are, and an editor chooses the sport by adding one of its blocks or patterns. There is no setting. Like Gaffr, both extensions are free and open source."
+					"content": "Gaffr is made for soccer. An extension is a small plugin that adds another sport to the same blocks. Posts about soccer on the same site stay as they are, and an editor chooses the sport by adding one of its blocks or patterns. Only a competition has a setting for it: choose Rugby under **Sport**. Like Gaffr, both extensions are free and open source."
 				},
 				{
 					"heading": "gaffr-racing",
