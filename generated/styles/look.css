@@ -298,6 +298,10 @@
 	--card: #f4f3f3;
 }
 :root {
+	--spine-background: #cf0a1d;
+	--spine-foreground: #ffffff;
+}
+:root {
 	color-scheme: dark;
 	--wp--custom--color--brand: #f6fbf3;
 	--wp--custom--color--brand-ink: #0f4a2a;

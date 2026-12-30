@@ -36,6 +36,7 @@ export default defineSite( {
 		slug: 'gunnr',
 		relation: 'Gunnr is a theme made to go with Gaffr.',
 		menu: true,
+		spine: true,
 		pages: [
 			{ here: '/cover/live/', there: '/match-day/' },
 			{ here: '/blocks/scoreboard/', there: '/match-day/#scoreboard' },
