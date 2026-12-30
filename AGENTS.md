@@ -94,7 +94,7 @@ Spacefast is the host. `sf` is its command line tool: `npx spacefast`, signed in
    ```
 
 5. Run `npm run live`. It fails on a cookie, a request to another server, a script of the host, missing security headers, a page that does not open, or a site that search engines are told to skip.
-6. Signed out, in a window of 390 pixels and in one of 1440, open the home page and a search. Press the download button.
+6. Signed out, in a window of 390 pixels and in one of 1440, open the home page and a search. Press "Try it in WordPress Playground": WordPress has to open with the demo content. Press the download button.
 
 For an update, name the Space in place of the team, slug, name and access: `sf publish . --prebuilt --space gaffr --spa false --message "What changed" --no-open --wait --yes`. Steps 3 and 4 are done then.
 
@@ -124,5 +124,5 @@ A change to a component, the layout or a check belongs in that package, because 
 - The live examples keep the colors of their theme. They are offered in the order of `examples.themes` in `site.config.mjs`: Gunnr first, then Ipsum and Twenty Twenty-Five, which come from WordPress.org. The text beside them says that any block theme works. Never suggest that Gaffr needs Gunnr.
 - The pictures replace those of the same name in `docs/images/` of the plugin. A picture without one here is taken from there.
 - The words of Gaffr are Kickoff, Halftime, Full time and Substitutes. Say field in running text. A label of the plugin stays as it is on the screen, such as Pitch. Every club, player and match is made up. Never name or hint at a real one.
-- There is no static demo: a copy cannot be live, and the home page shows every block already.
+- The demo is not on the site. "Try it in WordPress" opens a match day in WordPress Playground, from `blueprint.json` on the main branch of the plugin.
 - `generated/data/heights.json` holds the first and the tallest height of each example, so that the page keeps still when somebody switches themes. `npm run examples` writes it.
