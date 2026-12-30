@@ -378,14 +378,18 @@ const league = ( height, task ) => live( 'seaboard-league', async ( kit ) => {
 	await task( kit );
 }, { type: 'gaffr_competition', height } );
 // A field for a date has the format of the computer that takes the picture. The site is American.
+// The matches start as the picture is taken, so they get the day and the time of the story.
 const american = ( { canvas, page } ) => Promise.all( [ ...new Set( [ canvas(), page.mainFrame() ] ) ].map( ( frame ) => frame.evaluate( () => {
 	for ( const field of document.querySelectorAll( 'input[type="datetime-local"]' ) ) {
-		const [ year, month, day, hour, minute ] = field.value.split( /\D/ );
 		const copy = field.cloneNode();
 		copy.type = 'text';
-		copy.value = `${ month }/${ day }/${ year }, ${ String( hour % 12 || 12 ).padStart( 2, '0' ) }:${ minute } ${ hour < 12 ? 'AM' : 'PM' }`;
+		copy.value = '12/27/2026, 03:00 PM';
 		field.after( copy );
 		field.style.display = 'none';
+	}
+	const texts = document.createTreeWalker( document.body, NodeFilter.SHOW_TEXT );
+	while ( texts.nextNode() ) {
+		texts.currentNode.data = texts.currentNode.data.replace( /(kickoff )\d{1,2}:\d{2} [ap]m/, '$13:00 pm' );
 	}
 } ) ) );
 const rest = async ( { canvas, page, pause } ) => {
