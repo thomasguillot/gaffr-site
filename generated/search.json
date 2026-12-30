@@ -88,6 +88,11 @@
 					"table": "table-0"
 				},
 				{
+					"heading": "find-the-blocks",
+					"content": "| Block       | What it does                                                           |\n| ----------- | ---------------------------------------------------------------------- |\n| Live Scores | The scores of all matches of a round, up to date while they are played |",
+					"table": "table-0"
+				},
+				{
 					"heading": "update-the-plugin",
 					"content": "Gaffr is downloaded from GitHub for now, so WordPress does not tell you about new versions. To update, download the new `gaffr.zip`, upload it the same way and choose **Replace current with uploaded**. Your posts, entries and settings stay."
 				},
@@ -667,7 +672,7 @@
 				},
 				{
 					"heading": "set-up-the-competition",
-					"content": "Go to **Competitions** in the menu of WordPress and choose **Add Competition**. Give it the name that readers know."
+					"content": "Go to **Competitions** in the menu of WordPress and choose **Add Competition**. Give it the name that readers know. If an extension adds a sport with a table, such as Rugby, choose it under **Sport** in the settings before anything else: a change of sport sets the points back."
 				},
 				{
 					"heading": "set-up-the-competition",
