@@ -54,7 +54,7 @@ export default defineSite( {
 		],
 	},
 	// The site of the other product has the same files: "npm run family" says when they differ.
-	alike: [ 'look.mjs', 'scripts/design.mjs', 'examples' ],
+	alike: [ 'look.mjs', 'look.css', 'scripts/design.mjs', 'examples' ],
 	alt: {
 		'rugby.png': 'A rugby match: Brackenholt 27, Saltmarrow 21, with the scorers of tries, conversions and penalties, the first events of the timeline, and the table of the Seven Tides League after round 9, with points for and against, the points difference and bonus points',
 	},
