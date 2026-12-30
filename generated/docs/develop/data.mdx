@@ -18,6 +18,59 @@ source: "docs/develop/data.md"
 
 Nothing leaves your site. Gaffr has no account, no tracking and no server of its own.
 
+## Which match a live blog gets
+
+A match has one live blog at a time. Gaffr looks for the match when a post with a live blog is saved, among those with the same home and away team. First comes the one that the live blog has or had, and then the one with the nearest kickoff.
+
+The distance is that from the kickoff in the live blog. Without one, it is that from when the match, the live blog or the post began. **Same time** is less than the length of a match, which is three hours in soccer. **Near** is up to two days, or while the match is on.
+
+<div class="scroll" role="region" aria-label="Which match a live blog gets" tabindex="0">
+
+| Status of the match | Its live blog | Same time | Near | Far |
+| --- | --- | --- | --- | --- |
+| Not started | has one | taken | taken | another match |
+| Not started | had one, or never had | gets it | gets it | gets it |
+| Not started, with a new kickoff after it was postponed | has one that is still about the old kickoff | gets it | gets it | gets it |
+| Live, Halftime, Full time | has one | taken | taken | another match |
+| Live, Halftime, Full time | had one, or never had | gets it | gets it | another match |
+| Postponed | has one | taken | gets it | gets it |
+| Postponed | had one, or never had | gets it | gets it | gets it |
+| Abandoned, also when it counts | has one | taken | another match | another match |
+| Abandoned, also when it counts | had one | gets it | another match | another match |
+| Abandoned, also when it counts | never had | another match | another match | another match |
+
+</div>
+
+- **Gets it:** the live blog feeds the match from now on. An abandoned one stays abandoned.
+- **Taken:** the live blog changes nothing, and the sidebar says so.
+- **Another match:** a new one is added, once the kickoff is known.
+
+A live blog that had a match never gets a second one with the same teams:
+
+- The last one gets its match back when its post is public again, unless another live blog has it by now. It keeps the date that the match has.
+- An earlier one gets it back only while the match is not started or postponed, and when the posts of the later ones are deleted, in the trash or about another match.
+- In every other case the match is taken.
+
+When a match was postponed and has a new kickoff, this decides whether its live blog goes on with it, or is still about the old kickoff:
+
+| What the live blog has | It is |
+| --- | --- |
+| A post that was published after the match was postponed | going on |
+| The new **Kickoff** in its settings | going on |
+| It was set to **Live** after somebody typed the new kickoff | going on |
+| An entry from after that with a minute, or with a Type of the match, such as Kickoff, Goal or Yellow card | going on |
+| An entry of the same kind that was published at the new kickoff or later, when the match was played before anybody typed the new kickoff | going on |
+| A note from after that, such as "It is on tomorrow at 3 pm", without a Type or with Update | still about the old one |
+| Anything from before the new kickoff was typed, such as "The match is postponed" | still about the old one |
+
+What it has from the old date does not start the match on the new one, also when its post was a draft in between.
+
+The date of an abandoned match stays, whatever its live blog asks for. A kickoff that somebody has typed for another match stays, also when the live blog is filled in days later. Only a postponed match without a new kickoff moves to the day on which its live blog goes live.
+
+When two live blogs ask for the same match at the same moment, one waits for the other and finds the match taken.
+
+An abandoned match whose post is only a draft still has a live blog in this table. In the trash, the live blog is gone.
+
 ## Copy and move
 
 - **Export and import.** The WordPress exporter takes the entries along. Pictures can end up with another one's number on a site that already has content, so check them.

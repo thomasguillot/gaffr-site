@@ -26,9 +26,9 @@ Every page has a file in `docs/`. Choose **Improve this page on GitHub** at the 
 
 ## Change the plugin
 
-Before a larger change, open an issue. It saves you work that may not fit.
+Open an issue first for a new block, setting or filter, for a changed default, or for anything that changes how saved posts look. It saves you work that may not fit. A fix needs none.
 
-[AGENTS.md](https://github.com/thomasguillot/gaffr/blob/main/AGENTS.md) has all the rules in one place, for people and for coding agents: which files are written by scripts, what changes together, and how to take a picture.
+[AGENTS.md](https://github.com/thomasguillot/gaffr/blob/main/AGENTS.md) has all the rules in one place, for people and for coding agents: which files are written by scripts, what changes together, how to look at a change, and how to take a picture.
 
 1. Copy the repository, and build it. You need Node 22.22 or later:
 
@@ -39,28 +39,22 @@ Before a larger change, open an issue. It saves you work that may not fit.
 2. Start a site with a demo match:
 
    ```sh
-   npx @wp-playground/cli@latest server --blueprint=demo/blueprint-local.json --mount=.:/wordpress/wp-content/plugins/gaffr
+   npx @wp-playground/cli@latest server --port=9484 --blueprint=demo/blueprint-local.json --mount=.:/wordpress/wp-content/plugins/gaffr
    ```
+
+   It signs you in. When you are signed out, go to `/wp-admin/` as `admin`, with the password `password`.
 
 3. Run `npm start` in a second window. It builds again whenever you save a file.
-4. Run the checks. The PHP one needs Composer:
+4. Run [the checks](https://github.com/thomasguillot/gaffr/blob/main/AGENTS.md#before-you-open-a-pull-request). Some need WordPress. When you cannot run those, say so: they run on every pull request.
+5. Open a pull request against `main`, and fill in the template. Add pictures from before and after if people can see the change.
 
-   ```sh
-   composer install
-   npm test
-   npm run lint
-   npm run docs:check
-   ```
-
-5. Open a pull request against `main`. Say what changes for the people who use the plugin, and add pictures from before and after if they can see it.
-
-The same checks run on every pull request, with more that need WordPress. The [README](https://github.com/thomasguillot/gaffr/blob/main/README.md#development) explains those, and what is where in the code.
+The [README](https://github.com/thomasguillot/gaffr/blob/main/README.md#development) says what is where in the code.
 
 A change to what people see changes its page in `docs/` too, in the same pull request.
 
 ## Commit messages
 
-They follow [Conventional Commits](https://www.conventionalcommits.org/), because the version number and the changelog come from them: `fix:` for a fix, `feat:` for something new, `docs:` for documentation.
+They follow [Conventional Commits](https://www.conventionalcommits.org/), because the version number and the changelog come from them: `fix:` for a fix, `feat:` for something new, `docs:` for documentation. A commit has one line of at most 72 characters, and nothing below it.
 
 ## License
 

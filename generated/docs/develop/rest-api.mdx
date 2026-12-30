@@ -78,8 +78,8 @@ These start with `/wp-json/gaffr/v1/competitions`. The number after it is the ID
 | `/` | GET | Who can write posts | The competitions, with their teams. |
 | `/<id>/updates` | GET | Everyone | Scores of the round, and the table. |
 | `/<id>` | GET | Who can write posts | A round with its matches. `number` picks another one than the current. |
-| `/<id>/matches` | POST | Who can edit the posts of others | Add a match: `home` and `away` are IDs of teams, `kickoff` is a Unix timestamp. |
-| `/<id>/matches/<match>` | PUT, DELETE | The same | Change a match, or put it in the trash. |
+| `/<id>/matches` | POST | Who can edit the posts of others | Add a match: `home` and `away` are IDs of teams, `kickoff` is a Unix timestamp. `number` is that of the round. Without it, the round follows from the kickoff. |
+| `/<id>/matches/<match>` | PUT, DELETE | The same | Change a match, or put it in the trash. `number` moves it to another round. |
 | `/<id>/matches/<match>/restore` | POST | The same | Bring it back. |
 | `/<id>/rounds/<number>` | PUT | The same | Give a round another `name`. |
 
@@ -97,7 +97,7 @@ A score that replaces the one you have seen. If it is another one by now, the an
 { "home": { "score": 3 }, "seen": { "home": { "score": 2 } } }
 ```
 
-`status` is `scheduled`, `live`, `half-time`, `full-time`, `postponed` or `abandoned`. A match that follows a live blog takes only the last two, and an empty one to follow it again. `counts` lets the score of an abandoned match stand, and `note` is for readers.
+`status` is `scheduled`, `live`, `half-time`, `full-time`, `postponed` or `abandoned`. A match that follows a live blog takes only the last two, and an empty one to follow it again. `counts` lets the score of an abandoned match stand, and `note` is for readers. An abandoned match keeps its `kickoff`: another one is refused with a 400. Add a new match for the replay.
 
 ## When two people change the same entry
 

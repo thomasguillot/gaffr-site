@@ -731,7 +731,7 @@
 				},
 				{
 					"heading": "show-it-to-readers",
-					"content": "Add **Standings**, choose **Follow a competition** under **Source**. The same goes for its competition."
+					"content": "Add **Standings**, and choose **Follow a competition** under **Source**. The same goes for its competition."
 				},
 				{
 					"heading": "show-it-to-readers",
@@ -767,7 +767,47 @@
 				},
 				{
 					"heading": "a-match-is-postponed",
-					"content": "Set it to **Postponed** and write a **Note for readers**. When there is a new date, type it under **New kickoff**. The match is then **Not started** again, and you can type its score. It keeps its round, and counts from the day it is played."
+					"content": "Set it to **Postponed** in the competition and write a **Note for readers**. The scoreboard in its post says Postponed too."
+				},
+				{
+					"heading": "a-match-is-postponed",
+					"content": "When there is a new date, type it under **New kickoff**. The match is then **Not started** again. It keeps its round, and counts from the day it is played."
+				},
+				{
+					"heading": "a-match-is-postponed",
+					"content": "On the day, go on in the same post: set its live blog to **Live** when the match begins."
+				},
+				{
+					"heading": "a-match-is-postponed",
+					"content": "Do you prefer a new post? Publish it in place of step 3, with the same competition and teams. It takes the match over, and the first post stays out of it from then on. You can still write a note about the new date in the first post, but do not set its live blog to **Live** and publish nothing about the match there."
+				},
+				{
+					"heading": "a-match-is-postponed",
+					"content": "If you skip step 2, type the new **Kickoff** in the settings of the live blog. Do not skip step 1: a new post for another date would add a second match."
+				},
+				{
+					"heading": "a-match-is-postponed",
+					"content": "**The new post came too late**, and its settings say that another live blog has the match? They name the post. Move that one to the trash, and save the new post again. If you want to keep it, set its **Competition** to **None**, type the teams in its scoreboard, set its live blog to **Ended**, and save it. Then save the new post again."
+				},
+				{
+					"heading": "a-match-is-postponed",
+					"content": "**The new post came before step 1**, and there are two matches now?"
+				},
+				{
+					"heading": "a-match-is-postponed",
+					"content": "Set the first match to **Postponed**. The table is then right at once."
+				},
+				{
+					"heading": "a-match-is-postponed",
+					"content": "In the new post, set **Competition** to **None** and save. The second match has no live blog now."
+				},
+				{
+					"heading": "a-match-is-postponed",
+					"content": "In the competition, choose the next round under **Show**. The second match is there. Remove it."
+				},
+				{
+					"heading": "a-match-is-postponed",
+					"content": "In the new post, choose the competition, the teams and the **Kickoff** again, and save. It has the first match now, with its round."
 				},
 				{
 					"heading": "the-kickoff-changes",
@@ -775,7 +815,27 @@
 				},
 				{
 					"heading": "a-match-is-abandoned",
-					"content": "Set it to **Abandoned**. It does not count. If the league lets the score stand, turn on **Count the score in the table**."
+					"content": "Set it to **Abandoned** in the competition. It does not count. If the league lets the score stand, turn on **Count the score in the table**, and you are done."
+				},
+				{
+					"heading": "a-match-is-abandoned",
+					"content": "When there is a date for the replay, choose **Add Match** with the same teams and the new kickoff. Under **Round**, pick the round of the first match."
+				},
+				{
+					"heading": "a-match-is-abandoned",
+					"content": "For a live blog, make a new post with the same competition and teams, and type the **Kickoff** of the replay. It finds the new match."
+				},
+				{
+					"heading": "a-match-is-abandoned",
+					"content": "The replay is a match of its own, and only it counts. Leave the abandoned one as it is, and do not use its live blog again."
+				},
+				{
+					"heading": "a-match-is-abandoned",
+					"content": "You can leave out step 2 when the replay has a live blog. Gaffr then adds the match when that post is published. Within four days it belongs to the same round."
+				},
+				{
+					"heading": "a-match-is-abandoned",
+					"content": "The scoreboard in the first post says Abandoned too, and people who have the page open hear it while the live blog is on. The live blog keeps its own status: set it to **Ended** when nothing more comes."
 				},
 				{
 					"heading": "the-league-takes-points-away",
@@ -1497,6 +1557,10 @@
 				},
 				{
 					"heading": "let-it-follow-a-live-blog",
+					"content": "When an editor calls the match off in its competition, the scoreboard says **Abandoned** or **Postponed** and no longer shows the match as live."
+				},
+				{
+					"heading": "let-it-follow-a-live-blog",
 					"content": "Correct or delete an entry, and the scoreboard corrects itself, also on open pages. Cover a match live shows the whole day."
 				},
 				{
@@ -2027,7 +2091,7 @@
 				},
 				{
 					"heading": "follow-a-competition",
-					"content": "Choose **Follow a competition** under **Source** in the sidebar, then the competition. In a post with a live blog, it starts with that of the live blog. What you typed before stays in the block, in case you go back."
+					"content": "Choose **Follow a competition** under **Source** in the sidebar, then the competition. The list has those of the sport of the table. In a post with a live blog, it starts with that of the live blog. What you typed before stays in the block, in case you go back."
 				},
 				{
 					"heading": "follow-a-competition",
@@ -2278,7 +2342,7 @@
 				},
 				{
 					"heading": "on-open-pages",
-					"content": "Scores change without a reload. On a page with a live blog that is on, they come along with its updates. Other pages ask once a minute, from ten minutes before a kickoff until the last match is over, and not in a tab in the background. A number that changes is marked for a moment, and nothing on the page moves down. Screen readers hear a goal once, such as \"Cedar Athletic 1, Dogwood Athletic 0.\""
+					"content": "Scores change without a reload. On a page with a live blog that is on, they come along with its updates. Other pages ask once a minute, from ten minutes before a kickoff until the last match is over, and not in a tab in the background. A number that changes is marked for a moment, and nothing on the page moves down. Screen readers hear a goal once, such as \"Fort Adeline 1, Bell River 0.\""
 				},
 				{
 					"heading": "on-open-pages",
@@ -3167,7 +3231,7 @@
 				},
 				{
 					"heading": "gaffr_kinds",
-					"content": "| Parameter | Type      | What it is                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |\n| --------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `$kinds`  | `array[]` | Arrays with a label and an icon, keyed by slug. The icon is a name from `gaffr_icons` or SVG markup. An optional kind is offered only once it is renamed or used, or when a sport lists it. One with \"team\" can belong to a team and a player. One with \"period\" set to \"start\" or \"end\" shows its label in place of the minute on scoreboards. One with \"ends_match\" also ends the match there, until play goes on. One with \"points\" adds that many to the score of its team, and lists the player as a scorer. A goal has 1. They are saved with the entry, so a change is for new entries. \"short\", such as \"con\", goes after the minute of a scorer, and without a player the label takes the place of the name. One with \"sport\" is offered only in blocks for that sport, and one without in all of them. One with \"player\", the label of a field, asks whom or what it is about when a block in the post follows the live blog and has a list of them. It has no effect with \"team\" or \"points\", which ask for a player of a team. \"value\" is the label of a second field next to it, for a short text such as a new place, and \"value_text\", such as \"P%s\", says how it is printed. See the gaffr_followers filter. Start the slugs of your own kinds with the name of your plugin, such as \"rugby-try\", and never remove or replace those of Gaffr, which other matches on the site use. |",
+					"content": "| Parameter | Type      | What it is                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |\n| --------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `$kinds`  | `array[]` | Arrays with a label and an icon, keyed by slug. The icon is a name from `gaffr_icons` or SVG markup. An optional kind is offered only once it is renamed or used, or when a sport lists it. One with \"team\" can belong to a team and a player. One with \"period\" set to \"start\" or \"end\" shows its label in place of the minute on scoreboards. One with \"ends_match\" also ends the match there, until play goes on. A new entry of one with \"key_event\" is marked as a key event, for the timeline, and the editor can take the mark away. One with \"points\" adds that many to the score of its team, and lists the player as a scorer. A goal has 1. They are saved with the entry, so a change is for new entries. \"short\", such as \"con\", goes after the minute of a scorer, and without a player the label takes the place of the name. One with \"sport\" is offered only in blocks for that sport, and one without in all of them. One with \"player\", the label of a field, asks whom or what it is about when a block in the post follows the live blog and has a list of them. It has no effect with \"team\" or \"points\", which ask for a player of a team. \"value\" is the label of a second field next to it, for a short text such as a new place, and \"value_text\", such as \"P%s\", says how it is printed. See the gaffr_followers filter. Start the slugs of your own kinds with the name of your plugin, such as \"rugby-try\", and never remove or replace those of Gaffr, which other matches on the site use. |",
 					"table": "table-7"
 				},
 				{
@@ -3249,7 +3313,7 @@
 				},
 				{
 					"heading": "gaffr_sports",
-					"content": "| Parameter | Type      | What it is                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |\n| --------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |\n| `$sports` | `array[]` | Arrays keyed by slug, with any of these keys. \"label\" is the name of the sport, such as \"Rugby\". \"columns\" are those of a table after the team, in order: arrays keyed by slug, with a \"short\" heading and a \"label\" for the full name. On a narrow screen some columns do not show. An optional \"priority\" from 1 to 99 says which: the lowest goes first, and those with the same one go together. One with \"text\" set to true has words, such as the team of a driver, and not a number. On a narrow screen the first of them goes under the name. \"for\", \"against\", \"goals\" for both in one column, \"difference\" and \"points\" have a meaning when a table is pasted or sorted, and \"team\", \"crest\", \"zone\", \"highlight\", \"form\", \"movement\", \"was\" and \"position\" are not free. \"formations\" are arrays with a \"label\" and \"places\", keyed by numbers with hyphens that add up to the players. The places are x and y of each player, in percent of the field from the top left. \"field\" has a \"label\" and \"shapes\": the markings in SVG, on a field of 300 by 380. \"kinds\" are the slugs of Gaffr's own kinds without a sport, such as \"update\", that its live blogs and timelines offer: all of them by default, and none with an empty array. A listed optional one needs no new name. Kinds of other plugins are not affected. \"units\" are for a sport that does not count in minutes: arrays keyed by slug, of which a live blog uses the one in its \"unit\" attribute, or else the first. Each has a \"label\", such as \"Lap\", and a \"text\" with \"%s\", such as \"Lap %s\", for a number that is typed alone. Optional are a \"help\" that says what else can be typed, and \"lasts\": the seconds that a number is true for. Without it, that is until there is another one. \"table\" says how a league counts. Without it, the sport has no competitions. \"win\", \"draw\" and \"loss\" are the points, which an editor can change. \"numbers\" are what is counted besides the score, such as tries: arrays keyed by slug, each with a \"label\" and \"kinds\", the slugs of the entries that add one for their team. In a match without a live blog they are typed. A column with the same slug adds them up. The slugs of columns that Gaffr fills itself, such as \"points\", are not free. \"bonus\" is a function that returns more points for a team. It gets the numbers of the team, with the \"score\", those of the other team, and an array with the \"side\", the \"status\" and the \"options\" that are on. \"bonus_column\" is the column that adds these points up. \"options\" are rules that an editor can turn off: labels keyed by slug. \"order\" lists the columns that decide the order, the first one first: \"points\", \"difference\" and \"for\" by default. \"words\" are the \"score\", such as \"Points\", the \"order\" after the points, such as \"Points difference, then points scored\", and the \"round\" with \"%s\", such as \"Round %s\". \"lasts\" are the seconds after which a match that nobody has closed is taken for over. Without it, that is three hours. Other keys are ignored. |",
+					"content": "| Parameter | Type      | What it is                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |\n| --------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `$sports` | `array[]` | Arrays keyed by slug, with any of these keys. \"label\" is the name of the sport, such as \"Rugby\". \"columns\" are those of a table after the team, in order: arrays keyed by slug, with a \"short\" heading and a \"label\" for the full name. On a narrow screen some columns do not show. An optional \"priority\" from 1 to 99 says which: the lowest goes first, and those with the same one go together. One with \"text\" set to true has words, such as the team of a driver, and not a number. On a narrow screen the first of them goes under the name. \"for\", \"against\", \"goals\" for both in one column, \"difference\" and \"points\" have a meaning when a table is pasted or sorted, and \"team\", \"crest\", \"zone\", \"highlight\", \"form\", \"movement\", \"was\" and \"position\" are not free. \"formations\" are arrays with a \"label\" and \"places\", keyed by numbers with hyphens that add up to the players. The places are x and y of each player, in percent of the field from the top left. \"field\" has a \"label\" and \"shapes\": the markings in SVG, on a field of 300 by 380. \"kinds\" are the slugs of Gaffr's own kinds without a sport, such as \"update\", that its live blogs and timelines offer: all of them by default, and none with an empty array. A listed optional one needs no new name. Kinds of other plugins are not affected. \"units\" are for a sport that does not count in minutes: arrays keyed by slug, of which a live blog uses the one in its \"unit\" attribute, or else the first. Each has a \"label\", such as \"Lap\", and a \"text\" with \"%s\", such as \"Lap %s\", for a number that is typed alone. Optional are a \"help\" that says what else can be typed, and \"lasts\": the seconds that a number is true for. Without it, that is until there is another one. \"ends\" are the minutes at which periods end, such as 40 and 80. One that ends without a minute then goes after its stoppage time. Without them, they are those of soccer. \"table\" says how a league counts. Without it, the sport has no competitions. \"win\", \"draw\" and \"loss\" are the points, which an editor can change. \"numbers\" are what is counted besides the score, such as tries: arrays keyed by slug, each with a \"label\" and \"kinds\", the slugs of the entries that add one for their team. In a match without a live blog they are typed. A column with the same slug adds them up. The slugs of columns that Gaffr fills itself, such as \"points\", are not free. \"bonus\" is a function that returns more points for a team. It gets the numbers of the team, with the \"score\", those of the other team, and an array with the \"side\", the \"status\" and the \"options\" that are on. \"bonus_column\" is the column that adds these points up. \"options\" are rules that an editor can turn off: labels keyed by slug. \"order\" lists the columns that decide the order, the first one first: \"points\", \"difference\" and \"for\" by default. \"words\" are the \"score\", such as \"Points\", the \"order\" after the points, such as \"Points difference, then points scored\", and the \"round\" with \"%s\", such as \"Round %s\". \"lasts\" are the seconds after which a match that nobody has closed is taken for over. Without it, that is three hours. Other keys are ignored. |",
 					"table": "table-11"
 				},
 				{
@@ -3733,7 +3797,7 @@
 				},
 				{
 					"heading": "live-blog",
-					"content": "| Attribute | Type   | Default | What it is                                                                                                        |\n| --------- | ------ | ------- | ----------------------------------------------------------------------------------------------------------------- |\n| `kickoff` | number | `0`     | Kickoff as a Unix timestamp, for a match that the competition does not have yet. 0 for when the live blog starts. |",
+					"content": "| Attribute | Type   | Default | What it is                                                                                                                                                                         |\n| --------- | ------ | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `kickoff` | number | `0`     | Kickoff as a Unix timestamp. A new match is added to the competition with it, and a change moves the match. 0 when nobody has typed one: a new match is then added when it begins. |",
 					"table": "table-26"
 				},
 				{
@@ -4606,6 +4670,11 @@
 				},
 				{
 					"heading": "what-a-kind-can-say",
+					"content": "| Key         | What it does                                                                                                                                                                                                            |\n| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `key_event` | A new entry is marked as a key event, so the timeline shows it. For what changes a match without points, such as a player sent off. The editor can take the mark away with the star. Of Gaffr's kinds, Red card has it. |",
+					"table": "table-2"
+				},
+				{
+					"heading": "what-a-kind-can-say",
 					"content": "| Key      | What it does                                                                                                                               |\n| -------- | ------------------------------------------------------------------------------------------------------------------------------------------ |\n| `period` | `start` or `end`: the scoreboard shows the label in place of the minute, and the entry is put before or after the others with that minute. |",
 					"table": "table-2"
 				},
@@ -4656,6 +4725,11 @@
 				},
 				{
 					"heading": "what-a-sport-can-say",
+					"content": "| Key    | What it does                                                                                                                                                                                                                                                                                                                                                                                                                      |\n| ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `ends` | Minutes at which periods end, as `array( 40, 80 )`. When **Halftime** comes without a minute, it goes after the stoppage time of that period, if the latest entry is from the last minutes before it: a tenth of the number, and at least two. That is from 36 for 40, and from 72 for 80. It needs another entry with a Type of your sport, because Gaffr's are in every sport. Without `ends`, the minutes are those of soccer. |",
+					"table": "table-3"
+				},
+				{
+					"heading": "what-a-sport-can-say",
 					"content": "| Key       | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |\n| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `columns` | Columns of a table after the team, in order, keyed by slug. Each has a `label` with the full name, and a `short` heading. Gaffr's own are `played`, `won`, `drawn`, `lost`, `for`, `against`, `difference` and `points`. A table is sorted by `points`, then by `difference`, which is worked out from `for` and `against` when it is empty. With `goals` in place of those two, a sport has both numbers in one column. A narrow table leaves columns out, the one with the lowest `priority` first, and those with the same one together. It is a number from 1 to 99, and optional: `difference` has 90, `played` 80, `won`, `drawn` and `lost` 70, `for`, `against` and `goals` 40, and one of your own just under 60. `points` always shows. A column with `text` set to true has words, such as the team of a driver. It starts at the same side as the names and has room for its longest text. Where a table has no room for it, the first one goes in small letters under the name. |",
 					"table": "table-3"
 				},
@@ -4671,7 +4745,8 @@
 				},
 				{
 					"heading": "what-a-sport-can-say",
-					"content": "| `table` | How a league counts. See Let a league count your sport. Without it, the sport has no competitions. |"
+					"content": "| Key     | What it does                                                                                       |\n| ------- | -------------------------------------------------------------------------------------------------- |\n| `table` | How a league counts. See Let a league count your sport. Without it, the sport has no competitions. |",
+					"table": "table-3"
 				},
 				{
 					"heading": "what-a-sport-can-say",
@@ -4743,7 +4818,7 @@
 				},
 				{
 					"heading": "what-works-without-more-code",
-					"content": "Halftime and full time work at any minute, such as 40 and 80. For quarters, add kinds with a `period`."
+					"content": "Halftime and full time work at any minute, such as 40 and 80. Say so in `ends`, for an editor who leaves the minute out. For quarters, add kinds with a `period`."
 				},
 				{
 					"heading": "what-works-without-more-code",
@@ -4764,10 +4839,6 @@
 				{
 					"heading": "what-an-extension-cannot-change-yet",
 					"content": "**Substitutions.** Only the kind `substitution` has a player who goes off."
-				},
-				{
-					"heading": "what-an-extension-cannot-change-yet",
-					"content": "**End of a period without a minute.** It is put after stoppage time at 45, 90, 105 and 120 minutes. In a sport with other periods, give that entry its minute."
 				},
 				{
 					"heading": "what-an-extension-cannot-change-yet",
@@ -4974,12 +5045,12 @@
 				},
 				{
 					"heading": "competitions",
-					"content": "| Route           | Method | Who                              | What it does                                                                    |\n| --------------- | ------ | -------------------------------- | ------------------------------------------------------------------------------- |\n| `/<id>/matches` | POST   | Who can edit the posts of others | Add a match: `home` and `away` are IDs of teams, `kickoff` is a Unix timestamp. |",
+					"content": "| Route           | Method | Who                              | What it does                                                                                                                                                   |\n| --------------- | ------ | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `/<id>/matches` | POST   | Who can edit the posts of others | Add a match: `home` and `away` are IDs of teams, `kickoff` is a Unix timestamp. `number` is that of the round. Without it, the round follows from the kickoff. |",
 					"table": "table-2"
 				},
 				{
 					"heading": "competitions",
-					"content": "| Route                   | Method      | Who      | What it does                            |\n| ----------------------- | ----------- | -------- | --------------------------------------- |\n| `/<id>/matches/<match>` | PUT, DELETE | The same | Change a match, or put it in the trash. |",
+					"content": "| Route                   | Method      | Who      | What it does                                                                |\n| ----------------------- | ----------- | -------- | --------------------------------------------------------------------------- |\n| `/<id>/matches/<match>` | PUT, DELETE | The same | Change a match, or put it in the trash. `number` moves it to another round. |",
 					"table": "table-2"
 				},
 				{
@@ -5002,7 +5073,7 @@
 				},
 				{
 					"heading": "competitions",
-					"content": "`status` is `scheduled`, `live`, `half-time`, `full-time`, `postponed` or `abandoned`. A match that follows a live blog takes only the last two, and an empty one to follow it again. `counts` lets the score of an abandoned match stand, and `note` is for readers."
+					"content": "`status` is `scheduled`, `live`, `half-time`, `full-time`, `postponed` or `abandoned`. A match that follows a live blog takes only the last two, and an empty one to follow it again. `counts` lets the score of an abandoned match stand, and `note` is for readers. An abandoned match keeps its `kickoff`: another one is refused with a 400. Add a new match for the replay."
 				},
 				{
 					"heading": "when-two-people-change-the-same-entry",
@@ -5107,7 +5178,7 @@
 				},
 				{
 					"heading": "scores-and-tables-of-a-competition",
-					"content": "**Only while matches are on**, from ten minutes before a kickoff until the last one is over, or three hours after its kickoff."
+					"content": "**Only while matches are on**, from ten minutes before a kickoff until the last one is over, or three hours after its kickoff. After a match is postponed or abandoned, for another 15 minutes, in case somebody takes that back."
 				},
 				{
 					"heading": "scores-and-tables-of-a-competition",
@@ -5258,6 +5329,147 @@
 					"content": "Nothing leaves your site. Gaffr has no account, no tracking and no server of its own."
 				},
 				{
+					"heading": "which-match-a-live-blog-gets",
+					"content": "A match has one live blog at a time. Gaffr looks for the match when a post with a live blog is saved, among those with the same home and away team. First comes the one that the live blog has or had, and then the one with the nearest kickoff."
+				},
+				{
+					"heading": "which-match-a-live-blog-gets",
+					"content": "The distance is that from the kickoff in the live blog. Without one, it is that from when the match, the live blog or the post began. **Same time** is less than the length of a match, which is three hours in soccer. **Near** is up to two days, or while the match is on."
+				},
+				{
+					"heading": "which-match-a-live-blog-gets",
+					"content": "| Status of the match | Its live blog | Same time | Near  | Far           |\n| ------------------- | ------------- | --------- | ----- | ------------- |\n| Not started         | has one       | taken     | taken | another match |",
+					"table": "table-1"
+				},
+				{
+					"heading": "which-match-a-live-blog-gets",
+					"content": "| Status of the match | Its live blog         | Same time | Near    | Far     |\n| ------------------- | --------------------- | --------- | ------- | ------- |\n| Not started         | had one, or never had | gets it   | gets it | gets it |",
+					"table": "table-1"
+				},
+				{
+					"heading": "which-match-a-live-blog-gets",
+					"content": "| Status of the match                                    | Its live blog                               | Same time | Near    | Far     |\n| ------------------------------------------------------ | ------------------------------------------- | --------- | ------- | ------- |\n| Not started, with a new kickoff after it was postponed | has one that is still about the old kickoff | gets it   | gets it | gets it |",
+					"table": "table-1"
+				},
+				{
+					"heading": "which-match-a-live-blog-gets",
+					"content": "| Status of the match       | Its live blog | Same time | Near  | Far           |\n| ------------------------- | ------------- | --------- | ----- | ------------- |\n| Live, Halftime, Full time | has one       | taken     | taken | another match |",
+					"table": "table-1"
+				},
+				{
+					"heading": "which-match-a-live-blog-gets",
+					"content": "| Status of the match       | Its live blog         | Same time | Near    | Far           |\n| ------------------------- | --------------------- | --------- | ------- | ------------- |\n| Live, Halftime, Full time | had one, or never had | gets it   | gets it | another match |",
+					"table": "table-1"
+				},
+				{
+					"heading": "which-match-a-live-blog-gets",
+					"content": "| Status of the match | Its live blog | Same time | Near    | Far     |\n| ------------------- | ------------- | --------- | ------- | ------- |\n| Postponed           | has one       | taken     | gets it | gets it |",
+					"table": "table-1"
+				},
+				{
+					"heading": "which-match-a-live-blog-gets",
+					"content": "| Status of the match | Its live blog         | Same time | Near    | Far     |\n| ------------------- | --------------------- | --------- | ------- | ------- |\n| Postponed           | had one, or never had | gets it   | gets it | gets it |",
+					"table": "table-1"
+				},
+				{
+					"heading": "which-match-a-live-blog-gets",
+					"content": "| Status of the match            | Its live blog | Same time | Near          | Far           |\n| ------------------------------ | ------------- | --------- | ------------- | ------------- |\n| Abandoned, also when it counts | has one       | taken     | another match | another match |",
+					"table": "table-1"
+				},
+				{
+					"heading": "which-match-a-live-blog-gets",
+					"content": "| Status of the match            | Its live blog | Same time | Near          | Far           |\n| ------------------------------ | ------------- | --------- | ------------- | ------------- |\n| Abandoned, also when it counts | had one       | gets it   | another match | another match |",
+					"table": "table-1"
+				},
+				{
+					"heading": "which-match-a-live-blog-gets",
+					"content": "| Status of the match            | Its live blog | Same time     | Near          | Far           |\n| ------------------------------ | ------------- | ------------- | ------------- | ------------- |\n| Abandoned, also when it counts | never had     | another match | another match | another match |",
+					"table": "table-1"
+				},
+				{
+					"heading": "which-match-a-live-blog-gets",
+					"content": "**Gets it:** the live blog feeds the match from now on. An abandoned one stays abandoned."
+				},
+				{
+					"heading": "which-match-a-live-blog-gets",
+					"content": "**Taken:** the live blog changes nothing, and the sidebar says so."
+				},
+				{
+					"heading": "which-match-a-live-blog-gets",
+					"content": "**Another match:** a new one is added, once the kickoff is known."
+				},
+				{
+					"heading": "which-match-a-live-blog-gets",
+					"content": "A live blog that had a match never gets a second one with the same teams:"
+				},
+				{
+					"heading": "which-match-a-live-blog-gets",
+					"content": "The last one gets its match back when its post is public again, unless another live blog has it by now. It keeps the date that the match has."
+				},
+				{
+					"heading": "which-match-a-live-blog-gets",
+					"content": "An earlier one gets it back only while the match is not started or postponed, and when the posts of the later ones are deleted, in the trash or about another match."
+				},
+				{
+					"heading": "which-match-a-live-blog-gets",
+					"content": "In every other case the match is taken."
+				},
+				{
+					"heading": "which-match-a-live-blog-gets",
+					"content": "When a match was postponed and has a new kickoff, this decides whether its live blog goes on with it, or is still about the old kickoff:"
+				},
+				{
+					"heading": "which-match-a-live-blog-gets",
+					"content": "| What the live blog has                                  | It is    |\n| ------------------------------------------------------- | -------- |\n| A post that was published after the match was postponed | going on |",
+					"table": "table-2"
+				},
+				{
+					"heading": "which-match-a-live-blog-gets",
+					"content": "| What the live blog has              | It is    |\n| ----------------------------------- | -------- |\n| The new **Kickoff** in its settings | going on |",
+					"table": "table-2"
+				},
+				{
+					"heading": "which-match-a-live-blog-gets",
+					"content": "| What the live blog has                                      | It is    |\n| ----------------------------------------------------------- | -------- |\n| It was set to **Live** after somebody typed the new kickoff | going on |",
+					"table": "table-2"
+				},
+				{
+					"heading": "which-match-a-live-blog-gets",
+					"content": "| What the live blog has                                                                                    | It is    |\n| --------------------------------------------------------------------------------------------------------- | -------- |\n| An entry from after that with a minute, or with a Type of the match, such as Kickoff, Goal or Yellow card | going on |",
+					"table": "table-2"
+				},
+				{
+					"heading": "which-match-a-live-blog-gets",
+					"content": "| What the live blog has                                                                                                                   | It is    |\n| ---------------------------------------------------------------------------------------------------------------------------------------- | -------- |\n| An entry of the same kind that was published at the new kickoff or later, when the match was played before anybody typed the new kickoff | going on |",
+					"table": "table-2"
+				},
+				{
+					"heading": "which-match-a-live-blog-gets",
+					"content": "| What the live blog has                                                                     | It is                   |\n| ------------------------------------------------------------------------------------------ | ----------------------- |\n| A note from after that, such as \"It is on tomorrow at 3 pm\", without a Type or with Update | still about the old one |",
+					"table": "table-2"
+				},
+				{
+					"heading": "which-match-a-live-blog-gets",
+					"content": "| What the live blog has                                                           | It is                   |\n| -------------------------------------------------------------------------------- | ----------------------- |\n| Anything from before the new kickoff was typed, such as \"The match is postponed\" | still about the old one |",
+					"table": "table-2"
+				},
+				{
+					"heading": "which-match-a-live-blog-gets",
+					"content": "What it has from the old date does not start the match on the new one, also when its post was a draft in between."
+				},
+				{
+					"heading": "which-match-a-live-blog-gets",
+					"content": "The date of an abandoned match stays, whatever its live blog asks for. A kickoff that somebody has typed for another match stays, also when the live blog is filled in days later. Only a postponed match without a new kickoff moves to the day on which its live blog goes live."
+				},
+				{
+					"heading": "which-match-a-live-blog-gets",
+					"content": "When two live blogs ask for the same match at the same moment, one waits for the other and finds the match taken."
+				},
+				{
+					"heading": "which-match-a-live-blog-gets",
+					"content": "An abandoned match whose post is only a draft still has a live blog in this table. In the trash, the live blog is gone."
+				},
+				{
 					"heading": "copy-and-move",
 					"content": "**Export and import.** The WordPress exporter takes the entries along. Pictures can end up with another one's number on a site that already has content, so check them."
 				},
@@ -5306,6 +5518,10 @@
 				{
 					"id": "what-is-where",
 					"content": "What is where"
+				},
+				{
+					"id": "which-match-a-live-blog-gets",
+					"content": "Which match a live blog gets"
 				},
 				{
 					"id": "copy-and-move",
@@ -5372,11 +5588,11 @@
 				},
 				{
 					"heading": "change-the-plugin",
-					"content": "Before a larger change, open an issue. It saves you work that may not fit."
+					"content": "Open an issue first for a new block, setting or filter, for a changed default, or for anything that changes how saved posts look. It saves you work that may not fit. A fix needs none."
 				},
 				{
 					"heading": "change-the-plugin",
-					"content": "AGENTS.md has all the rules in one place, for people and for coding agents: which files are written by scripts, what changes together, and how to take a picture."
+					"content": "AGENTS.md has all the rules in one place, for people and for coding agents: which files are written by scripts, what changes together, how to look at a change, and how to take a picture."
 				},
 				{
 					"heading": "change-the-plugin",
@@ -5388,19 +5604,23 @@
 				},
 				{
 					"heading": "change-the-plugin",
+					"content": "It signs you in. When you are signed out, go to `/wp-admin/` as `admin`, with the password `password`."
+				},
+				{
+					"heading": "change-the-plugin",
 					"content": "Run `npm start` in a second window. It builds again whenever you save a file."
 				},
 				{
 					"heading": "change-the-plugin",
-					"content": "Run the checks. The PHP one needs Composer:"
+					"content": "Run the checks. Some need WordPress. When you cannot run those, say so: they run on every pull request."
 				},
 				{
 					"heading": "change-the-plugin",
-					"content": "Open a pull request against `main`. Say what changes for the people who use the plugin, and add pictures from before and after if they can see it."
+					"content": "Open a pull request against `main`, and fill in the template. Add pictures from before and after if people can see the change."
 				},
 				{
 					"heading": "change-the-plugin",
-					"content": "The same checks run on every pull request, with more that need WordPress. The README explains those, and what is where in the code."
+					"content": "The README says what is where in the code."
 				},
 				{
 					"heading": "change-the-plugin",
@@ -5408,7 +5628,7 @@
 				},
 				{
 					"heading": "commit-messages",
-					"content": "They follow Conventional Commits, because the version number and the changelog come from them: `fix:` for a fix, `feat:` for something new, `docs:` for documentation."
+					"content": "They follow Conventional Commits, because the version number and the changelog come from them: `fix:` for a fix, `feat:` for something new, `docs:` for documentation. A commit has one line of at most 72 characters, and nothing below it."
 				},
 				{
 					"heading": "license",
