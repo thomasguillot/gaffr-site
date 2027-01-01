@@ -19,7 +19,7 @@ const pageOf = ( slug: string ) => pages.find( ( { block } ) => block === slug )
 
 <Base title="live match coverage for WordPress" description="Gaffr adds a live blog, live scores and a league table that follows every goal to WordPress, with scoreboard, lineup and more. They take the look of your theme.">
 	<Lead title="Live match coverage for WordPress" headlineFirst>
-		<Image slot="stage" class="lead__picture print" src={ crowd } alt="Drawing of a crowd in the rain under two sets of stadium lights" widths={ [ 480, 832, 1248, 1664 ] } sizes="(min-width: 84rem) 80rem, 100vw" loading="eager" fetchpriority="high" />
+		<Image slot="stage" class="lead__picture" src={ crowd } alt="Drawing of a crowd in the rain under two sets of stadium lights" widths={ [ 480, 832, 1248, 1664 ] } sizes="(min-width: 84rem) 80rem, 100vw" loading="eager" fetchpriority="high" />
 		<p class="lead__standfirst">Gaffr is a WordPress plugin for covering soccer, or football. Publish a goal in the live blog, and the scoreboard, the lineup, the live scores and the league table follow. It works with the theme you already have: the blocks take on its colors and type.</p>
 		<Buttons />
 		<Fragment slot="rail">
@@ -92,7 +92,7 @@ const pageOf = ( slug: string ) => pages.find( ( { block } ) => block === slug )
 		<div class="wrap band__row">
 			<div>
 				<h2 id="related-title">Gunnr, a theme made to go with it</h2>
-				<p>Gunnr is a magazine theme with five styles, named like the kits of a team. The blocks follow all of them. Gaffr works the same in any other block theme.</p>
+				<p>Gunnr is a magazine theme with four styles, named like the kits of a team. The blocks follow all of them. Gaffr works the same in any other block theme.</p>
 				<p class="buttons"><a class="button" href={ linkTo( 'gunnr', '/match-day/' ) }>See a match day in Gunnr</a></p>
 			</div>
 			<Image src={ theme } alt="The front page of the demo of Gunnr, a soccer magazine, with a trophy on it" widths={ [ 480, 800, 1280 ] } sizes="(min-width: 961px) 40rem, 100vw" />
