@@ -1,14 +1,14 @@
 {
 	"examples": {
-		"gaffr": "eb7cc2e 2026-12-30",
-		"gunnr": "1a9126e 2026-12-27"
+		"gaffr": "6c542d8 2026-12-30",
+		"gunnr": "ee6c645 2027-01-01"
 	},
 	"generate": {
-		"gaffr": "eb7cc2e 2026-12-30",
-		"gunnr": "1a9126e 2026-12-27"
+		"gaffr": "6c542d8 2026-12-30",
+		"gunnr": "ee6c645 2027-01-01"
 	},
 	"docs": {
-		"gaffr": "eb7cc2e 2026-12-30",
-		"extensions": "dc7775a 2026-12-30"
+		"gaffr": "6c542d8 2026-12-30",
+		"extensions": "f3af0c5 2026-12-30"
 	}
 }
