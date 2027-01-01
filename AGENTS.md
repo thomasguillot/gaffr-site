@@ -53,7 +53,12 @@ In full: `npm run sources`, `npm run generate`, `npm run docs`, `npm run example
 - `generated/data/made-from.json` holds the commit that each part was made from. The build fails when a product has moved on.
 - The build also makes `llms.txt`, `llms-full.txt` and a Markdown version of every page. Never edit them. The versions come from the product through `npm run generate`, the tagline is in `family.json`, and what else the product needs (`alone`), the license and the sidebar are in `site.config.mjs`. After a change to any of these, read `dist/llms.txt` before you publish: its first lines have to be true, and every page has to be in the right group. The files go live only when the site is published, so publish it after every release.
 - When a control in the editor gets another name, `npm run pictures` says which picture it could not take. It does not notice an ugly crop, so look at every new picture.
+- Two pictures come from Gunnr: `tuesday-night.jpg` is a drawing of its demo, and `shot-home.jpg` its front page, smaller than on its site. `npm run pictures` does not take them. After a release of Gunnr, take its pictures first, with its site in the folder beside this one. Then run these, and `npm run social` after the next draft:
 
+  ```sh
+  sips -s format jpeg -s formatOptions 86 sources/gunnr/demo/home/media/tuesday-night.webp --out images/tuesday-night.jpg
+  sips -s format jpeg -s formatOptions 86 -Z 1280 ../gunnr-site/images/shot-home.jpg --out images/shot-home.jpg
+  ```
 - The extensions have their own releases. After one, raise `ref` of `extensions`, run `npm run sources -- extensions`, `npm run docs` and `npm run pictures -- racing rugby`, and read `docs/extensions.mdx` again.
 
 ## Check it
@@ -121,7 +126,7 @@ A change to a component, the layout or a check belongs in that package, because 
 - Every page reads without JavaScript.
 - No tracking, no cookies, no pop-ups. The footer says so.
 - Write in US English, in short, plain sentences. No hype, no em dashes, no invented numbers, no testimonials. No first person outside the About page.
-- The site looks like Gunnr in Goalkeeper, one of its five styles. Everything but the color is the same as on the site of Gunnr, so `look.mjs` is too.
+- The site looks like Gunnr in Goalkeeper, one of its four styles. Everything but the color is the same as on the site of Gunnr, so `look.mjs` is too.
 - The build fails on a block without a page or an example, and on an attribute that neither its page nor the reference describes.
 - The live examples keep the colors of their theme. They are offered in the order of `examples.themes` in `site.config.mjs`: Gunnr first, then Ipsum and Twenty Twenty-Five, which come from WordPress.org. The text beside them says that any block theme works. Never suggest that Gaffr needs Gunnr.
 - The pictures replace those of the same name in `docs/images/` of the plugin. A picture without one here is taken from there.
