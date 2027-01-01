@@ -53,7 +53,7 @@ In full: `npm run sources`, `npm run generate`, `npm run docs`, `npm run example
 - `generated/data/made-from.json` holds the commit that each part was made from. The build fails when a product has moved on.
 - The build also makes `llms.txt`, `llms-full.txt` and a Markdown version of every page. Never edit them. The versions come from the product through `npm run generate`, the tagline is in `family.json`, and what else the product needs (`alone`), the license and the sidebar are in `site.config.mjs`. After a change to any of these, read `dist/llms.txt` before you publish: its first lines have to be true, and every page has to be in the right group. The files go live only when the site is published, so publish it after every release.
 - When a control in the editor gets another name, `npm run pictures` says which picture it could not take. It does not notice an ugly crop, so look at every new picture.
-- Two pictures come from Gunnr: `tuesday-night.jpg` is a drawing of its demo, and `shot-home.jpg` its front page, smaller than on its site. `npm run pictures` does not take them. After a release of Gunnr, take its pictures first, with its site in the folder beside this one. Then run these, and `npm run social` after the next draft:
+- Two pictures come from Gunnr: `tuesday-night.jpg` is a photo-style picture of its demo, and `shot-home.jpg` its front page, smaller than on its site. `npm run pictures` does not take them. After a release of Gunnr, take its pictures first, with its site in the folder beside this one. Then run these, and `npm run social` after the next draft:
 
   ```sh
   sips -s format jpeg -s formatOptions 86 sources/gunnr/demo/home/media/tuesday-night.webp --out images/tuesday-night.jpg
@@ -101,7 +101,7 @@ Spacefast is the host. `sf` is its command line tool: `npx spacefast`, signed in
    ```
 
 5. Run `npm run live`. It fails on a cookie, a request to another server, a script of the host, missing security headers, a page that does not open, or a site that search engines are told to skip.
-6. Signed out, in a window of 390 pixels and in one of 1440, open the home page and a search. Press "Try it in WordPress Playground": WordPress has to open with the demo content. Press the download button.
+6. Signed out, in a window of 390 pixels and in one of 1440, open the home page and a search. Press "Try it in WordPress Playground": WordPress has to open on the live match of the soccer magazine of Gunnr. That takes about 35 seconds. Press the download button.
 
 For an update, name the Space in place of the team, slug, name and access: `sf publish . --prebuilt --space gaffr --spa false --message "What changed" --no-open --wait --yes`. Steps 3 and 4 are done then.
 
@@ -131,5 +131,5 @@ A change to a component, the layout or a check belongs in that package, because 
 - The live examples keep the colors of their theme. They are offered in the order of `examples.themes` in `site.config.mjs`: Gunnr first, then Ipsum and Twenty Twenty-Five, which come from WordPress.org. The text beside them says that any block theme works. Never suggest that Gaffr needs Gunnr.
 - The pictures replace those of the same name in `docs/images/` of the plugin. A picture without one here is taken from there.
 - The words of Gaffr are Kickoff, Halftime, Full time and Substitutes. Say field in running text. A label of the plugin stays as it is on the screen, such as Pitch. Every club, player and match is made up. Never name or hint at a real one.
-- The demo is not on the site. "Try it in WordPress Playground" opens a match day in WordPress Playground, from `blueprint.json` on the main branch of the plugin.
+- The demo is not on the site. "Try it in WordPress Playground" opens the soccer magazine of the theme Gunnr on its live match, without the shop, from `blueprint.json` on the main branch of the plugin. The content is in `demo/` of Gunnr. The button of Gunnr opens the same magazine with its shop. The home page says that Gaffr works with any block theme: keep that line beside the button.
 - `generated/data/heights.json` holds the first and the tallest height of each example, so that the page keeps still when somebody switches themes. `npm run examples` writes it.
