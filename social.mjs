@@ -1,4 +1,4 @@
-/** What images/social.png shows: the drawing of the home page, beside the title. */
+/** What images/social.png shows: the picture of the home page, beside the title. */
 export const html = `<main style="display:grid;grid-template-columns:1fr 520px;height:630px;overflow:hidden">
 	<div style="padding:56px 40px 52px 60px;display:flex;flex-direction:column;background:var(--background);color:var(--foreground)"><b style="font:var(--wordmark-weight) 40px/1 var(--wordmark-font);text-transform:var(--wordmark-case)">Gaffr</b>
 		<h1 style="margin:0;font-family:var(--display-font);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);line-height:var(--display-leading);text-transform:var(--display-case);max-width:none;margin:auto 0 26px;font-size:112px;line-height:.92">Live match coverage for WordPress</h1>

@@ -9,7 +9,7 @@ export default defineSite( {
 	repository: 'https://github.com/thomasguillot/gaffr',
 	scheme: 'dark',
 	icon: { color: '#12683a', path: 'M9 6h14v5H14v10h4v-3h-2v-4h7v12H9z' },
-	social: 'Gaffr: Live match coverage for WordPress, beside a drawing of a crowd in the rain',
+	social: 'Gaffr: Live match coverage for WordPress, beside a turnstile counter in the rain',
 	readers: 'For the people who write the coverage, and for those who run the site.',
 	alone: 'It works in any block theme, so it does not need Gunnr.',
 	license: 'GPL',
