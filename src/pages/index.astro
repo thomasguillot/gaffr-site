@@ -22,7 +22,7 @@ const pageOf = ( slug: string ) => pages.find( ( { block } ) => block === slug )
 		<Image slot="stage" class="lead__picture" src={ counter } alt="Photo-style picture of a blue turnstile counter showing 11206, in the rain under floodlights" widths={ [ 480, 832, 1248, 1664 ] } sizes="(min-width: 84rem) 80rem, 100vw" loading="eager" fetchpriority="high" />
 		<p class="lead__standfirst">Gaffr is a WordPress plugin for covering soccer, or football. Publish a goal in the live blog, and the scoreboard, the lineup, the live scores and the league table follow. It works with the theme you already have: the blocks take on its colors and type.</p>
 		<Buttons />
-		<p class="note">The demo opens on a live match, in a magazine with the theme Gunnr. Gaffr works with any block theme.</p>
+		<p class="note">The demo is a soccer magazine with the theme Gunnr, with live soccer, a rugby match and a race. Gaffr works with any block theme.</p>
 		<Fragment slot="rail">
 			<h2 class="label">In the plugin</h2>
 			<ol class="ranked ranked--tight">{ blocks.map( ( block ) => <li><a href={ '#' + block.slug }>{ block.title }</a></li> ) }</ol>

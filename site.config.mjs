@@ -78,7 +78,7 @@ export default defineSite( {
 			...this.examples.themes.filter( ( theme ) => ! existsSync( join( root, 'generated/public/examples', theme.slug, slug + '.html' ) ) ).map( ( theme ) => `${ title }: there is no example in ${ theme.name }` ),
 		] );
 	},
-	demos: [ { blueprint: 'blueprint.json' } ],
+	demos: [ { blueprint: '../../gunnr/main/demo/home/blueprint-shop.json' } ],
 	docs: [
 		{
 			title: 'Getting started',
